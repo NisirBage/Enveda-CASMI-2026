@@ -1,0 +1,5 @@
+[ 211.6s] np_class1: {"random": 0.3319, "mass": 0.4206, "popularity": 0.9216}
+[ 433.5s] p1_random: {"random": 0.0, "mass": 0.0, "popularity": 0.0}
+[ 660.1s] p1_nplike: {"random": 0.0, "mass": 0.0, "popularity": 0.0}
+[ 895.8s] p2_nplike: {"random": 0.0, "mass": 0.0, "popularity": 0.0}
+done in 895.9 s, peak 0.0 MB

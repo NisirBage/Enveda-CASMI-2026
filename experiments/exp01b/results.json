@@ -1,0 +1,135 @@
+{
+  "config": {
+    "experiment": "exp01b",
+    "parent": "exp01",
+    "title": "exp01 with a leakage-free popularity prior",
+    "reason_for_new_experiment": "In exp01 the popularity ranker used n_libs/n_spectra from data/interim/molecules.parquet. Those count ALL training spectra, including the held-out enveda-np-examples query rows, so every np_class1 answer got +1 library. That's a feature leak, found by inspecting the design after exp01 ran. exp01's popularity numbers are invalid; the random and mass rankers are unaffected. This experiment changes only that: popularity is now counted over the query set's reference spectra.",
+    "hypothesis": "With the leak removed, popularity still beats mass-only ranking on np_class1, because molecules with public spectra in several libraries are common compounds. The gain will be smaller than exp01's 0.92 MRR.",
+    "split_version": "v1",
+    "query_sets": [
+      "np_class1"
+    ],
+    "query_sets_note": "Novel sets are omitted: the answer can't be in a train-only pool (exp01 recall@pool = 0), so every ranker scores 0 there by construction.",
+    "candidate_pool": "as exp01",
+    "molecule_neutral_mass": "as exp01",
+    "ppm_windows": [
+      5,
+      10
+    ],
+    "primary_ppm_window": 10,
+    "popularity_source": "reference",
+    "rankers": {
+      "random": "as exp01",
+      "mass": "as exp01",
+      "popularity": "descending reference-only n_libs, then reference-only n_spectra, then ascending |ppm|; ties by hash"
+    },
+    "seed": 20261116,
+    "official_scoring": "as exp01"
+  },
+  "sets": {
+    "np_class1": {
+      "n_molecules": 250,
+      "n_pool_structures": 274195,
+      "windows": {
+        "5": {
+          "pool_size_median": 9.0,
+          "pool_size_p90": 44.099999999999994,
+          "rankers": {
+            "random": {
+              "n": 250,
+              "mrr@25": 0.3722269668240256,
+              "recall@1": 0.216,
+              "recall@5": 0.572,
+              "recall@10": 0.724,
+              "recall@25": 0.88,
+              "recall@100": 0.968,
+              "recall@pool": 0.976
+            },
+            "mass": {
+              "n": 250,
+              "mrr@25": 0.4119011895088056,
+              "recall@1": 0.248,
+              "recall@5": 0.636,
+              "recall@10": 0.796,
+              "recall@25": 0.892,
+              "recall@100": 0.972,
+              "recall@pool": 0.976
+            },
+            "popularity": {
+              "n": 250,
+              "mrr@25": 0.8571686274509803,
+              "recall@1": 0.792,
+              "recall@5": 0.96,
+              "recall@10": 0.968,
+              "recall@25": 0.976,
+              "recall@100": 0.976,
+              "recall@pool": 0.976
+            }
+          }
+        },
+        "10": {
+          "pool_size_median": 13.0,
+          "pool_size_p90": 70.0,
+          "rankers": {
+            "random": {
+              "n": 250,
+              "mrr@25": 0.3319328109876394,
+              "recall@1": 0.188,
+              "recall@5": 0.504,
+              "recall@10": 0.676,
+              "recall@25": 0.824,
+              "recall@100": 0.984,
+              "recall@pool": 1.0,
+              "official_mrr@25": 0.3319328109876394,
+              "official_scoring_seconds": 74.2,
+              "n_key_vs_official_disagreements": 0
+            },
+            "mass": {
+              "n": 250,
+              "mrr@25": 0.42056785617547227,
+              "recall@1": 0.252,
+              "recall@5": 0.652,
+              "recall@10": 0.812,
+              "recall@25": 0.908,
+              "recall@100": 0.996,
+              "recall@pool": 1.0,
+              "official_mrr@25": 0.42056785617547227,
+              "official_scoring_seconds": 77.3,
+              "n_key_vs_official_disagreements": 0
+            },
+            "popularity": {
+              "n": 250,
+              "mrr@25": 0.8673036923860453,
+              "recall@1": 0.792,
+              "recall@5": 0.976,
+              "recall@10": 0.988,
+              "recall@25": 1.0,
+              "recall@100": 1.0,
+              "recall@pool": 1.0,
+              "official_mrr@25": 0.8673036923860453,
+              "official_scoring_seconds": 38.0,
+              "n_key_vs_official_disagreements": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "runtime_seconds": 200.3,
+  "peak_memory_mb": 626.4,
+  "versions": {
+    "python": "3.13.7",
+    "rdkit": "2026.03.3",
+    "pyarrow": "26.0.1",
+    "numpy": "2.5.4"
+  },
+  "inputs_manifest": {
+    "reference_index": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "splits": {
+      "molecule_folds.parquet": "446f3f5cad972ca5ba1c9031049797eae85389af4214cc197642f352aa8a3faa",
+      "queries.parquet": "58aacc4c8aeca753687d767293e41ef19b39e8aaee69ec87c3a50dc7dd4609a5",
+      "query_molecules.parquet": "7b99b3e2ce9b5236691f4d4ea5ff54a1a29231a2a01cd1e021ee9f4b512f26f6",
+      "exclusions.parquet": "dc678707f402b897eb29b4e26d6b10eebeebe5304c52cac7479bb63c021261f9"
+    }
+  }
+}

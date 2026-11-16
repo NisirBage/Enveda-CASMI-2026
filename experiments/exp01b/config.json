@@ -1,0 +1,22 @@
+{
+  "experiment": "exp01b",
+  "parent": "exp01",
+  "title": "exp01 with a leakage-free popularity prior",
+  "reason_for_new_experiment": "In exp01 the popularity ranker used n_libs/n_spectra from data/interim/molecules.parquet. Those count ALL training spectra, including the held-out enveda-np-examples query rows, so every np_class1 answer got +1 library. That's a feature leak, found by inspecting the design after exp01 ran. exp01's popularity numbers are invalid; the random and mass rankers are unaffected. This experiment changes only that: popularity is now counted over the query set's reference spectra.",
+  "hypothesis": "With the leak removed, popularity still beats mass-only ranking on np_class1, because molecules with public spectra in several libraries are common compounds. The gain will be smaller than exp01's 0.92 MRR.",
+  "split_version": "v1",
+  "query_sets": ["np_class1"],
+  "query_sets_note": "Novel sets are omitted: the answer can't be in a train-only pool (exp01 recall@pool = 0), so every ranker scores 0 there by construction.",
+  "candidate_pool": "as exp01",
+  "molecule_neutral_mass": "as exp01",
+  "ppm_windows": [5, 10],
+  "primary_ppm_window": 10,
+  "popularity_source": "reference",
+  "rankers": {
+    "random": "as exp01",
+    "mass": "as exp01",
+    "popularity": "descending reference-only n_libs, then reference-only n_spectra, then ascending |ppm|; ties by hash"
+  },
+  "seed": 20261116,
+  "official_scoring": "as exp01"
+}

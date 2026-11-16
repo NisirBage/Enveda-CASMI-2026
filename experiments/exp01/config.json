@@ -1,0 +1,18 @@
+{
+  "experiment": "exp01",
+  "title": "Precursor-mass and adduct constrained candidate baseline (no spectral information)",
+  "hypothesis": "Neutral mass inferred from precursor m/z + adduct restricts the training-structure pool to a small candidate set. For class-1-like queries (np_class1) the answer is almost always in the pool, but ranking within isobaric/isomeric groups is near-random. For novel sets the answer is absent by construction, so MRR is ~0. This sets the floor and measures how hard ranking is once mass is fixed.",
+  "split_version": "v1",
+  "query_sets": ["np_class1", "p1_random", "p1_nplike", "p2_nplike"],
+  "candidate_pool": "molecules with >= 1 reference spectrum under QuerySet.reference_mask(); one candidate per scoring_ik14; rep_smiles / rep_exact_mass from data/interim/molecules.parquet",
+  "molecule_neutral_mass": "median over the molecule's query spectra of (precursor_mz - adduct shift)",
+  "ppm_windows": [3, 5, 10, 20],
+  "primary_ppm_window": 10,
+  "rankers": {
+    "random": "deterministic hash order of scoring_ik14 (seeded); expected-value floor",
+    "mass": "ascending |ppm| between molecule neutral mass and candidate exact mass; ties by hash",
+    "popularity": "descending n_libs, then n_spectra, then ascending |ppm|; ties by hash"
+  },
+  "seed": 20261116,
+  "official_scoring": "ported official metric run for every ranker at the primary window; must agree with key-based ranks"
+}
