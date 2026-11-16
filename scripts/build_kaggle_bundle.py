@@ -49,6 +49,12 @@ def main() -> None:
     nb_path = os.path.join(nb, "casmi-submission.ipynb")
     subprocess.run([sys.executable, "-m", "jupytext", "--to", "ipynb", "-o", nb_path,
                     os.path.join("kaggle", "casmi_submission.py")], check=True)
+    # Kaggle runs notebooks through papermill, which refuses a notebook without a kernelspec
+    nbj = json.load(open(nb_path, encoding="utf-8"))
+    nbj.setdefault("metadata", {})["kernelspec"] = {"display_name": "Python 3", "language": "python", "name": "python3"}
+    nbj["metadata"]["language_info"] = {"name": "python"}
+    with open(nb_path, "w", encoding="utf-8") as fh:
+        json.dump(nbj, fh, indent=1)
     with open(os.path.join(nb, "kernel-metadata.json"), "w") as fh:
         json.dump({
             "id": f"{args.user}/{args.kernel_slug}", "title": args.kernel_slug,
