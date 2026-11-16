@@ -1,0 +1,19 @@
+{
+  "experiment": "exp05",
+  "parents": ["exp02", "exp04b"],
+  "title": "sub002 system: class-1 spectral matching (training candidates) merged with analog-transfer ranking of COCONUT candidates",
+  "hypothesis": "Adding COCONUT candidates ranked by analog transfer raises MRR on class-2 analogues from 0 to roughly the exp04/exp04b level (0.40-0.50), while costing little on class-1 analogues, because true class-1 answers score high on direct spectral match (exp02 median 0.7) and COCONUT candidates are down-weighted by lambda.",
+  "split_version": "v4",
+  "query_sets": {"class1": ["e180_class1", "np_class1"], "class2": ["rare_np_class2", "np_class2"]},
+  "candidates": {
+    "train": "training structures with reference spectra within 10 ppm (as exp02); score s1 = entropy mean-of-max against their own spectra",
+    "coconut": "COCONUT 2026-11 entries within 10 ppm, deduplicated by fast InChIKey14 (first in mass order, as exp04), and excluding any whose fast key equals the standard InChIKey14 of a training candidate in the same window; score s2 = analog_wmean (exp04: sum_k s_k*T(c,n_k)/sum_k s_k, top 10 spectral neighbours over the whole reference library, Morgan r2 2048 Tanimoto)"
+  },
+  "merge": "final score = s1 for training candidates, lambda * s2 for COCONUT candidates; descending, ties by |ppm| then hash; top 25, padded with next-nearest-mass training structures",
+  "lambda_grid": [0.5, 0.75, 1.0, 1.25, 1.5],
+  "selection_objective": "0.2 * MRR(e180_class1) + 0.8 * MRR(rare_np_class2), the two less popularity-biased sets, weighted by the leaderboard-implied class mix (sub001: ~16-24% class 1)",
+  "checks": "np_class1 and np_class2 reported for the selected lambda, not used for selection",
+  "evaluation": "key-based ranks for the lambda grid (training keys; COCONUT keys from the exact scoring-key cache, which covers every same-composition candidate within 10 ppm of each answer); ported official scorer for the selected lambda on all four sets",
+  "implementation": "casmi.pipeline2: numpy + pyarrow only (no RDKit at inference). Fingerprints are precomputed offline with RDKit 2026.03.3 (scripts/build_submission_assets.py), and Tanimoto uses a byte-popcount table",
+  "seed": 20261116
+}

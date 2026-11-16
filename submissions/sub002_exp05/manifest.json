@@ -1,0 +1,64 @@
+{
+  "name": "sub002_exp05",
+  "system": "exp05 (casmi.pipeline2): class-1 entropy matching + COCONUT analog transfer",
+  "git_commit": "cfc5ef0cfab133c14286e4a74ff5e46a7fcd7d29",
+  "lambda": 1.5,
+  "config": {
+    "ppm_window": 10.0,
+    "ref_max_abs_ppm": 20.0,
+    "max_ref_per_candidate_mode": 16,
+    "nb_ref_per_molecule_mode": 2,
+    "nb_query_peaks": 50,
+    "nb_ref_peaks": 20,
+    "k_neighbours": 10,
+    "min_rel_intensity": 0.01,
+    "max_peaks": 50,
+    "precursor_margin": 1.6,
+    "fragment_tol": 0.01,
+    "lam": 1.0,
+    "seed": 20261116
+  },
+  "n_molecules": 400,
+  "n_guesses": 10000,
+  "n_coconut_guesses": 4756,
+  "duplicate_scoring_keys_within_rows": 19,
+  "runtime_seconds_local": 404.1,
+  "peak_memory_mb": 1281.4,
+  "inputs": {
+    "test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+    "assets": {
+      "structure_map.parquet": {
+        "sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+        "bytes": 25639119
+      },
+      "coconut.parquet": {
+        "sha256": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+        "bytes": 40502679
+      }
+    }
+  },
+  "submission_sha256": "6731a5e844264171affb51a5048cf7b3651d7e2fef0a8ff91b3a9c049e89331e",
+  "validation": {
+    "official": {
+      "e180_class1": {
+        "mrr@25": 0.8906823813583404,
+        "seconds": 12.9
+      },
+      "np_class1": {
+        "mrr@25": 0.8300503531556164,
+        "seconds": 79.5
+      },
+      "rare_np_class2": {
+        "mrr@25": 0.39876189835665005,
+        "seconds": 321.7
+      },
+      "np_class2": {
+        "mrr@25": 0.448070197101772,
+        "seconds": 82.8
+      }
+    },
+    "objective": 0.4971459949569882
+  },
+  "note": "local test.parquet consists of training examples; this file checks format/runtime only",
+  "leaderboard": null
+}

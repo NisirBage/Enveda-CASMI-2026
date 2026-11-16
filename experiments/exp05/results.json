@@ -1,0 +1,343 @@
+{
+  "config": {
+    "experiment": "exp05",
+    "parents": [
+      "exp02",
+      "exp04b"
+    ],
+    "title": "sub002 system: class-1 spectral matching (training candidates) merged with analog-transfer ranking of COCONUT candidates",
+    "hypothesis": "Adding COCONUT candidates ranked by analog transfer raises MRR on class-2 analogues from 0 to roughly the exp04/exp04b level (0.40-0.50), while costing little on class-1 analogues, because true class-1 answers score high on direct spectral match (exp02 median 0.7) and COCONUT candidates are down-weighted by lambda.",
+    "split_version": "v4",
+    "query_sets": {
+      "class1": [
+        "e180_class1",
+        "np_class1"
+      ],
+      "class2": [
+        "rare_np_class2",
+        "np_class2"
+      ]
+    },
+    "candidates": {
+      "train": "training structures with reference spectra within 10 ppm (as exp02); score s1 = entropy mean-of-max against their own spectra",
+      "coconut": "COCONUT 2026-11 entries within 10 ppm, deduplicated by fast InChIKey14 (first in mass order, as exp04), and excluding any whose fast key equals the standard InChIKey14 of a training candidate in the same window; score s2 = analog_wmean (exp04: sum_k s_k*T(c,n_k)/sum_k s_k, top 10 spectral neighbours over the whole reference library, Morgan r2 2048 Tanimoto)"
+    },
+    "merge": "final score = s1 for training candidates, lambda * s2 for COCONUT candidates; descending, ties by |ppm| then hash; top 25, padded with next-nearest-mass training structures",
+    "lambda_grid": [
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5
+    ],
+    "selection_objective": "0.2 * MRR(e180_class1) + 0.8 * MRR(rare_np_class2), the two less popularity-biased sets, weighted by the leaderboard-implied class mix (sub001: ~16-24% class 1)",
+    "checks": "np_class1 and np_class2 reported for the selected lambda, not used for selection",
+    "evaluation": "key-based ranks for the lambda grid (training keys; COCONUT keys from the exact scoring-key cache, which covers every same-composition candidate within 10 ppm of each answer); ported official scorer for the selected lambda on all four sets",
+    "implementation": "casmi.pipeline2: numpy + pyarrow only (no RDKit at inference). Fingerprints are precomputed offline with RDKit 2026.03.3 (scripts/build_submission_assets.py), and Tanimoto uses a byte-popcount table",
+    "seed": 20261116
+  },
+  "limit": null,
+  "grid": {
+    "0.5": {
+      "e180_class1": {
+        "n": 500,
+        "mrr@25": 0.8950046035805627,
+        "recall@1": 0.838,
+        "recall@5": 0.97,
+        "recall@10": 0.978,
+        "recall@25": 0.982,
+        "recall@100": 0.992,
+        "recall@pool": 1.0
+      },
+      "np_class1": {
+        "n": 250,
+        "mrr@25": 0.9096380952380952,
+        "recall@1": 0.856,
+        "recall@5": 0.972,
+        "recall@10": 0.976,
+        "recall@25": 0.98,
+        "recall@100": 0.988,
+        "recall@pool": 1.0
+      },
+      "rare_np_class2": {
+        "n": 500,
+        "mrr@25": 0.28781446172424363,
+        "recall@1": 0.146,
+        "recall@5": 0.458,
+        "recall@10": 0.584,
+        "recall@25": 0.734,
+        "recall@100": 0.872,
+        "recall@pool": 0.936
+      },
+      "np_class2": {
+        "n": 250,
+        "mrr@25": 0.27693796535511567,
+        "recall@1": 0.128,
+        "recall@5": 0.464,
+        "recall@10": 0.644,
+        "recall@25": 0.784,
+        "recall@100": 0.956,
+        "recall@pool": 0.964
+      },
+      "objective": 0.40925249009550746
+    },
+    "0.75": {
+      "e180_class1": {
+        "n": 500,
+        "mrr@25": 0.8950046035805627,
+        "recall@1": 0.838,
+        "recall@5": 0.97,
+        "recall@10": 0.978,
+        "recall@25": 0.982,
+        "recall@100": 0.992,
+        "recall@pool": 1.0
+      },
+      "np_class1": {
+        "n": 250,
+        "mrr@25": 0.906581954887218,
+        "recall@1": 0.852,
+        "recall@5": 0.972,
+        "recall@10": 0.976,
+        "recall@25": 0.98,
+        "recall@100": 0.988,
+        "recall@pool": 1.0
+      },
+      "rare_np_class2": {
+        "n": 500,
+        "mrr@25": 0.32036527918291013,
+        "recall@1": 0.182,
+        "recall@5": 0.49,
+        "recall@10": 0.61,
+        "recall@25": 0.75,
+        "recall@100": 0.874,
+        "recall@pool": 0.936
+      },
+      "np_class2": {
+        "n": 250,
+        "mrr@25": 0.32280804422197207,
+        "recall@1": 0.164,
+        "recall@5": 0.524,
+        "recall@10": 0.676,
+        "recall@25": 0.828,
+        "recall@100": 0.96,
+        "recall@pool": 0.964
+      },
+      "objective": 0.4352931440624407
+    },
+    "1.0": {
+      "e180_class1": {
+        "n": 500,
+        "mrr@25": 0.8949823813583405,
+        "recall@1": 0.838,
+        "recall@5": 0.97,
+        "recall@10": 0.978,
+        "recall@25": 0.982,
+        "recall@100": 0.992,
+        "recall@pool": 1.0
+      },
+      "np_class1": {
+        "n": 250,
+        "mrr@25": 0.8990080808080808,
+        "recall@1": 0.848,
+        "recall@5": 0.96,
+        "recall@10": 0.972,
+        "recall@25": 0.976,
+        "recall@100": 0.988,
+        "recall@pool": 1.0
+      },
+      "rare_np_class2": {
+        "n": 500,
+        "mrr@25": 0.3515334438308883,
+        "recall@1": 0.212,
+        "recall@5": 0.508,
+        "recall@10": 0.624,
+        "recall@25": 0.756,
+        "recall@100": 0.874,
+        "recall@pool": 0.936
+      },
+      "np_class2": {
+        "n": 250,
+        "mrr@25": 0.3719063103349441,
+        "recall@1": 0.216,
+        "recall@5": 0.556,
+        "recall@10": 0.692,
+        "recall@25": 0.852,
+        "recall@100": 0.96,
+        "recall@pool": 0.964
+      },
+      "objective": 0.46022323133637877
+    },
+    "1.25": {
+      "e180_class1": {
+        "n": 500,
+        "mrr@25": 0.8931157146916738,
+        "recall@1": 0.836,
+        "recall@5": 0.97,
+        "recall@10": 0.976,
+        "recall@25": 0.98,
+        "recall@100": 0.992,
+        "recall@pool": 1.0
+      },
+      "np_class1": {
+        "n": 250,
+        "mrr@25": 0.8743041771094403,
+        "recall@1": 0.812,
+        "recall@5": 0.944,
+        "recall@10": 0.96,
+        "recall@25": 0.968,
+        "recall@100": 0.984,
+        "recall@pool": 1.0
+      },
+      "rare_np_class2": {
+        "n": 500,
+        "mrr@25": 0.37966730120113956,
+        "recall@1": 0.248,
+        "recall@5": 0.532,
+        "recall@10": 0.64,
+        "recall@25": 0.758,
+        "recall@100": 0.876,
+        "recall@pool": 0.936
+      },
+      "np_class2": {
+        "n": 250,
+        "mrr@25": 0.416217359474106,
+        "recall@1": 0.268,
+        "recall@5": 0.592,
+        "recall@10": 0.72,
+        "recall@25": 0.86,
+        "recall@100": 0.96,
+        "recall@pool": 0.964
+      },
+      "objective": 0.4823569838992464
+    },
+    "1.5": {
+      "e180_class1": {
+        "n": 500,
+        "mrr@25": 0.8906823813583404,
+        "recall@1": 0.834,
+        "recall@5": 0.968,
+        "recall@10": 0.976,
+        "recall@25": 0.98,
+        "recall@100": 0.992,
+        "recall@pool": 1.0
+      },
+      "np_class1": {
+        "n": 250,
+        "mrr@25": 0.8300503531556164,
+        "recall@1": 0.756,
+        "recall@5": 0.916,
+        "recall@10": 0.932,
+        "recall@25": 0.956,
+        "recall@100": 0.984,
+        "recall@pool": 1.0
+      },
+      "rare_np_class2": {
+        "n": 500,
+        "mrr@25": 0.39876189835665005,
+        "recall@1": 0.27,
+        "recall@5": 0.558,
+        "recall@10": 0.642,
+        "recall@25": 0.76,
+        "recall@100": 0.876,
+        "recall@pool": 0.936
+      },
+      "np_class2": {
+        "n": 250,
+        "mrr@25": 0.448070197101772,
+        "recall@1": 0.308,
+        "recall@5": 0.624,
+        "recall@10": 0.732,
+        "recall@25": 0.872,
+        "recall@100": 0.96,
+        "recall@pool": 0.964
+      },
+      "objective": 0.4971459949569882
+    }
+  },
+  "selected_lambda": 1.5,
+  "class1_only": {
+    "e180_class1": {
+      "n": 500,
+      "mrr@25": 0.898995220422852,
+      "recall@1": 0.842,
+      "recall@5": 0.974,
+      "recall@10": 0.978,
+      "recall@25": 0.988,
+      "recall@100": 0.996,
+      "recall@pool": 1.0
+    },
+    "np_class1": {
+      "n": 250,
+      "mrr@25": 0.910438961038961,
+      "recall@1": 0.856,
+      "recall@5": 0.972,
+      "recall@10": 0.976,
+      "recall@25": 0.988,
+      "recall@100": 0.996,
+      "recall@pool": 1.0
+    },
+    "rare_np_class2": {
+      "n": 500,
+      "mrr@25": 0.12930008542809998,
+      "recall@1": 0.046,
+      "recall@5": 0.208,
+      "recall@10": 0.336,
+      "recall@25": 0.5,
+      "recall@100": 0.756,
+      "recall@pool": 0.936
+    },
+    "np_class2": {
+      "n": 250,
+      "mrr@25": 0.08033129603125969,
+      "recall@1": 0.024,
+      "recall@5": 0.1,
+      "recall@10": 0.216,
+      "recall@25": 0.484,
+      "recall@100": 0.792,
+      "recall@pool": 0.964
+    }
+  },
+  "official": {
+    "e180_class1": {
+      "mrr@25": 0.8906823813583404,
+      "seconds": 12.9
+    },
+    "np_class1": {
+      "mrr@25": 0.8300503531556164,
+      "seconds": 79.5
+    },
+    "rare_np_class2": {
+      "mrr@25": 0.39876189835665005,
+      "seconds": 321.7
+    },
+    "np_class2": {
+      "mrr@25": 0.448070197101772,
+      "seconds": 82.8
+    }
+  },
+  "runtime_seconds": 1772.2,
+  "peak_memory_mb": 1892.9,
+  "versions": {
+    "python": "3.13.7",
+    "rdkit": "2026.03.3",
+    "pyarrow": "26.0.1"
+  },
+  "inputs": {
+    "assets": {
+      "structure_map.parquet": {
+        "sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+        "bytes": 25639119
+      },
+      "coconut.parquet": {
+        "sha256": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+        "bytes": 40502679
+      }
+    },
+    "splits": {
+      "molecule_folds.parquet": "446f3f5cad972ca5ba1c9031049797eae85389af4214cc197642f352aa8a3faa",
+      "queries.parquet": "d34c2975a352aed667efeaa2e421033bdf7cfdaaa25350c4cb5509adaa727821",
+      "query_molecules.parquet": "96fd1636a855230fbd5a8d8cb579f649e89276f3ef59550e34a8f014070b86f3",
+      "exclusions.parquet": "a6960c1806143efcaea1a386485c097caddaa123c13822ddf2f8797f6be27d88"
+    }
+  }
+}

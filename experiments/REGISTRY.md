@@ -32,6 +32,13 @@ Same rankers on rare natural products (splits_v4 `rare_np_class2`, non-timsTOF q
 | exp04b | COCONUT prior | 0.257 | 0.551 | **Selection artefact confirmed.** Don't weight it on np_class2 |
 | exp04b | **analog_wmean** | **0.400** | 0.498 | **Current class-2 ranker** (+0.138 ± 0.018 over the prior) |
 
+Merged system (sub002), splits_v4:
+
+| ID | λ | e180_class1 | np_class1 | rare_np_class2 | np_class2 | Status / decision |
+|---|---:|---:|---:|---:|---:|---|
+| exp05 | 0 (class-1 only) | 0.899 | 0.910 | 0.129 | 0.080 | Baseline |
+| exp05 | **1.5** (grid edge) | 0.891 | 0.830 | **0.399** | **0.448** | **sub002.** Re-check λ beyond the grid (exp05b) |
+
 Table for exp01/exp01b (splits_v1; e180_class1 didn't exist yet):
 
 | ID | Parent | What | np_class1 | p1_random | p1_nplike | p2_nplike | Status / decision |

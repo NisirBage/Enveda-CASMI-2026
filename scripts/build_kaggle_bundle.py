@@ -9,7 +9,11 @@
 
 Nothing is uploaded by this script.
 
-Usage:  python scripts/build_kaggle_bundle.py --user <kaggle-username>
+--system v2 (sub002, exp05) builds data/processed/kaggle_upload_v2/ instead: dataset `<user>/casmi26-bundle-v2`
+(casmi/{__init__,adducts,spectra,fragindex,pipeline2}.py, structure_map.parquet and coconut.parquet with fingerprints,
+sub002_settings.json) and notebook `<user>/casmi26-exp05-coconut` (from kaggle/casmi_submission_v2.py).
+
+Usage:  python scripts/build_kaggle_bundle.py --user <kaggle-username> [--system v1|v2]
 """
 
 from __future__ import annotations
@@ -23,32 +27,48 @@ import subprocess
 import sys
 
 COMPETITION = "enveda-CASMI26-molecule-id-mass-spectra"
-MODULES = ["__init__.py", "adducts.py", "spectra.py", "pipeline.py"]
+SYSTEMS = {
+    "v1": {"modules": ["__init__.py", "adducts.py", "spectra.py", "pipeline.py"],
+           "assets": ["data/processed/submission_bundle/structure_map.parquet"],
+           "notebook": "kaggle/casmi_submission.py", "root": "data/processed/kaggle_upload",
+           "dataset": "casmi26-bundle", "kernel": "casmi26-exp02-retrieval"},
+    "v2": {"modules": ["__init__.py", "adducts.py", "spectra.py", "fragindex.py", "pipeline2.py"],
+           "assets": ["data/processed/submission_bundle_v2/structure_map.parquet",
+                      "data/processed/submission_bundle_v2/coconut.parquet",
+                      "data/processed/submission_bundle_v2/sub002_settings.json"],
+           "notebook": "kaggle/casmi_submission_v2.py", "root": "data/processed/kaggle_upload_v2",
+           "dataset": "casmi26-bundle-v2", "kernel": "casmi26-exp05-coconut"},
+}
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--user", required=True)
-    ap.add_argument("--dataset-slug", default="casmi26-bundle")
-    ap.add_argument("--kernel-slug", default="casmi26-exp02-retrieval")
+    ap.add_argument("--system", choices=sorted(SYSTEMS), default="v1")
+    ap.add_argument("--dataset-slug", default=None)
+    ap.add_argument("--kernel-slug", default=None)
     args = ap.parse_args()
+    sysd = SYSTEMS[args.system]
+    args.dataset_slug = args.dataset_slug or sysd["dataset"]
+    args.kernel_slug = args.kernel_slug or sysd["kernel"]
 
-    root = os.path.join("data", "processed", "kaggle_upload")
+    root = sysd["root"]
     ds, nb = os.path.join(root, "dataset"), os.path.join(root, "notebook")
     shutil.rmtree(root, ignore_errors=True)
     os.makedirs(os.path.join(ds, "casmi"))
     os.makedirs(nb)
 
-    for m in MODULES:
+    for m in sysd["modules"]:
         shutil.copy2(os.path.join("src", "casmi", m), os.path.join(ds, "casmi", m))
-    shutil.copy2(os.path.join("data", "processed", "submission_bundle", "structure_map.parquet"), ds)
+    for a in sysd["assets"]:
+        shutil.copy2(a, ds)
     with open(os.path.join(ds, "dataset-metadata.json"), "w") as fh:
-        json.dump({"title": "casmi26-bundle", "id": f"{args.user}/{args.dataset_slug}",
+        json.dump({"title": args.dataset_slug, "id": f"{args.user}/{args.dataset_slug}",
                    "licenses": [{"name": "CC-BY-NC-4.0"}]}, fh, indent=2)
 
     nb_path = os.path.join(nb, "casmi-submission.ipynb")
     subprocess.run([sys.executable, "-m", "jupytext", "--to", "ipynb", "-o", nb_path,
-                    os.path.join("kaggle", "casmi_submission.py")], check=True)
+                    sysd["notebook"]], check=True)
     # Kaggle runs notebooks through papermill, which refuses a notebook without a kernelspec
     nbj = json.load(open(nb_path, encoding="utf-8"))
     nbj.setdefault("metadata", {})["kernelspec"] = {"display_name": "Python 3", "language": "python", "name": "python3"}

@@ -1,0 +1,35 @@
+    e180_class1 [    4.1s] train metadata: 2,539,608 spectra; candidate pool 274,195 structures
+    e180_class1 [   41.5s] reference spectra: 242,386 class-1, 706,900 neighbour-index (858,771 distinct)
+    e180_class1 [  223.5s] loaded peaks (242,386 class-1, 706,900 index)
+    e180_class1 [  233.3s] neighbour index: 497,334 positive / 209,566 negative spectra
+    e180_class1 [  395.6s] scored 500 molecules
+[  420.9s] e180_class1: scored 500 molecules  (peak 1728 MB)
+    np_class1 [    3.4s] train metadata: 2,539,608 spectra; candidate pool 274,195 structures
+    np_class1 [   38.7s] reference spectra: 50,547 class-1, 706,990 neighbour-index (742,690 distinct)
+    np_class1 [  193.2s] loaded peaks (50,547 class-1, 706,990 index)
+    np_class1 [  202.0s] neighbour index: 497,367 positive / 209,623 negative spectra
+    np_class1 [  267.6s] scored 250 molecules
+[  690.0s] np_class1: scored 250 molecules  (peak 1728 MB)
+    rare_np_class2 [    3.9s] train metadata: 2,539,608 spectra; candidate pool 273,695 structures
+    rare_np_class2 [   41.5s] reference spectra: 58,663 class-1, 706,116 neighbour-index (746,251 distinct)
+    rare_np_class2 [  202.7s] loaded peaks (58,663 class-1, 706,116 index)
+    rare_np_class2 [  214.1s] neighbour index: 496,712 positive / 209,404 negative spectra
+    rare_np_class2 [  287.9s] scored 500 molecules
+[  990.4s] rare_np_class2: scored 500 molecules  (peak 1728 MB)
+    np_class2 [    3.4s] train metadata: 2,539,608 spectra; candidate pool 273,945 structures
+    np_class2 [   38.4s] reference spectra: 44,943 class-1, 706,080 neighbour-index (736,932 distinct)
+    np_class2 [  195.2s] loaded peaks (44,943 class-1, 706,080 index)
+    np_class2 [  204.4s] neighbour index: 496,869 positive / 209,211 negative spectra
+    np_class2 [  276.2s] scored 250 molecules
+[ 1268.4s] np_class2: scored 250 molecules  (peak 1893 MB)
+[ 1269.3s] lambda=0.5: objective=0.4093 {"e180_class1": 0.895, "np_class1": 0.9096, "rare_np_class2": 0.2878, "np_class2": 0.2769}  (peak 1893 MB)
+[ 1270.1s] lambda=0.75: objective=0.4353 {"e180_class1": 0.895, "np_class1": 0.9066, "rare_np_class2": 0.3204, "np_class2": 0.3228}  (peak 1893 MB)
+[ 1270.8s] lambda=1.0: objective=0.4602 {"e180_class1": 0.895, "np_class1": 0.899, "rare_np_class2": 0.3515, "np_class2": 0.3719}  (peak 1893 MB)
+[ 1271.6s] lambda=1.25: objective=0.4824 {"e180_class1": 0.8931, "np_class1": 0.8743, "rare_np_class2": 0.3797, "np_class2": 0.4162}  (peak 1893 MB)
+[ 1272.3s] lambda=1.5: objective=0.4971 {"e180_class1": 0.8907, "np_class1": 0.8301, "rare_np_class2": 0.3988, "np_class2": 0.4481}  (peak 1893 MB)
+[ 1272.4s] selected lambda = 1.5  (peak 1893 MB)
+[ 1286.0s] official e180_class1: 0.8907  (peak 1893 MB)
+[ 1365.4s] official np_class1: 0.8301  (peak 1893 MB)
+[ 1687.1s] official rare_np_class2: 0.3988  (peak 1893 MB)
+[ 1770.0s] official np_class2: 0.4481  (peak 1893 MB)
+[ 1772.2s] done  (peak 1893 MB)
