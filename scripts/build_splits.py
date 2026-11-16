@@ -182,7 +182,12 @@ def main() -> None:
         non_enveda = np.array([any(l not in ("enveda-180", NP_LIB) for l in ls) for ls in libs])
         in_e180 = np.array(["enveda-180" in ls for ls in libs])
         sets["e180_class1"] = sample(eligible & in_e180 & non_enveda, "e180_class1", N_QUERY_MOLECULES)
-    ROW_EXCLUSION_LIB = {"np_class1": NP_LIB, "e180_class1": "enveda-180"}
+    if args.version not in ("v1", "v2"):
+        # v3+: in-domain class-2 analogue. Same 250 natural products and the same query spectra as np_class1, but
+        # every spectrum of each answer is removed, so the answer is reachable only through a structure database.
+        sets["np_class2"] = list(sets["np_class1"])
+    ROW_EXCLUSION_LIB = {"np_class1": NP_LIB, "e180_class1": "enveda-180", "np_class2": NP_LIB}
+    QUERY_SALT = {"np_class2": "np_class1"}  # identical query spectra to np_class1
 
     # ---- query spectra ------------------------------------------------------------------------
     row_ids = sp["row_id"].to_numpy()
@@ -202,7 +207,8 @@ def main() -> None:
             idxs = rows_by_mol.get(k, [])
             if name in ROW_EXCLUSION_LIB:
                 idxs = [i for i in idxs if sp_lib[i] == ROW_EXCLUSION_LIB[name]]
-            idxs = sorted(idxs, key=lambda i: stable_hash(str(row_ids[i]), name))[:MAX_SPECTRA_PER_QUERY_MOLECULE]
+            salt = QUERY_SALT.get(name, name)
+            idxs = sorted(idxs, key=lambda i: stable_hash(str(row_ids[i]), salt))[:MAX_SPECTRA_PER_QUERY_MOLECULE]
             for i in sorted(idxs):
                 q_rows.append((name, int(row_ids[i]), k))
         if name == "np_class1":
@@ -214,7 +220,7 @@ def main() -> None:
             for i in np.flatnonzero(np.array([l == "enveda-180" for l in sp_lib])):
                 if sp_keys[i] in mol_set:
                     excl.append((name, "row", str(int(row_ids[i]))))
-        elif name.startswith("p1"):
+        elif name.startswith("p1") or name == "np_class2":
             excl += [(name, "molecule", k) for k in mols]
         else:  # p2: remove every molecule in the same scaffold group as any query molecule
             groups = {p2_group[key_idx[k]] for k in mols}

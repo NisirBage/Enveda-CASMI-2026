@@ -1,0 +1,19 @@
+{
+  "experiment": "exp03",
+  "title": "Coverage of a COCONUT + training-structure candidate pool for class-2/3 analogues (no ranking)",
+  "hypothesis": "For natural-product queries whose answer has no reference spectra (np_class2), COCONUT contains the answer for most molecules within a 10 ppm window, at a manageable pool size. For drug-like novel sets (p1_*, p2_*) COCONUT coverage is low, because they aren't natural products. If np_class2 coverage is low, ranking work on COCONUT can't pay off, and a different candidate source (PubChem subset or generation) is needed.",
+  "split_version": "v3",
+  "query_sets": ["np_class2", "p1_random", "p1_nplike", "p2_nplike", "np_class1"],
+  "query_sets_note": "np_class1 is included as a sanity check: its answers are in the training pool, so combined coverage must be 1.0.",
+  "neutral_mass": "median over the molecule's query spectra (as exp01/exp02)",
+  "ppm_windows": [5, 10, 20],
+  "primary_ppm_window": 10,
+  "pools": {
+    "train": "reference structures under the query set's reference rule (casmi.candidates.CandidateIndex)",
+    "coconut": "data/interim/coconut_structures.parquet (COCONUT 2026-11, largest fragment), by exact_mass",
+    "combined": "union, deduplicated by scoring key where computed, otherwise by fast InChIKey14"
+  },
+  "answer_match": "exact: candidate scoring IK14 == answer scoring IK14. First via fast InChIKey14 equality (confirmed with the scoring key), then by computing scoring keys only for window candidates with the same heavy-atom composition as the answer (the same gate the official scorer uses). Exact for all sets.",
+  "metrics": ["coverage@window (answer in pool)", "pool size median/p90/max", "coverage by mass bin", "fraction of answers in COCONUT at all (any mass)"],
+  "seed": 20261116
+}

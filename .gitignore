@@ -8,6 +8,7 @@ __pycache__/
 data/raw/
 data/interim/
 data/processed/
+data/external/
 
 # Large experiment artifacts (configs, metrics and reports ARE tracked)
 experiments/**/artifacts/

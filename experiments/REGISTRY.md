@@ -11,6 +11,12 @@ The metric is the official MRR@25 (ported scorer, RDKit 2026.03.3). Splits are `
 | exp02 | exp01b | entropy + popularity (RRF k=60) | 0.909 | 0.654 | | | | Reject |
 | exp02 | exp01b | popularity on e180_class1 | | 0.236 | | | | Confirms exp01b's 0.867 was a selection artefact |
 
+Coverage only (no ranking), splits_v3:
+
+| ID | What | np_class2 coverage @10 ppm | p* sets | Status / decision |
+|---|---|---:|---:|---|
+| exp03 | COCONUT 2026-11 candidate pool (median 75.5 entries) | **0.996** (train pool: 0) | 0.000 | Adopt COCONUT for class 2. Ranking is now the bottleneck |
+
 Table for exp01/exp01b (splits_v1; e180_class1 didn't exist yet):
 
 | ID | Parent | What | np_class1 | p1_random | p1_nplike | p2_nplike | Status / decision |

@@ -17,9 +17,15 @@ import pyarrow.parquet as pq  # noqa: E402
 from casmi.splits import QUERY_SETS, load_query_set, splits_dir  # noqa: E402
 
 SPECTRA = "data/interim/spectra_meta.parquet"
-VERSION = "v2" if os.path.exists(os.path.join(splits_dir("v2"), "manifest.json")) else "v1"
-SETS = QUERY_SETS if VERSION != "v1" else tuple(n for n in QUERY_SETS if n != "e180_class1")
+VERSION = next((v for v in ("v3", "v2", "v1") if os.path.exists(os.path.join(splits_dir(v), "manifest.json"))), "v1")
 BUILT = os.path.exists(os.path.join(splits_dir(VERSION), "manifest.json")) and os.path.exists(SPECTRA)
+if BUILT:
+    import json
+
+    _built_sets = set(json.load(open(os.path.join(splits_dir(VERSION), "manifest.json")))["summary"])
+    SETS = tuple(n for n in QUERY_SETS if n in _built_sets)
+else:
+    SETS = ()
 
 
 @unittest.skipUnless(BUILT, "splits / spectra_meta not built")
@@ -41,7 +47,9 @@ class TestSplitLeakage(unittest.TestCase):
             self.assertEqual(overlap, 0, name)
 
     def test_novel_sets_remove_answer_molecules(self):
-        for name in ("p1_random", "p1_nplike", "p2_nplike"):
+        for name in ("p1_random", "p1_nplike", "p2_nplike", "np_class2"):
+            if name not in self.sets:
+                continue
             qs = self.sets[name]
             ref = self._ref(qs)
             hits = pc.sum(pc.is_in(ref["scoring_ik14"], qs.molecules["scoring_ik14"])).as_py()
