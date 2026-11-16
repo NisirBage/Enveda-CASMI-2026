@@ -17,7 +17,7 @@ import pyarrow.parquet as pq  # noqa: E402
 from casmi.splits import QUERY_SETS, load_query_set, splits_dir  # noqa: E402
 
 SPECTRA = "data/interim/spectra_meta.parquet"
-VERSION = next((v for v in ("v3", "v2", "v1") if os.path.exists(os.path.join(splits_dir(v), "manifest.json"))), "v1")
+VERSION = next((v for v in ("v4", "v3", "v2", "v1") if os.path.exists(os.path.join(splits_dir(v), "manifest.json"))), "v1")
 BUILT = os.path.exists(os.path.join(splits_dir(VERSION), "manifest.json")) and os.path.exists(SPECTRA)
 if BUILT:
     import json
@@ -47,7 +47,7 @@ class TestSplitLeakage(unittest.TestCase):
             self.assertEqual(overlap, 0, name)
 
     def test_novel_sets_remove_answer_molecules(self):
-        for name in ("p1_random", "p1_nplike", "p2_nplike", "np_class2"):
+        for name in ("p1_random", "p1_nplike", "p2_nplike", "np_class2", "rare_np_class2"):
             if name not in self.sets:
                 continue
             qs = self.sets[name]
@@ -85,7 +85,10 @@ class TestSplitLeakage(unittest.TestCase):
         for name, qs in self.sets.items():
             rows = self.sp.filter(pc.is_in(self.sp["row_id"], qs.queries["row_id"]))
             self.assertEqual(rows.num_rows, qs.queries.num_rows, name)
-            self.assertTrue(all(rows["is_timstof"].to_pylist()), name)
+            if name == "rare_np_class2":  # by design: queried with the molecule's own non-timsTOF spectra
+                self.assertFalse(any(rows["is_timstof"].to_pylist()), name)
+            else:
+                self.assertTrue(all(rows["is_timstof"].to_pylist()), name)
             self.assertTrue(set(rows["adduct"].to_pylist()) <= test_adducts, name)
             truth = dict(zip(rows["row_id"].to_pylist(), rows["scoring_ik14"].to_pylist()))
             for r, k in zip(qs.queries["row_id"].to_pylist(), qs.queries["scoring_ik14"].to_pylist()):

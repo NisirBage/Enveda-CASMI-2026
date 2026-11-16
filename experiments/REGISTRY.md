@@ -25,6 +25,13 @@ Class-2 ranking on np_class2 (splits_v3; COCONUT candidates, median 40 distinct)
 | exp04 | COCONUT prior (entries per structure) | 0.551 | Likely inflated by common-compound selection. Needs a less biased set |
 | exp04 | analog transfer, max(s × Tanimoto) over 10 spectral neighbours | 0.509 | Retain. Strong when neighbours are close analogues (0.72 at Tanimoto ≥ 0.7) |
 
+Same rankers on rare natural products (splits_v4 `rare_np_class2`, non-timsTOF queries):
+
+| ID | Ranker | rare_np_class2 MRR@25 | np_class2 (exp04) | Status / decision |
+|---|---|---:|---:|---|
+| exp04b | COCONUT prior | 0.257 | 0.551 | **Selection artefact confirmed.** Don't weight it on np_class2 |
+| exp04b | **analog_wmean** | **0.400** | 0.498 | **Current class-2 ranker** (+0.138 ± 0.018 over the prior) |
+
 Table for exp01/exp01b (splits_v1; e180_class1 didn't exist yet):
 
 | ID | Parent | What | np_class1 | p1_random | p1_nplike | p2_nplike | Status / decision |

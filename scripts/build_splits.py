@@ -149,7 +149,7 @@ def main() -> None:
 
     # ---- spectrum-level eligibility ----------------------------------------------------------
     sp = pq.read_table("data/interim/spectra_meta.parquet",
-                       columns=["row_id", "ingest_lib", "adduct", "is_timstof", "scoring_ik14"])
+                       columns=["row_id", "ingest_lib", "adduct", "is_timstof", "scoring_ik14", "precursor_error_ppm"])
     test_adduct = pc.is_in(sp["adduct"], pa.array(TEST_ADDUCTS))
     tims_rows = sp.filter(pc.and_(sp["is_timstof"], test_adduct))
     tims_mols = set(pc.unique(tims_rows["scoring_ik14"]).to_pylist())
@@ -186,6 +186,29 @@ def main() -> None:
         # v3+: in-domain class-2 analogue. Same 250 natural products and the same query spectra as np_class1, but
         # every spectrum of each answer is removed, so the answer is reachable only through a structure database.
         sets["np_class2"] = list(sets["np_class1"])
+    rare_rows: dict[str, list[int]] = {}
+    if args.version not in ("v1", "v2", "v3"):
+        # v4+: rare natural-product class-2 analogue (less biased towards common compounds than np_class2).
+        # Molecules with spectra in exactly one non-Enveda library, NP-likeness >= 1.0, test mass range, and whose
+        # standard InChIKey14 is in COCONUT 2026-11. Queries are their own (non-timsTOF) test-adduct spectra with
+        # |precursor_error_ppm| <= 20. The molecule is removed from the reference entirely.
+        coco_fast = set(pq.read_table("data/interim/coconut_structures.parquet", columns=["fast_ik14"])["fast_ik14"].to_pylist())
+        st = pq.read_table("data/interim/structures.parquet", columns=["scoring_ik14", "inchikey14"])
+        in_coco = {k for k, f in zip(st["scoring_ik14"].to_pylist(), st["inchikey14"].to_pylist()) if f in coco_fast}
+        del st, coco_fast
+        err = sp["precursor_error_ppm"].to_numpy(zero_copy_only=False)
+        okq = (~sp["is_timstof"].to_numpy(zero_copy_only=False)) & test_adduct.to_numpy(zero_copy_only=False) \
+            & (np.isnan(err) | (np.abs(err) <= 20))
+        sk = sp["scoring_ik14"].to_pylist()
+        for i in np.flatnonzero(okq):
+            rare_rows.setdefault(sk[i], []).append(i)
+        del sk, err, okq
+        rare_pool = np.array([
+            len(ls) == 1 and ls[0] not in ("enveda-180", NP_LIB) and (nps[i] >= 1.0)
+            and MASS_RANGE[0] <= mass[i] <= MASS_RANGE[1] and keys[i] in in_coco and keys[i] in rare_rows
+            for i, ls in enumerate(libs)
+        ])
+        sets["rare_np_class2"] = sample(rare_pool, "rare_np_class2", N_QUERY_MOLECULES)
     ROW_EXCLUSION_LIB = {"np_class1": NP_LIB, "e180_class1": "enveda-180", "np_class2": NP_LIB}
     QUERY_SALT = {"np_class2": "np_class1"}  # identical query spectra to np_class1
 
@@ -204,7 +227,7 @@ def main() -> None:
     for name, mols in sets.items():
         mol_set = set(mols)
         for k in mols:
-            idxs = rows_by_mol.get(k, [])
+            idxs = rare_rows.get(k, []) if name == "rare_np_class2" else rows_by_mol.get(k, [])
             if name in ROW_EXCLUSION_LIB:
                 idxs = [i for i in idxs if sp_lib[i] == ROW_EXCLUSION_LIB[name]]
             salt = QUERY_SALT.get(name, name)
@@ -220,7 +243,7 @@ def main() -> None:
             for i in np.flatnonzero(np.array([l == "enveda-180" for l in sp_lib])):
                 if sp_keys[i] in mol_set:
                     excl.append((name, "row", str(int(row_ids[i]))))
-        elif name.startswith("p1") or name == "np_class2":
+        elif name.startswith("p1") or name in ("np_class2", "rare_np_class2"):
             excl += [(name, "molecule", k) for k in mols]
         else:  # p2: remove every molecule in the same scaffold group as any query molecule
             groups = {p2_group[key_idx[k]] for k in mols}

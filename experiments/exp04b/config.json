@@ -1,0 +1,37 @@
+{
+  "experiment": "exp04b",
+  "parent": "exp04",
+  "title": "exp04's class-2 rankers (unchanged) on rare_np_class2, a less popularity-biased natural-product set",
+  "hypothesis": "On rare natural products the COCONUT prior drops well below its np_class2 value, and analog transfer drops less, so analog transfer becomes the better class-2 ranker. Caveat: queries here are the molecules' own non-timsTOF spectra (other instruments), so absolute values aren't comparable to the timsTOF test set.",
+  "split_version": "v4",
+  "query_sets": [
+    "rare_np_class2"
+  ],
+  "query_sets_note": "rare_np_class2 (splits_v4): 500 molecules with spectra in exactly one non-Enveda library, NP score >= 1.0, mass 157-1159 Da, InChIKey14 in COCONUT 2026-11; queried with their own test-adduct spectra (|ppm| <= 20); fully removed from the reference.",
+  "candidates": {
+    "source": "COCONUT 2026-11 entries within 10 ppm of the molecule's median neutral mass",
+    "dedup": "fast InChIKey14 (first entry in mass order kept); answer matched by the official scoring key (exp03 cache)"
+  },
+  "neighbour_search": {
+    "reference": "training spectra under np_class2's reference rule (answers fully removed), |precursor_error_ppm| <= 20 or missing",
+    "per_molecule_mode": "up to 2 spectra per (molecule, ionization mode); test adducts first, then hash",
+    "index_peaks": "query: curated top 50; reference: curated top 20; both entropy-weighted (Li et al. 2021)",
+    "similarity": "flash-style entropy similarity via a sorted fragment index (tolerance 0.01 Da). Matches aren't forced one-to-one, and the score is clipped to [0, 1]",
+    "same_mode_only": true,
+    "molecule_score": "mean over query spectra of max over the neighbour molecule's spectra (as exp02)",
+    "k": 10
+  },
+  "fingerprint": "Morgan radius 2, 2048 bits (RDKit), Tanimoto",
+  "rankers": {
+    "random": "hash order",
+    "mass": "ascending |ppm|",
+    "coconut_prior": "descending number of COCONUT entries sharing the fast key (stereo/record multiplicity)",
+    "analog_top1": "Tanimoto to the best spectral neighbour",
+    "analog_max": "max over top-k neighbours of (spectral score x Tanimoto)",
+    "analog_wmean": "sum_k s_k * T(c, n_k) / sum_k s_k over the top-k neighbours"
+  },
+  "tiebreak": "coconut_prior, then |ppm|, then hash",
+  "seed": 20261116,
+  "official_scoring": "ported official scorer on top-25 SMILES for the best analog ranker and for coconut_prior",
+  "reason_for_new_experiment": "exp04's COCONUT prior (0.551) may be inflated because np_class2 consists of deliberately common natural products. This re-runs the identical pre-registered rankers on rare natural products (one library only, NP-likeness >= 1.0, in COCONUT), with no change to any method parameter."
+}

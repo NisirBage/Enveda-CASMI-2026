@@ -17,6 +17,7 @@ import sys
 import time
 from bisect import bisect_left, bisect_right
 from collections import Counter
+from multiprocessing import Pool
 
 import numpy as np
 import pyarrow as pa
@@ -26,16 +27,27 @@ import pyarrow.parquet as pq
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "src"))
 
-CFG = json.load(open(os.path.join(HERE, "config.json")))
-SEED = CFG["seed"]
 TRAIN = "data/raw/train.parquet"
+KEY_CACHE = "data/interim/coconut_scoring_keys.parquet"
+# The runner is shared: `python experiments/exp04/run.py [EXP_DIR]` reads EXP_DIR/config.json and writes there.
+_dir_args = [a for a in sys.argv[1:] if not a.startswith("-") and os.path.isdir(a)]
+EXP_DIR = os.path.abspath(_dir_args[0]) if _dir_args else HERE
+CFG = json.load(open(os.path.join(EXP_DIR, "config.json")))
+SEED = CFG["seed"]
+
+
+def _canon(smiles: str):
+    from casmi.identity import canonicalize_smiles_to_ik14
+
+    return smiles, canonicalize_smiles_to_ik14(smiles)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("exp_dir", nargs="?", default=None)
     ap.add_argument("--limit", type=int, default=None)
     args = ap.parse_args()
-    out_dir = HERE if args.limit is None else os.path.join(HERE, "smoke")
+    out_dir = EXP_DIR if args.limit is None else os.path.join(EXP_DIR, "smoke")
     os.makedirs(out_dir, exist_ok=True)
 
     import rdkit
@@ -152,16 +164,37 @@ def main() -> None:
     log("neighbour search done")
 
     # ---- COCONUT candidates ------------------------------------------------------------------
-    coco = pq.read_table("data/interim/coconut_structures.parquet", columns=["smiles", "fast_ik14", "exact_mass"])
+    coco = pq.read_table("data/interim/coconut_structures.parquet",
+                         columns=["smiles", "fast_ik14", "exact_mass", "heavy_atom_composition"])
     coco = coco.filter(pc.is_valid(coco["fast_ik14"]))
     prior = Counter(coco["fast_ik14"].to_pylist())
     order = np.argsort(coco["exact_mass"].to_numpy(), kind="stable")
     c_mass = coco["exact_mass"].to_numpy()[order].tolist()
     c_smiles = pc.take(coco["smiles"], pa.array(order)).to_pylist()
     c_fast = pc.take(coco["fast_ik14"], pa.array(order)).to_pylist()
+    c_hac = pc.take(coco["heavy_atom_composition"], pa.array(order)).to_pylist()
     del coco
-    kc = pq.read_table("data/interim/coconut_scoring_keys.parquet")
+    kc = pq.read_table(KEY_CACHE)
     key_cache = dict(zip(kc["smiles"].to_pylist(), kc["scoring_ik14"].to_pylist()))
+    del kc
+    # official keys for same-composition candidates that the cache doesn't have yet (needed to locate the answer)
+    from casmi.identity import heavy_atom_composition
+
+    missing = set()
+    for qk, smi in answers.items():
+        hac = ";".join(f"{e}{n}" for e, n in heavy_atom_composition(smi))
+        m = est[qk]
+        for i in range(bisect_left(c_mass, m * (1 - 10e-6)), bisect_right(c_mass, m * (1 + 10e-6))):
+            if c_hac[i] == hac and c_smiles[i] not in key_cache:
+                missing.add(c_smiles[i])
+    if missing:
+        log(f"canonicalizing {len(missing):,} same-composition candidates missing from the key cache")
+        with Pool(4) as pool:
+            for s, k in pool.imap_unordered(_canon, sorted(missing), chunksize=16):
+                key_cache[s] = k
+        pq.write_table(pa.table({"smiles": list(key_cache), "scoring_ik14": list(key_cache.values())}), KEY_CACHE,
+                       compression="zstd")
+        log("key cache updated")
     mt = pq.read_table("data/interim/molecules.parquet", columns=["scoring_ik14", "rep_smiles"])
     rep = dict(zip(mt["scoring_ik14"].to_pylist(), mt["rep_smiles"].to_pylist()))
     del mt

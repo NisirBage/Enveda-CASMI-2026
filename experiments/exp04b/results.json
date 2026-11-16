@@ -1,0 +1,125 @@
+{
+  "config": {
+    "experiment": "exp04b",
+    "parent": "exp04",
+    "title": "exp04's class-2 rankers (unchanged) on rare_np_class2, a less popularity-biased natural-product set",
+    "hypothesis": "On rare natural products the COCONUT prior drops well below its np_class2 value, and analog transfer drops less, so analog transfer becomes the better class-2 ranker. Caveat: queries here are the molecules' own non-timsTOF spectra (other instruments), so absolute values aren't comparable to the timsTOF test set.",
+    "split_version": "v4",
+    "query_sets": [
+      "rare_np_class2"
+    ],
+    "query_sets_note": "rare_np_class2 (splits_v4): 500 molecules with spectra in exactly one non-Enveda library, NP score >= 1.0, mass 157-1159 Da, InChIKey14 in COCONUT 2026-11; queried with their own test-adduct spectra (|ppm| <= 20); fully removed from the reference.",
+    "candidates": {
+      "source": "COCONUT 2026-11 entries within 10 ppm of the molecule's median neutral mass",
+      "dedup": "fast InChIKey14 (first entry in mass order kept); answer matched by the official scoring key (exp03 cache)"
+    },
+    "neighbour_search": {
+      "reference": "training spectra under np_class2's reference rule (answers fully removed), |precursor_error_ppm| <= 20 or missing",
+      "per_molecule_mode": "up to 2 spectra per (molecule, ionization mode); test adducts first, then hash",
+      "index_peaks": "query: curated top 50; reference: curated top 20; both entropy-weighted (Li et al. 2021)",
+      "similarity": "flash-style entropy similarity via a sorted fragment index (tolerance 0.01 Da). Matches aren't forced one-to-one, and the score is clipped to [0, 1]",
+      "same_mode_only": true,
+      "molecule_score": "mean over query spectra of max over the neighbour molecule's spectra (as exp02)",
+      "k": 10
+    },
+    "fingerprint": "Morgan radius 2, 2048 bits (RDKit), Tanimoto",
+    "rankers": {
+      "random": "hash order",
+      "mass": "ascending |ppm|",
+      "coconut_prior": "descending number of COCONUT entries sharing the fast key (stereo/record multiplicity)",
+      "analog_top1": "Tanimoto to the best spectral neighbour",
+      "analog_max": "max over top-k neighbours of (spectral score x Tanimoto)",
+      "analog_wmean": "sum_k s_k * T(c, n_k) / sum_k s_k over the top-k neighbours"
+    },
+    "tiebreak": "coconut_prior, then |ppm|, then hash",
+    "seed": 20261116,
+    "official_scoring": "ported official scorer on top-25 SMILES for the best analog ranker and for coconut_prior",
+    "reason_for_new_experiment": "exp04's COCONUT prior (0.551) may be inflated because np_class2 consists of deliberately common natural products. This re-runs the identical pre-registered rankers on rare natural products (one library only, NP-likeness >= 1.0, in COCONUT), with no change to any method parameter."
+  },
+  "limit": null,
+  "rankers": {
+    "random": {
+      "n": 500,
+      "mrr@25": 0.13738364016758284,
+      "recall@1": 0.058,
+      "recall@5": 0.22,
+      "recall@10": 0.344,
+      "recall@25": 0.522,
+      "recall@100": 0.802,
+      "recall@pool": 0.944
+    },
+    "mass": {
+      "n": 500,
+      "mrr@25": 0.19200800157104975,
+      "recall@1": 0.098,
+      "recall@5": 0.278,
+      "recall@10": 0.418,
+      "recall@25": 0.572,
+      "recall@100": 0.822,
+      "recall@pool": 0.944
+    },
+    "coconut_prior": {
+      "n": 500,
+      "mrr@25": 0.2573505546527178,
+      "recall@1": 0.138,
+      "recall@5": 0.408,
+      "recall@10": 0.534,
+      "recall@25": 0.69,
+      "recall@100": 0.874,
+      "recall@pool": 0.944,
+      "official_mrr@25": 0.2590648403670035,
+      "official_seconds": 426.9,
+      "n_key_vs_official_disagreements": 1
+    },
+    "analog_top1": {
+      "n": 500,
+      "mrr@25": 0.3230857257440963,
+      "recall@1": 0.202,
+      "recall@5": 0.462,
+      "recall@10": 0.572,
+      "recall@25": 0.7,
+      "recall@100": 0.87,
+      "recall@pool": 0.944
+    },
+    "analog_max": {
+      "n": 500,
+      "mrr@25": 0.39541274107602215,
+      "recall@1": 0.256,
+      "recall@5": 0.562,
+      "recall@10": 0.662,
+      "recall@25": 0.77,
+      "recall@100": 0.894,
+      "recall@pool": 0.944
+    },
+    "analog_wmean": {
+      "n": 500,
+      "mrr@25": 0.39996185719255245,
+      "recall@1": 0.272,
+      "recall@5": 0.564,
+      "recall@10": 0.646,
+      "recall@25": 0.764,
+      "recall@100": 0.882,
+      "recall@pool": 0.944,
+      "official_mrr@25": 0.4001118571925525,
+      "official_seconds": 369.1,
+      "n_key_vs_official_disagreements": 2
+    }
+  },
+  "best_analog_ranker": "analog_wmean",
+  "runtime_seconds": 2016.1,
+  "peak_memory_mb": 2292.6,
+  "versions": {
+    "python": "3.13.7",
+    "rdkit": "2026.03.3",
+    "pyarrow": "26.0.1"
+  },
+  "inputs": {
+    "coconut_sha256": "81f3edc1731f01da289fe6b84d162667863e331d52041a781565e1af2eb79939",
+    "splits": {
+      "molecule_folds.parquet": "446f3f5cad972ca5ba1c9031049797eae85389af4214cc197642f352aa8a3faa",
+      "queries.parquet": "d34c2975a352aed667efeaa2e421033bdf7cfdaaa25350c4cb5509adaa727821",
+      "query_molecules.parquet": "96fd1636a855230fbd5a8d8cb579f649e89276f3ef59550e34a8f014070b86f3",
+      "exclusions.parquet": "a6960c1806143efcaea1a386485c097caddaa123c13822ddf2f8797f6be27d88"
+    }
+  }
+}
