@@ -31,7 +31,15 @@ def find_one(pattern: str) -> str:
 TRAIN = find_one("train.parquet")
 TEST = find_one("test.parquet")
 STRUCTURE_MAP = find_one("structure_map.parquet")
-PKG_ROOT = os.path.dirname(os.path.dirname(find_one(os.path.join("casmi", "pipeline.py"))))
+try:
+    PKG_ROOT = os.path.dirname(os.path.dirname(find_one(os.path.join("casmi", "pipeline.py"))))
+except FileNotFoundError:  # the package was uploaded as casmi.zip and not auto-extracted
+    import zipfile
+
+    PKG_ROOT = os.path.join(WORKING, "pkg")
+    with zipfile.ZipFile(find_one("casmi.zip")) as zf:
+        names = zf.namelist()
+        zf.extractall(PKG_ROOT if any(n.startswith("casmi/") for n in names) else os.path.join(PKG_ROOT, "casmi"))
 sys.path.insert(0, PKG_ROOT)
 print(TRAIN, TEST, STRUCTURE_MAP, PKG_ROOT, sep="\n")
 
