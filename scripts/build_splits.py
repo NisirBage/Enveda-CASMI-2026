@@ -22,6 +22,11 @@ Query sets (each one is a different stand-in for the hidden novelty classes):
 Eligibility for p*_ sets: at least 1 timsTOF spectrum with a test adduct, mass in [157, 1159] Da, and not an
 enveda-np-examples molecule. Query spectra per molecule are capped at 16 (the test max), chosen deterministically.
 
+  e180_class1 (v2+) 500 enveda-180 molecules that also have non-Enveda spectra. Queries = their enveda-180 spectra,
+              which are the only rows removed (class 1 analogue, less popularity-biased than np_class1).
+
+v2 = v1 + e180_class1. All v1 sets are unchanged (same seed and salts).
+
 Usage:  python scripts/build_splits.py [--version v1] [--workers 3]
 """
 
@@ -170,6 +175,14 @@ def main() -> None:
         "p1_nplike": sample(pool1 & (nps >= np_thr1), "p1_nplike", N_QUERY_MOLECULES),
         "p2_nplike": sample(pool2 & (nps >= np_thr2), "p2_nplike", N_QUERY_MOLECULES),
     }
+    if args.version != "v1":
+        # v2+: second class-1 analogue, less biased towards common compounds than np_class1.
+        # enveda-180 molecules that also have spectra in a non-Enveda library; queries are their enveda-180
+        # spectra, and only those are removed from the reference.
+        non_enveda = np.array([any(l not in ("enveda-180", NP_LIB) for l in ls) for ls in libs])
+        in_e180 = np.array(["enveda-180" in ls for ls in libs])
+        sets["e180_class1"] = sample(eligible & in_e180 & non_enveda, "e180_class1", N_QUERY_MOLECULES)
+    ROW_EXCLUSION_LIB = {"np_class1": NP_LIB, "e180_class1": "enveda-180"}
 
     # ---- query spectra ------------------------------------------------------------------------
     row_ids = sp["row_id"].to_numpy()
@@ -187,8 +200,8 @@ def main() -> None:
         mol_set = set(mols)
         for k in mols:
             idxs = rows_by_mol.get(k, [])
-            if name == "np_class1":
-                idxs = [i for i in idxs if sp_lib[i] == NP_LIB]
+            if name in ROW_EXCLUSION_LIB:
+                idxs = [i for i in idxs if sp_lib[i] == ROW_EXCLUSION_LIB[name]]
             idxs = sorted(idxs, key=lambda i: stable_hash(str(row_ids[i]), name))[:MAX_SPECTRA_PER_QUERY_MOLECULE]
             for i in sorted(idxs):
                 q_rows.append((name, int(row_ids[i]), k))
@@ -196,6 +209,11 @@ def main() -> None:
             # remove every enveda-np-examples spectrum (all are query candidates); keep other libraries
             for i in np.flatnonzero(np.array([l == NP_LIB for l in sp_lib])):
                 excl.append((name, "row", str(int(row_ids[i]))))
+        elif name == "e180_class1":
+            # remove only these molecules' enveda-180 spectra; their other-library spectra stay searchable
+            for i in np.flatnonzero(np.array([l == "enveda-180" for l in sp_lib])):
+                if sp_keys[i] in mol_set:
+                    excl.append((name, "row", str(int(row_ids[i]))))
         elif name.startswith("p1"):
             excl += [(name, "molecule", k) for k in mols]
         else:  # p2: remove every molecule in the same scaffold group as any query molecule
@@ -215,7 +233,7 @@ def main() -> None:
         ex_mols = {e[2] for e in excl if e[0] == name and e[1] == "molecule"}
         mol_set = set(mols)
         ref_any, ref_tims = set(), set()
-        if name == "np_class1":
+        if name in ROW_EXCLUSION_LIB:
             for i in range(len(sp_keys)):
                 k = sp_keys[i]
                 if k in mol_set and int(row_ids[i]) not in ex_rows:

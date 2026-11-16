@@ -17,17 +17,19 @@ import pyarrow.parquet as pq  # noqa: E402
 from casmi.splits import QUERY_SETS, load_query_set, splits_dir  # noqa: E402
 
 SPECTRA = "data/interim/spectra_meta.parquet"
-BUILT = os.path.exists(os.path.join(splits_dir(), "manifest.json")) and os.path.exists(SPECTRA)
+VERSION = "v2" if os.path.exists(os.path.join(splits_dir("v2"), "manifest.json")) else "v1"
+SETS = QUERY_SETS if VERSION != "v1" else tuple(n for n in QUERY_SETS if n != "e180_class1")
+BUILT = os.path.exists(os.path.join(splits_dir(VERSION), "manifest.json")) and os.path.exists(SPECTRA)
 
 
-@unittest.skipUnless(BUILT, "splits_v1 / spectra_meta not built")
+@unittest.skipUnless(BUILT, "splits / spectra_meta not built")
 class TestSplitLeakage(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.sp = pq.read_table(SPECTRA, columns=["row_id", "ingest_lib", "adduct", "is_timstof", "scoring_ik14"])
-        cls.folds = pq.read_table(os.path.join(splits_dir(), "molecule_folds.parquet"),
+        cls.folds = pq.read_table(os.path.join(splits_dir(VERSION), "molecule_folds.parquet"),
                                   columns=["scoring_ik14", "p2_group", "p1_fold", "p2_fold"])
-        cls.sets = {n: load_query_set(n) for n in QUERY_SETS}
+        cls.sets = {n: load_query_set(n, VERSION) for n in SETS}
 
     def _ref(self, qs):
         return self.sp.filter(qs.reference_mask(self.sp["row_id"], self.sp["scoring_ik14"]))
@@ -58,6 +60,15 @@ class TestSplitLeakage(unittest.TestCase):
         ref = self._ref(qs)
         self.assertEqual(pc.sum(pc.equal(ref["ingest_lib"], "enveda-np-examples")).as_py() or 0, 0)
         present = set(pc.unique(ref["scoring_ik14"]).to_pylist())
+        self.assertTrue(all(k in present for k in qs.molecules["scoring_ik14"].to_pylist()))
+
+    @unittest.skipUnless(VERSION != "v1", "e180_class1 exists from v2")
+    def test_e180_class1_keeps_only_non_e180_copies(self):
+        qs = self.sets["e180_class1"]
+        ref = self._ref(qs)
+        mine = ref.filter(pc.is_in(ref["scoring_ik14"], qs.molecules["scoring_ik14"]))
+        self.assertEqual(pc.sum(pc.equal(mine["ingest_lib"], "enveda-180")).as_py() or 0, 0)
+        present = set(pc.unique(mine["scoring_ik14"]).to_pylist())
         self.assertTrue(all(k in present for k in qs.molecules["scoring_ik14"].to_pylist()))
 
     def test_query_spectra_are_timstof_test_adducts_of_answer(self):
