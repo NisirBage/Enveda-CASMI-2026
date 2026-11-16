@@ -8,10 +8,17 @@ Never overwrite a submission directory. Record the leaderboard score here once K
 
 Local checks for sub001: the official format rules pass; all 10,000 guesses parse under RDKit 2026.03.3; there are no duplicate scoring keys per row.
 The notebook dry run on simulated `/kaggle/input` gave a byte-identical file (sha256 9e094567…), in 114 s locally.
-| sub002_exp05 | exp05: class-1 entropy matching + COCONUT analog transfer, λ = 1.5 (`casmi.pipeline2`) | (this commit) | 0.830 | 0.891 (e180) | pending (not yet submitted) | rare_np_class2 0.399, np_class2 0.448. Kaggle notebook `nisirsanangbage/casmi26-exp05-coconut` v1 ran in 522 s with output byte-identical to the local file (sha256 6731a5e8…) |
+| sub002_exp05 | exp05: class-1 entropy matching + COCONUT analog transfer, λ = 1.5 (`casmi.pipeline2`) | (this commit) | 0.830 | 0.891 (e180) | **0.237** | rare_np_class2 0.399, np_class2 0.448. Kaggle notebook `nisirsanangbage/casmi26-exp05-coconut` v1 ran in 522 s with output byte-identical to the local file (sha256 6731a5e8…) |
 
 ## Reading sub001 (public LB 0.144)
 
 The class-1 MRR in validation is about 0.90, and classes 2 and 3 score 0 by construction. That puts the share of class-1 molecules on the public set at about 0.144 / 0.90 ≈ **16%**.
 If the hidden class-1 molecules are harder than our validation sets (say MRR 0.6), the share is about 24%. Either way, **at least ~75% of public-LB molecules
 are class 2 or 3**, and no train-only system can score them. The public split covers only part of ~400 molecules, so the standard error is around ±0.03.
+
+## Reading sub002 (public LB 0.237, +0.093 over sub001)
+
+A simple mixture model, LB ≈ c1·MRR1 + c2c·MRR2, uses MRR1 ≈ 0.85 (sub002 class-1 validation) and c1 ≈ 0.16 (from sub001).
+That leaves 0.237 − 0.136 ≈ 0.10 from COCONUT-reachable class-2 molecules. With MRR2 ≈ 0.40 (rare_np_class2 validation) that's a share
+c2c ≈ 25%. If the real class-2 ranking is weaker (MRR2 ≈ 0.3), the share is about 34%. So roughly **40–60% of public-LB molecules still score 0**:
+they're PubChem-only class 2 or class 3. Standard error is around ±0.03 per submission, so these shares are rough.
