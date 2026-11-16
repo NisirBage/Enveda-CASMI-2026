@@ -8,7 +8,7 @@ Never overwrite a submission directory. Record the leaderboard score here once K
 
 Local checks for sub001: the official format rules pass; all 10,000 guesses parse under RDKit 2026.03.3; there are no duplicate scoring keys per row.
 The notebook dry run on simulated `/kaggle/input` gave a byte-identical file (sha256 9e094567…), in 114 s locally.
-| sub002_exp05 | exp05: class-1 entropy matching + COCONUT analog transfer, λ = 1.5 (`casmi.pipeline2`) | (this commit) | 0.830 | 0.891 (e180) | pending | rare_np_class2 0.399, np_class2 0.448. Notebook dry run byte-identical (337 s) |
+| sub002_exp05 | exp05: class-1 entropy matching + COCONUT analog transfer, λ = 1.5 (`casmi.pipeline2`) | (this commit) | 0.830 | 0.891 (e180) | pending (not yet submitted) | rare_np_class2 0.399, np_class2 0.448. Kaggle notebook `nisirsanangbage/casmi26-exp05-coconut` v1 ran in 522 s with output byte-identical to the local file (sha256 6731a5e8…) |
 
 ## Reading sub001 (public LB 0.144)
 
