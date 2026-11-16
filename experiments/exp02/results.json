@@ -1,0 +1,213 @@
+{
+  "config": {
+    "experiment": "exp02",
+    "parent": "exp01b",
+    "title": "Spectral nearest-neighbour reranking of mass-window candidates (class-1 analogues)",
+    "hypothesis": "Comparing the query molecule's timsTOF spectra with each candidate's reference spectra (other instruments) ranks the true isomer above other isobaric candidates. Spectral-only ranking should clearly beat mass-only (0.421 on np_class1) and, unlike popularity, shouldn't collapse on the less popularity-biased e180_class1 set. Entropy similarity should match or beat cosine (Li et al. 2021). Fusing spectral and popularity ranks should beat either alone.",
+    "split_version": "v2",
+    "query_sets": [
+      "np_class1",
+      "e180_class1"
+    ],
+    "query_sets_note": "The novel sets are omitted: the answer can't be in a train-only pool (exp01), so any reranker scores 0.",
+    "candidates": {
+      "ppm_window": 10,
+      "pool": "casmi.candidates.CandidateIndex (reference-only, one per scoring_ik14)"
+    },
+    "reference_spectra": {
+      "label_filter": "|precursor_error_ppm| <= 20 or missing (the host dropped mass-inconsistent test spectra the same way)",
+      "same_ionization_mode_only": true,
+      "max_per_candidate_per_mode": 16,
+      "priority": "test adducts first, then deterministic hash"
+    },
+    "peak_curation": {
+      "precursor_margin_da": 1.6,
+      "min_rel_intensity": 0.01,
+      "max_peaks": 50,
+      "applied_to": "query and reference"
+    },
+    "similarity": {
+      "fragment_tolerance_da": 0.01,
+      "cosine_intensity": "sqrt",
+      "entropy": "weighted spectral entropy (Li et al. 2021)"
+    },
+    "aggregation": {
+      "per_query_spectrum": "max over the candidate's same-mode reference spectra (0 if none)",
+      "meanmax": "mean over the query molecule's spectra",
+      "max": "max over the query molecule's spectra"
+    },
+    "rankers": {
+      "mass": "exp01 baseline",
+      "popularity": "exp01b baseline",
+      "cos_meanmax": "cosine, meanmax",
+      "ent_meanmax": "entropy, meanmax",
+      "ent_max": "entropy, max",
+      "ent_rrf_pop": "reciprocal-rank fusion (k=60, untuned standard value) of ent_meanmax rank and popularity rank"
+    },
+    "tiebreak": "ascending |ppm|, then hash",
+    "seed": 20261116,
+    "official_scoring": "ported official scorer for ent_meanmax and ent_rrf_pop; key ranks for all"
+  },
+  "limit": null,
+  "sets": {
+    "np_class1": {
+      "n_molecules": 250,
+      "n_spectrum_pairs": 169327,
+      "pool_size_median": 13.0,
+      "rankers": {
+        "mass": {
+          "n": 250,
+          "mrr@25": 0.42056785617547227,
+          "recall@1": 0.252,
+          "recall@5": 0.652,
+          "recall@10": 0.812,
+          "recall@25": 0.908,
+          "recall@100": 0.996,
+          "recall@pool": 1.0
+        },
+        "popularity": {
+          "n": 250,
+          "mrr@25": 0.8673036923860453,
+          "recall@1": 0.792,
+          "recall@5": 0.976,
+          "recall@10": 0.988,
+          "recall@25": 1.0,
+          "recall@100": 1.0,
+          "recall@pool": 1.0
+        },
+        "cos_meanmax": {
+          "n": 250,
+          "mrr@25": 0.911790651860217,
+          "recall@1": 0.852,
+          "recall@5": 0.98,
+          "recall@10": 0.988,
+          "recall@25": 1.0,
+          "recall@100": 1.0,
+          "recall@pool": 1.0
+        },
+        "ent_meanmax": {
+          "n": 250,
+          "mrr@25": 0.9139064935064934,
+          "recall@1": 0.856,
+          "recall@5": 0.98,
+          "recall@10": 0.988,
+          "recall@25": 1.0,
+          "recall@100": 1.0,
+          "recall@pool": 1.0,
+          "official_mrr@25": 0.9139064935064934,
+          "n_key_vs_official_disagreements": 0
+        },
+        "ent_max": {
+          "n": 250,
+          "mrr@25": 0.9049322943722944,
+          "recall@1": 0.848,
+          "recall@5": 0.984,
+          "recall@10": 0.988,
+          "recall@25": 1.0,
+          "recall@100": 1.0,
+          "recall@pool": 1.0
+        },
+        "ent_rrf_pop": {
+          "n": 250,
+          "mrr@25": 0.9094176046176047,
+          "recall@1": 0.856,
+          "recall@5": 0.972,
+          "recall@10": 0.996,
+          "recall@25": 1.0,
+          "recall@100": 1.0,
+          "recall@pool": 1.0,
+          "official_mrr@25": 0.9094176046176047,
+          "n_key_vs_official_disagreements": 0
+        }
+      }
+    },
+    "e180_class1": {
+      "n_molecules": 500,
+      "n_spectrum_pairs": 1006271,
+      "pool_size_median": 74.5,
+      "rankers": {
+        "mass": {
+          "n": 500,
+          "mrr@25": 0.14603371135751672,
+          "recall@1": 0.062,
+          "recall@5": 0.206,
+          "recall@10": 0.37,
+          "recall@25": 0.566,
+          "recall@100": 0.912,
+          "recall@pool": 1.0
+        },
+        "popularity": {
+          "n": 500,
+          "mrr@25": 0.23547675687543637,
+          "recall@1": 0.082,
+          "recall@5": 0.41,
+          "recall@10": 0.592,
+          "recall@25": 0.794,
+          "recall@100": 0.978,
+          "recall@pool": 1.0
+        },
+        "cos_meanmax": {
+          "n": 500,
+          "mrr@25": 0.8938089872116188,
+          "recall@1": 0.832,
+          "recall@5": 0.97,
+          "recall@10": 0.978,
+          "recall@25": 0.99,
+          "recall@100": 0.996,
+          "recall@pool": 1.0
+        },
+        "ent_meanmax": {
+          "n": 500,
+          "mrr@25": 0.8991109713386028,
+          "recall@1": 0.842,
+          "recall@5": 0.974,
+          "recall@10": 0.978,
+          "recall@25": 0.99,
+          "recall@100": 0.996,
+          "recall@pool": 1.0,
+          "official_mrr@25": 0.8991109713386028,
+          "n_key_vs_official_disagreements": 0
+        },
+        "ent_max": {
+          "n": 500,
+          "mrr@25": 0.8762324359850676,
+          "recall@1": 0.802,
+          "recall@5": 0.976,
+          "recall@10": 0.976,
+          "recall@25": 0.99,
+          "recall@100": 0.996,
+          "recall@pool": 1.0
+        },
+        "ent_rrf_pop": {
+          "n": 500,
+          "mrr@25": 0.6541735781762097,
+          "recall@1": 0.53,
+          "recall@5": 0.812,
+          "recall@10": 0.918,
+          "recall@25": 0.99,
+          "recall@100": 1.0,
+          "recall@pool": 1.0,
+          "official_mrr@25": 0.6541735781762097,
+          "n_key_vs_official_disagreements": 0
+        }
+      }
+    }
+  },
+  "runtime_seconds": 291.9,
+  "peak_memory_mb": 1692.9,
+  "versions": {
+    "python": "3.13.7",
+    "rdkit": "2026.03.3",
+    "pyarrow": "26.0.1",
+    "numpy": "2.5.4"
+  },
+  "inputs_manifest": {
+    "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "splits": {
+      "molecule_folds.parquet": "446f3f5cad972ca5ba1c9031049797eae85389af4214cc197642f352aa8a3faa",
+      "queries.parquet": "3324e5d2fdffecb7b62ce69a4fe115f62e4f1bda868a3c272af79021bbfb1950",
+      "query_molecules.parquet": "08554f1148461234df71e5496016a88c52c8fe3bf1ada1a51a7116d561f34330",
+      "exclusions.parquet": "cf3eadffbf194582483a31fba02561bb353744c3ec9a493c673b260c36db10ce"
+    }
+  }
+}

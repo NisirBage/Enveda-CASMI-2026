@@ -3,6 +3,16 @@
 Never edit a finished experiment's config or results. Changes go into a new experiment that names its parent.
 The metric is the official MRR@25 (ported scorer, RDKit 2026.03.3). Splits are `splits_v1` unless stated.
 
+| ID | Parent | What | np_class1 | e180_class1 | p1_random | p1_nplike | p2_nplike | Status / decision |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| exp02 | exp01b | Mass window 10 ppm + **entropy similarity, mean-of-max** | **0.914** | **0.899** | (0) | (0) | (0) | **Retain: current best class-1 ranker** |
+| exp02 | exp01b | cosine, mean-of-max | 0.912 | 0.894 | | | | Tied with entropy |
+| exp02 | exp01b | entropy, max | 0.905 | 0.876 | | | | Worse than mean-of-max |
+| exp02 | exp01b | entropy + popularity (RRF k=60) | 0.909 | 0.654 | | | | Reject |
+| exp02 | exp01b | popularity on e180_class1 | | 0.236 | | | | Confirms exp01b's 0.867 was a selection artefact |
+
+Table for exp01/exp01b (splits_v1; e180_class1 didn't exist yet):
+
 | ID | Parent | What | np_class1 | p1_random | p1_nplike | p2_nplike | Status / decision |
 |---|---|---|---:|---:|---:|---:|---|
 | exp01 | — | Mass + adduct window 10 ppm, random rank | 0.332 | 0 | 0 | 0 | Floor |

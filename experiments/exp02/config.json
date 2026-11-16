@@ -1,0 +1,34 @@
+{
+  "experiment": "exp02",
+  "parent": "exp01b",
+  "title": "Spectral nearest-neighbour reranking of mass-window candidates (class-1 analogues)",
+  "hypothesis": "Comparing the query molecule's timsTOF spectra with each candidate's reference spectra (other instruments) ranks the true isomer above other isobaric candidates. Spectral-only ranking should clearly beat mass-only (0.421 on np_class1) and, unlike popularity, shouldn't collapse on the less popularity-biased e180_class1 set. Entropy similarity should match or beat cosine (Li et al. 2021). Fusing spectral and popularity ranks should beat either alone.",
+  "split_version": "v2",
+  "query_sets": ["np_class1", "e180_class1"],
+  "query_sets_note": "The novel sets are omitted: the answer can't be in a train-only pool (exp01), so any reranker scores 0.",
+  "candidates": {"ppm_window": 10, "pool": "casmi.candidates.CandidateIndex (reference-only, one per scoring_ik14)"},
+  "reference_spectra": {
+    "label_filter": "|precursor_error_ppm| <= 20 or missing (the host dropped mass-inconsistent test spectra the same way)",
+    "same_ionization_mode_only": true,
+    "max_per_candidate_per_mode": 16,
+    "priority": "test adducts first, then deterministic hash"
+  },
+  "peak_curation": {"precursor_margin_da": 1.6, "min_rel_intensity": 0.01, "max_peaks": 50, "applied_to": "query and reference"},
+  "similarity": {"fragment_tolerance_da": 0.01, "cosine_intensity": "sqrt", "entropy": "weighted spectral entropy (Li et al. 2021)"},
+  "aggregation": {
+    "per_query_spectrum": "max over the candidate's same-mode reference spectra (0 if none)",
+    "meanmax": "mean over the query molecule's spectra",
+    "max": "max over the query molecule's spectra"
+  },
+  "rankers": {
+    "mass": "exp01 baseline",
+    "popularity": "exp01b baseline",
+    "cos_meanmax": "cosine, meanmax",
+    "ent_meanmax": "entropy, meanmax",
+    "ent_max": "entropy, max",
+    "ent_rrf_pop": "reciprocal-rank fusion (k=60, untuned standard value) of ent_meanmax rank and popularity rank"
+  },
+  "tiebreak": "ascending |ppm|, then hash",
+  "seed": 20261116,
+  "official_scoring": "ported official scorer for ent_meanmax and ent_rrf_pop; key ranks for all"
+}
