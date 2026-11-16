@@ -1,0 +1,9 @@
+[  8.9s] PubChemLite: 469,602 rows, 469,602 first blocks
+  rare_gap               {'n': 5263, 'in_pubchemlite': 0.0391, 'in_coconut': 0.0, 'in_either': 0.0391}
+  np_gap                 {'n': 6261, 'in_pubchemlite': 0.051, 'in_coconut': 0.0, 'in_either': 0.051}
+  np_gap_2               {'n': 1326, 'in_pubchemlite': 0.0581, 'in_coconut': 0.0, 'in_either': 0.0581}
+  public_np_ge1_all      {'n': 17102, 'in_pubchemlite': 0.3231, 'in_coconut': 0.6339, 'in_either': 0.6526}
+  enveda_only_druglike   {'n': 180652, 'in_pubchemlite': 0.0011, 'in_coconut': 0.0002, 'in_either': 0.0013}
+  rare_np_class2         {'n': 500, 'in_pubchemlite': 0.376, 'in_coconut': 1.0, 'in_either': 1.0}
+  np_class2              {'n': 250, 'in_pubchemlite': 0.972, 'in_coconut': 0.996, 'in_either': 1.0}
+  pool @10 ppm: {"pubchemlite": {"median": 3.0, "p90": 26.0, "max": 289}, "coconut": {"median": 10.0, "p90": 67.0, "max": 647}, "union": {"median": 13.0, "p90": 86.0, "max": 664}, "union_over_coconut_median_ratio": 1.140625}

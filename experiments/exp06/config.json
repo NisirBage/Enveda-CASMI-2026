@@ -1,0 +1,16 @@
+{
+  "experiment": "exp06",
+  "title": "Does PubChemLite close COCONUT's class-2 coverage gap, and at what pool-size cost? (coverage only, no ranking)",
+  "hypothesis": "A large share of natural-product-like training structures missing from COCONUT are in PubChemLite, and adding PubChemLite to COCONUT raises candidate pools by a moderate factor at 10 ppm. If coverage of the gap is low (< 30%), full PubChem with a natural-product filter is needed instead.",
+  "source": {"file": "data/external/pubchemlite/PubChemLite_exposomics_20260925.csv", "version": "3.3.0 (2026-09-25)", "licence": "CC BY 4.0",
+             "url": "https://zenodo.org/records/22953038/files/PubChemLite_exposomics_20260925.csv", "md5": "3023e89b20e5b57bd3e2c70dc1366be1", "rows": 469602},
+  "match": "InChIKey first block: PubChemLite 'FirstBlock' vs a training structure's supplied inchikey14 (any source SMILES of the scoring key). Same fast-key matching as exp03's pre-check.",
+  "gap_sets": {
+    "rare_gap": "training molecules in the test mass range, only non-Enveda libraries, exactly one library, NP score >= 1.0, NOT in COCONUT",
+    "np_gap": "training molecules in the test mass range, only non-Enveda libraries, NP score >= 1.0, NOT in COCONUT",
+    "np_gap_2": "as np_gap, with NP score >= 2.0"
+  },
+  "reference_sets": ["rare_np_class2 and np_class2 answers (splits_v4): PubChemLite coverage alone and combined with COCONUT", "drug-like enveda-only training molecules: PubChemLite coverage (context)"],
+  "pool_size": "for each rare_gap molecule's exact mass: distinct COCONUT fast keys, PubChemLite first blocks, and their union within 10 ppm",
+  "caveat_pre_registered": "PubChemLite only contains PubChem compounds with annotations, and library standards tend to be annotated. Coverage measured on training-derived structures is therefore likely an upper bound for unpublished or hypothesised test molecules."
+}

@@ -39,6 +39,12 @@ Merged system (sub002), splits_v4:
 | exp05 | 0 (class-1 only) | 0.899 | 0.910 | 0.129 | 0.080 | Baseline |
 | exp05 | **1.5** (grid edge) | 0.891 | 0.830 | **0.399** | **0.448** | **sub002.** Re-check λ beyond the grid (exp05b) |
 
+Candidate-source coverage:
+
+| ID | What | Result | Status / decision |
+|---|---|---|---|
+| exp06 | PubChemLite v3.3.0 on COCONUT's gap (5,263 rare NP-like structures not in COCONUT) | covers **3.9%** | **Reject.** Gap is GNPS/spectraverse synthetic NP analogues; check whether they're in PubChem at all |
+
 Table for exp01/exp01b (splits_v1; e180_class1 didn't exist yet):
 
 | ID | Parent | What | np_class1 | p1_random | p1_nplike | p2_nplike | Status / decision |
