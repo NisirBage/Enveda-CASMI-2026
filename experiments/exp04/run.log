@@ -1,0 +1,7 @@
+[   46.1s] 250 query molecules; 706,080 reference spectra selected for the neighbour index  (peak 995 MB)
+[  193.4s] loaded 707,263 curated spectra  (peak 1795 MB)
+[  200.1s] index positive: 496,869 spectra, 114 MB  (peak 1795 MB)
+[  201.8s] index negative: 209,211 spectra, 38 MB  (peak 1795 MB)
+[  256.0s] neighbour search done  (peak 1795 MB)
+[  463.9s] {"random": 0.1422, "mass": 0.1845, "coconut_prior": 0.5507, "analog_top1": 0.4134, "analog_max": 0.5086, "analog_wmean": 0.498}  (peak 1795 MB)
+[  464.0s] done  (peak 1795 MB)

@@ -1,0 +1,124 @@
+{
+  "config": {
+    "experiment": "exp04",
+    "parent": "exp03",
+    "title": "Class-2 ranking of COCONUT candidates by structural similarity to spectral neighbours (analog transfer)",
+    "hypothesis": "When the answer has no reference spectra, the training molecules whose spectra best match the query are structural analogues of the answer. Ranking COCONUT mass-window candidates by fingerprint similarity to those neighbours, weighted by spectral match, beats random (~0.06 MRR), mass-only and a COCONUT-frequency prior on np_class2.",
+    "split_version": "v3",
+    "query_sets": [
+      "np_class2"
+    ],
+    "query_sets_note": "The only set where COCONUT contains the answer (exp03: 0.996). p* sets have 0 COCONUT coverage, so every ranker scores 0 there.",
+    "candidates": {
+      "source": "COCONUT 2026-11 entries within 10 ppm of the molecule's median neutral mass",
+      "dedup": "fast InChIKey14 (first entry in mass order kept); answer matched by the official scoring key (exp03 cache)"
+    },
+    "neighbour_search": {
+      "reference": "training spectra under np_class2's reference rule (answers fully removed), |precursor_error_ppm| <= 20 or missing",
+      "per_molecule_mode": "up to 2 spectra per (molecule, ionization mode); test adducts first, then hash",
+      "index_peaks": "query: curated top 50; reference: curated top 20; both entropy-weighted (Li et al. 2021)",
+      "similarity": "flash-style entropy similarity via a sorted fragment index (tolerance 0.01 Da). Matches aren't forced one-to-one, and the score is clipped to [0, 1]",
+      "same_mode_only": true,
+      "molecule_score": "mean over query spectra of max over the neighbour molecule's spectra (as exp02)",
+      "k": 10
+    },
+    "fingerprint": "Morgan radius 2, 2048 bits (RDKit), Tanimoto",
+    "rankers": {
+      "random": "hash order",
+      "mass": "ascending |ppm|",
+      "coconut_prior": "descending number of COCONUT entries sharing the fast key (stereo/record multiplicity)",
+      "analog_top1": "Tanimoto to the best spectral neighbour",
+      "analog_max": "max over top-k neighbours of (spectral score x Tanimoto)",
+      "analog_wmean": "sum_k s_k * T(c, n_k) / sum_k s_k over the top-k neighbours"
+    },
+    "tiebreak": "coconut_prior, then |ppm|, then hash",
+    "seed": 20261116,
+    "official_scoring": "ported official scorer on top-25 SMILES for the best analog ranker and for coconut_prior"
+  },
+  "limit": null,
+  "rankers": {
+    "random": {
+      "n": 250,
+      "mrr@25": 0.14224183353715728,
+      "recall@1": 0.04,
+      "recall@5": 0.236,
+      "recall@10": 0.372,
+      "recall@25": 0.636,
+      "recall@100": 0.916,
+      "recall@pool": 0.996
+    },
+    "mass": {
+      "n": 250,
+      "mrr@25": 0.1844616965741666,
+      "recall@1": 0.072,
+      "recall@5": 0.272,
+      "recall@10": 0.456,
+      "recall@25": 0.688,
+      "recall@100": 0.932,
+      "recall@pool": 0.996
+    },
+    "coconut_prior": {
+      "n": 250,
+      "mrr@25": 0.5507293607485827,
+      "recall@1": 0.448,
+      "recall@5": 0.676,
+      "recall@10": 0.764,
+      "recall@25": 0.904,
+      "recall@100": 0.968,
+      "recall@pool": 0.996,
+      "official_mrr@25": 0.552767455986678,
+      "official_seconds": 78.7,
+      "n_key_vs_official_disagreements": 3
+    },
+    "analog_top1": {
+      "n": 250,
+      "mrr@25": 0.41341413685131817,
+      "recall@1": 0.288,
+      "recall@5": 0.564,
+      "recall@10": 0.652,
+      "recall@25": 0.784,
+      "recall@100": 0.972,
+      "recall@pool": 0.996
+    },
+    "analog_max": {
+      "n": 250,
+      "mrr@25": 0.50862684069972,
+      "recall@1": 0.364,
+      "recall@5": 0.676,
+      "recall@10": 0.792,
+      "recall@25": 0.9,
+      "recall@100": 0.988,
+      "recall@pool": 0.996,
+      "official_mrr@25": 0.5121435073663867,
+      "official_seconds": 116.5,
+      "n_key_vs_official_disagreements": 2
+    },
+    "analog_wmean": {
+      "n": 250,
+      "mrr@25": 0.4980246532346223,
+      "recall@1": 0.36,
+      "recall@5": 0.664,
+      "recall@10": 0.784,
+      "recall@25": 0.904,
+      "recall@100": 0.992,
+      "recall@pool": 0.996
+    }
+  },
+  "best_analog_ranker": "analog_max",
+  "runtime_seconds": 463.9,
+  "peak_memory_mb": 1794.7,
+  "versions": {
+    "python": "3.13.7",
+    "rdkit": "2026.03.3",
+    "pyarrow": "26.0.1"
+  },
+  "inputs": {
+    "coconut_sha256": "81f3edc1731f01da289fe6b84d162667863e331d52041a781565e1af2eb79939",
+    "splits": {
+      "molecule_folds.parquet": "446f3f5cad972ca5ba1c9031049797eae85389af4214cc197642f352aa8a3faa",
+      "queries.parquet": "0ea925f11e00c88e7a48332cb58dda75ad3e881e3729ddbc2db3bc5e8f6ef9d2",
+      "query_molecules.parquet": "93f4272e2ffec6e6ac651097c65c488692b4c6574195283c8e4af1d434141df5",
+      "exclusions.parquet": "5a34d92eee8dda1051b71e9fab9004ecba8dc454e3ba6083e06dfb9b20420a2e"
+    }
+  }
+}

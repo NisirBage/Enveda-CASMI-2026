@@ -1,0 +1,34 @@
+{
+  "experiment": "exp04",
+  "parent": "exp03",
+  "title": "Class-2 ranking of COCONUT candidates by structural similarity to spectral neighbours (analog transfer)",
+  "hypothesis": "When the answer has no reference spectra, the training molecules whose spectra best match the query are structural analogues of the answer. Ranking COCONUT mass-window candidates by fingerprint similarity to those neighbours, weighted by spectral match, beats random (~0.06 MRR), mass-only and a COCONUT-frequency prior on np_class2.",
+  "split_version": "v3",
+  "query_sets": ["np_class2"],
+  "query_sets_note": "The only set where COCONUT contains the answer (exp03: 0.996). p* sets have 0 COCONUT coverage, so every ranker scores 0 there.",
+  "candidates": {
+    "source": "COCONUT 2026-11 entries within 10 ppm of the molecule's median neutral mass",
+    "dedup": "fast InChIKey14 (first entry in mass order kept); answer matched by the official scoring key (exp03 cache)"
+  },
+  "neighbour_search": {
+    "reference": "training spectra under np_class2's reference rule (answers fully removed), |precursor_error_ppm| <= 20 or missing",
+    "per_molecule_mode": "up to 2 spectra per (molecule, ionization mode); test adducts first, then hash",
+    "index_peaks": "query: curated top 50; reference: curated top 20; both entropy-weighted (Li et al. 2021)",
+    "similarity": "flash-style entropy similarity via a sorted fragment index (tolerance 0.01 Da). Matches aren't forced one-to-one, and the score is clipped to [0, 1]",
+    "same_mode_only": true,
+    "molecule_score": "mean over query spectra of max over the neighbour molecule's spectra (as exp02)",
+    "k": 10
+  },
+  "fingerprint": "Morgan radius 2, 2048 bits (RDKit), Tanimoto",
+  "rankers": {
+    "random": "hash order",
+    "mass": "ascending |ppm|",
+    "coconut_prior": "descending number of COCONUT entries sharing the fast key (stereo/record multiplicity)",
+    "analog_top1": "Tanimoto to the best spectral neighbour",
+    "analog_max": "max over top-k neighbours of (spectral score x Tanimoto)",
+    "analog_wmean": "sum_k s_k * T(c, n_k) / sum_k s_k over the top-k neighbours"
+  },
+  "tiebreak": "coconut_prior, then |ppm|, then hash",
+  "seed": 20261116,
+  "official_scoring": "ported official scorer on top-25 SMILES for the best analog ranker and for coconut_prior"
+}

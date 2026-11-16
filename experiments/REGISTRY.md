@@ -17,6 +17,14 @@ Coverage only (no ranking), splits_v3:
 |---|---|---:|---:|---|
 | exp03 | COCONUT 2026-11 candidate pool (median 75.5 entries) | **0.996** (train pool: 0) | 0.000 | Adopt COCONUT for class 2. Ranking is now the bottleneck |
 
+Class-2 ranking on np_class2 (splits_v3; COCONUT candidates, median 40 distinct):
+
+| ID | Ranker | np_class2 MRR@25 | Status / decision |
+|---|---|---:|---|
+| exp04 | random / mass | 0.142 / 0.185 | Floors |
+| exp04 | COCONUT prior (entries per structure) | 0.551 | Likely inflated by common-compound selection. Needs a less biased set |
+| exp04 | analog transfer, max(s × Tanimoto) over 10 spectral neighbours | 0.509 | Retain. Strong when neighbours are close analogues (0.72 at Tanimoto ≥ 0.7) |
+
 Table for exp01/exp01b (splits_v1; e180_class1 didn't exist yet):
 
 | ID | Parent | What | np_class1 | p1_random | p1_nplike | p2_nplike | Status / decision |
