@@ -1,0 +1,41 @@
+{
+  "name": "sub001_exp02",
+  "system": "exp02 ent_meanmax (casmi.pipeline)",
+  "git_commit": "d0c01b8345dc07140ae17dcbfeb86d31b3794135",
+  "config": {
+    "ppm_window": 10.0,
+    "ref_max_abs_ppm": 20.0,
+    "max_ref_per_candidate_mode": 16,
+    "min_rel_intensity": 0.01,
+    "max_peaks": 50,
+    "precursor_margin": 1.6,
+    "fragment_tol": 0.01,
+    "seed": 20261116
+  },
+  "n_molecules": 400,
+  "guesses_per_molecule": 25.0,
+  "runtime_seconds_local": 88.9,
+  "peak_memory_mb": 2142.4,
+  "inputs": {
+    "test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+    "structure_map_sha256": "de64cdd1af38e4ba0a53caa5b5e1269a41ee2ff83eefbdb7f6ebfa28e63b2468"
+  },
+  "submission_sha256": "9e09456732de22724bb2810ff5852f94452be6084a99b2f062219c2f17dfa50c",
+  "validation": {
+    "np_class1": {
+      "official_mrr@25": 0.9139064935064934,
+      "recall@1": 0.856,
+      "n": 250,
+      "seconds": 138.4
+    },
+    "e180_class1": {
+      "official_mrr@25": 0.8991109713386028,
+      "recall@1": 0.842,
+      "n": 500,
+      "seconds": 135.3
+    }
+  },
+  "checks": "official format rules OK; all guesses parse (RDKit 2026.03.3); no duplicate scoring keys per row",
+  "note": "local test.parquet consists of training examples; this file checks format/runtime only",
+  "leaderboard": null
+}
