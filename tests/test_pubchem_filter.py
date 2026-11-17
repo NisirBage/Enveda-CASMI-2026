@@ -114,5 +114,28 @@ class TestEndToEnd(unittest.TestCase):
             shutil.rmtree(d, ignore_errors=True)
 
 
+
+class TestFormulaPrefilter(unittest.TestCase):
+    def test_features(self):
+        from casmi.pubchem_filter import formula_features
+        f = formula_features("C6H12O6")  # glucose: DBE 1
+        self.assertEqual(f["F"], 0)
+        self.assertAlmostEqual(f["H_per_C"], 2.0)
+        self.assertAlmostEqual(f["O_per_C"], 1.0)
+        self.assertAlmostEqual(f["DBE_per_C"], 1 / 6)
+        g = formula_features("C7H5ClF3N")  # DBE = 7 - 9/2 + 1/2 + 1 = 4
+        self.assertEqual(g["halogens"], 4)
+        self.assertAlmostEqual(g["DBE_per_C"], 4 / 7)
+        self.assertIsNone(formula_features("H2O4S"))
+
+    def test_bounds(self):
+        from casmi.pubchem_filter import formula_features, passes_prefilter
+        b = {"F": [None, 0], "H_per_C": [0.5, 3.0]}
+        self.assertTrue(passes_prefilter(formula_features("C6H12O6"), b))
+        self.assertFalse(passes_prefilter(formula_features("C7H5ClF3N"), b))
+        self.assertFalse(passes_prefilter(formula_features("C20H2O"), b))  # H/C 0.1 below the lower bound
+        self.assertFalse(passes_prefilter(None, b))
+
+
 if __name__ == "__main__":
     unittest.main()

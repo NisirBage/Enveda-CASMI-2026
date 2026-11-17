@@ -1,0 +1,21 @@
+{
+  "n": 3000,
+  "single_process": {
+    "parse": {
+      "ms_per_structure": 0.353,
+      "share": 0.274
+    },
+    "np_score": {
+      "ms_per_structure": 0.346,
+      "share": 0.268
+    },
+    "inchikey": {
+      "ms_per_structure": 0.583,
+      "share": 0.452
+    },
+    "mass": {
+      "ms_per_structure": 0.008,
+      "share": 0.006
+    }
+  }
+}

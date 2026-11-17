@@ -1,0 +1,15 @@
+[   73.4s] COCONUT: 477,224 parents; 445,290 pass stages 1-2 (A 222,530, B 222,760)
+[   75.1s] q=99.0: retention on A = 0.9327
+[   76.7s] q=99.5: retention on A = 0.9620
+[   78.5s] q=99.8: retention on A = 0.9847
+[   80.3s] q=99.9: retention on A = 0.9935
+[   82.0s] q=99.95: retention on A = 0.9962
+[   83.6s] q=99.99: retention on A = 0.9993
+[   83.6s] chosen q = 99.9; bounds: {"F": [null, 1.0], "Cl": [null, 4.0], "Br": [null, 4.0], "I": [null, 1.0], "halogens": [null, 5.0], "P": [null, 3.0], "S": [null, 4.0], "N_per_C": [null, 0.667], "O_per_C": [null, 1.174], "P_per_C": [null, 0.167], "S_per_C": [null, 0.333], "hetero_per_C": [null, 1.75], "H_per_C": [0.467, 2.333], "DBE_per_C": [0.0, 0.933]}
+[   88.8s] check coconut_A: 0.993475037073653
+[   88.8s] check coconut_B_holdout: 0.9935580894235949
+[   88.8s] check train_public_all: 0.938531911746299
+[   88.8s] check train_public_np_ge0: 0.9876302083333334
+[   88.8s] check train_public_np_ge1: 0.9916701128374786
+[   88.8s] check exp06b_found_gap_87: {'kept': 87, 'n': 87, 'share': 1.0}
+[  489.2s] PubChem: kept 93,085,627 of 105,536,722 (88.2%); stage 3 ~9.6 h (conservative 12.5 h)

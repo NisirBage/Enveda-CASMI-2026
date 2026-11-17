@@ -126,3 +126,41 @@ def _ascending(it: Iterator[tuple], side: str) -> Iterator[tuple]:
             raise ValueError(f"{side} side not strictly ascending at CID {row[0]} (previous {last})")
         last = row[0]
         yield row
+
+
+# ---- formula-only prefilter (exp08) ---------------------------------------------------------------
+FEATURES = ["F", "Cl", "Br", "I", "halogens", "P", "S", "N_per_C", "O_per_C", "P_per_C", "S_per_C", "hetero_per_C",
+            "H_per_C", "DBE_per_C"]
+TWO_SIDED = ("H_per_C", "DBE_per_C")
+
+
+def formula_counts(formula: str) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for el, n in _ELEM.findall(formula):
+        counts[el] = counts.get(el, 0) + (int(n) if n else 1)
+    return counts
+
+
+def formula_features(formula: str) -> dict[str, float] | None:
+    """Features of an uncharged formula, or None if it has no carbon."""
+    c = formula_counts(formula)
+    C = c.get("C", 0)
+    if C == 0:
+        return None
+    g = lambda e: c.get(e, 0)
+    hal = g("F") + g("Cl") + g("Br") + g("I")
+    dbe = C - (g("H") + hal) / 2 + (g("N") + g("P")) / 2 + 1
+    return {"F": g("F"), "Cl": g("Cl"), "Br": g("Br"), "I": g("I"), "halogens": hal, "P": g("P"), "S": g("S"),
+            "N_per_C": g("N") / C, "O_per_C": g("O") / C, "P_per_C": g("P") / C, "S_per_C": g("S") / C,
+            "hetero_per_C": (g("N") + g("O") + g("P") + g("S") + hal) / C, "H_per_C": g("H") / C, "DBE_per_C": dbe / C}
+
+
+def passes_prefilter(feat: dict[str, float] | None, bounds: dict[str, list]) -> bool:
+    """bounds: feature -> [lower or None, upper]. Features outside any bound fail."""
+    if feat is None:
+        return False
+    for k, (lo, hi) in bounds.items():
+        v = feat[k]
+        if v > hi or (lo is not None and v < lo):
+            return False
+    return True
