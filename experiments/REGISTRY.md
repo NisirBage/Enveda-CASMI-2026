@@ -44,6 +44,7 @@ Candidate-source coverage:
 | ID | What | Result | Status / decision |
 |---|---|---|---|
 | exp06 | PubChemLite v3.3.0 on COCONUT's gap (5,263 rare NP-like structures not in COCONUT) | covers **3.9%** | **Reject.** Gap is GNPS/spectraverse synthetic NP analogues; check whether they're in PubChem at all |
+| exp06b | PubChem same-connectivity lookup of 200 sampled gap structures | **43.9%** found (CI 37–51%); GNPS 27%, spectraverse 72% | Both partial: full PubChem → ~67% coverage of rare NPs; the remaining ~33% need candidate generation |
 
 Table for exp01/exp01b (splits_v1; e180_class1 didn't exist yet):
 

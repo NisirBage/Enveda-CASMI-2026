@@ -1,0 +1,42 @@
+{
+  "n_gap_population": 5263,
+  "n_sampled": 200,
+  "n_resolved": 198,
+  "n_errors": 2,
+  "found_in_pubchem": 87,
+  "share_found": 0.4394,
+  "approx_95ci": [
+    0.37,
+    0.509
+  ],
+  "share_found_by_library": {
+    "gnps": [
+      128,
+      0.266
+    ],
+    "massbank": [
+      4,
+      1.0
+    ],
+    "mona": [
+      1,
+      1.0
+    ],
+    "pluskal_ms2": [
+      2,
+      1.0
+    ],
+    "riken": [
+      2,
+      1.0
+    ],
+    "spectraverse": [
+      61,
+      0.721
+    ]
+  },
+  "sample_sha1": "cd2c8b69dba87708b9cf7a2c954581c56f22244a",
+  "decision_rule": ">= 0.60 -> build full PubChem; <= 0.30 -> candidate generation; in between -> both are partial",
+  "runtime_seconds": 362.2,
+  "date": "2026-11-17"
+}
