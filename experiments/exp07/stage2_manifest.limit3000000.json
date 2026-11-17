@@ -1,0 +1,92 @@
+{
+  "script": "scripts/filter_pubchem.py",
+  "md5": {
+    "CID-Mass.gz": "d46dce1ff46bc2de5c2e39a401fa3015",
+    "CID-SMILES.gz": "846fe3a8812b51978b8188c577804046"
+  },
+  "rules": {
+    "mass_range": [
+      156.49687,
+      1159.5231899999999
+    ],
+    "allowed_elements": [
+      "Br",
+      "C",
+      "Cl",
+      "F",
+      "H",
+      "I",
+      "N",
+      "O",
+      "P",
+      "S"
+    ],
+    "requires_carbon": true,
+    "uncharged_formula": true,
+    "stage2": "no '.', no isotope labels, no whitespace"
+  },
+  "limit_lines": 3000000,
+  "source": "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/",
+  "stage1": {
+    "md5": "d46dce1ff46bc2de5c2e39a401fa3015",
+    "rules": {
+      "mass_range": [
+        156.49687,
+        1159.5231899999999
+      ],
+      "allowed_elements": [
+        "Br",
+        "C",
+        "Cl",
+        "F",
+        "H",
+        "I",
+        "N",
+        "O",
+        "P",
+        "S"
+      ],
+      "requires_carbon": true,
+      "uncharged_formula": true,
+      "stage2": "no '.', no isotope labels, no whitespace"
+    },
+    "limit_lines": 3000000,
+    "rows": 3000000,
+    "kept": 2796919,
+    "rejected": {
+      "charged": 119706,
+      "mass_out_of_range": 49630,
+      "disallowed_element": 30956,
+      "no_carbon": 2789
+    },
+    "malformed": {},
+    "malformed_examples": {},
+    "parts": 14,
+    "bytes": 26847344,
+    "seconds": 48.7
+  },
+  "stage2": {
+    "smiles_rows": 3000000,
+    "joined": 2796919,
+    "kept": 2728568,
+    "rejected": {
+      "multi_component": 67155,
+      "isotope_labelled": 1196
+    },
+    "malformed": {},
+    "malformed_examples": {},
+    "stage1_without_smiles": 0,
+    "stage1_without_smiles_examples": [],
+    "smiles_without_stage1_match": 203081,
+    "parts": 14,
+    "bytes": 59174139,
+    "output_sha256": "3e23ad7f919de07f58c3c7d415fefc9217ffbd09270f495f2ae1138de7b963cf",
+    "seconds": 51.3
+  },
+  "versions": {
+    "python": "3.13.7",
+    "pyarrow": "26.0.1"
+  },
+  "peak_memory_mb": 234.7,
+  "runtime_seconds": 101.7
+}

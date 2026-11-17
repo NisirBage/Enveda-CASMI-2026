@@ -1,0 +1,22 @@
+{
+  "source": "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/",
+  "files": {
+    "CID-Mass.gz": {
+      "bytes": 1393553069,
+      "server_content_length": 1393553069,
+      "server_last_modified": "Mon, 16 Nov 2026 23:58:38 GMT",
+      "md5_official": "d46dce1ff46bc2de5c2e39a401fa3015",
+      "md5_local": "d46dce1ff46bc2de5c2e39a401fa3015",
+      "retrieval": "started 2026-11-17 05:25 UTC; 40 attempts stopped at 857,719,129 bytes by DNS failures; resumed with HTTP range on 2026-11-17 after confirming Accept-Ranges and that Last-Modified predates the first attempt; completed 2026-11-17 18:33 UTC"
+    },
+    "CID-SMILES.gz": {
+      "bytes": 1488799841,
+      "server_content_length": 1488799841,
+      "server_last_modified": "Tue, 17 Nov 2026 00:25:13 GMT",
+      "md5_official": "846fe3a8812b51978b8188c577804046",
+      "md5_local": "846fe3a8812b51978b8188c577804046",
+      "retrieval": "started 2026-11-17 ~05:30 UTC; completed after 30 attempts (DNS failures between) at 2026-11-17 09:43 UTC; official .md5 fetched later (2026-11-17 18:23 UTC) because DNS was down at completion"
+    }
+  },
+  "note": "Both files were downloaded after their server Last-Modified times, so each is a single consistent snapshot. The earlier 2026-11-15 listing referred to the previous publication; the CID-Mass MD5 is identical across both."
+}

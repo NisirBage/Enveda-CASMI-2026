@@ -1,0 +1,15 @@
+[   11.3s] MD5 verified against the official .md5 files
+[  231.2s] stage 1: 20,000,000 rows, 18,142,975 kept
+[  439.9s] stage 1: 40,000,000 rows, 37,342,076 kept
+[  634.5s] stage 1: 60,000,000 rows, 56,180,782 kept
+[  839.4s] stage 1: 80,000,000 rows, 75,762,064 kept
+[ 1032.0s] stage 1: 100,000,000 rows, 94,194,726 kept
+[ 1205.5s] stage 1: 120,000,000 rows, 109,257,220 kept
+[ 1252.2s] stage 1 done: 124,863,650 rows, kept 113,308,139; rejected {'charged': 2922906, 'mass_out_of_range': 4755210, 'disallowed_element': 3746294, 'no_carbon': 131101}; malformed {}
+[ 1591.2s] stage 2: 20,000,000 SMILES rows read
+[ 1889.3s] stage 2: 40,000,000 SMILES rows read
+[ 2180.3s] stage 2: 60,000,000 SMILES rows read
+[ 2429.1s] stage 2: 80,000,000 SMILES rows read
+[ 2697.1s] stage 2: 100,000,000 SMILES rows read
+[ 2931.8s] stage 2: 120,000,000 SMILES rows read
+[ 2993.4s] stage 2 done: kept 105,536,722; rejected {'multi_component': 7406618, 'isotope_labelled': 364799}; malformed {}; stage-1 rows without SMILES 0

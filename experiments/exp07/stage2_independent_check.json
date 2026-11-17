@@ -1,0 +1,20 @@
+{
+  "stage1": {
+    "parts": 227,
+    "rows_read": 113308139,
+    "rows_metadata": 113308139,
+    "ordering_violations": 0,
+    "unreadable_parts": [],
+    "last_cid": 179262638
+  },
+  "stage2": {
+    "parts": 212,
+    "rows_read": 105536722,
+    "rows_metadata": 105536722,
+    "ordering_violations": 0,
+    "unreadable_parts": [],
+    "last_cid": 179262638
+  },
+  "CID-Mass.gz_newlines": 124863650,
+  "CID-SMILES.gz_newlines": 124863650
+}

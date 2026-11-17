@@ -45,6 +45,7 @@ Candidate-source coverage:
 |---|---|---|---|
 | exp06 | PubChemLite v3.3.0 on COCONUT's gap (5,263 rare NP-like structures not in COCONUT) | covers **3.9%** | **Reject.** Gap is GNPS/spectraverse synthetic NP analogues; check whether they're in PubChem at all |
 | exp06b | PubChem same-connectivity lookup of 200 sampled gap structures | **43.9%** found (CI 37–51%); GNPS 27%, spectraverse 72% | Both partial: full PubChem → ~67% coverage of rare NPs; the remaining ~33% need candidate generation |
+| exp07 | Full PubChem stages 1–2 (mass 156.5–1159.5 Da ±20 ppm, CHNOPS+halogens, uncharged, single component) | 124.9M → **105.5M** structures; RDKit stage 3 est. 10.9–14.1 h; NP ≥ 1.0 keeps 4.0M but only 48% of COCONUT | Stopped at the decision gate (over 10 h). Threshold to be chosen by downstream MRR |
 
 Table for exp01/exp01b (splits_v1; e180_class1 didn't exist yet):
 

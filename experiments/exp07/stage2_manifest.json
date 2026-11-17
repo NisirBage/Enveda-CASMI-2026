@@ -1,0 +1,92 @@
+{
+  "script": "scripts/filter_pubchem.py",
+  "md5": {
+    "CID-Mass.gz": "d46dce1ff46bc2de5c2e39a401fa3015",
+    "CID-SMILES.gz": "846fe3a8812b51978b8188c577804046"
+  },
+  "rules": {
+    "mass_range": [
+      156.49687,
+      1159.5231899999999
+    ],
+    "allowed_elements": [
+      "Br",
+      "C",
+      "Cl",
+      "F",
+      "H",
+      "I",
+      "N",
+      "O",
+      "P",
+      "S"
+    ],
+    "requires_carbon": true,
+    "uncharged_formula": true,
+    "stage2": "no '.', no isotope labels, no whitespace"
+  },
+  "limit_lines": null,
+  "source": "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/",
+  "stage1": {
+    "md5": "d46dce1ff46bc2de5c2e39a401fa3015",
+    "rules": {
+      "mass_range": [
+        156.49687,
+        1159.5231899999999
+      ],
+      "allowed_elements": [
+        "Br",
+        "C",
+        "Cl",
+        "F",
+        "H",
+        "I",
+        "N",
+        "O",
+        "P",
+        "S"
+      ],
+      "requires_carbon": true,
+      "uncharged_formula": true,
+      "stage2": "no '.', no isotope labels, no whitespace"
+    },
+    "limit_lines": null,
+    "rows": 124863650,
+    "kept": 113308139,
+    "rejected": {
+      "charged": 2922906,
+      "mass_out_of_range": 4755210,
+      "disallowed_element": 3746294,
+      "no_carbon": 131101
+    },
+    "malformed": {},
+    "malformed_examples": {},
+    "parts": 227,
+    "bytes": 991601711,
+    "seconds": 1252.2
+  },
+  "stage2": {
+    "smiles_rows": 124863650,
+    "joined": 113308139,
+    "kept": 105536722,
+    "rejected": {
+      "multi_component": 7406618,
+      "isotope_labelled": 364799
+    },
+    "malformed": {},
+    "malformed_examples": {},
+    "stage1_without_smiles": 0,
+    "stage1_without_smiles_examples": [],
+    "smiles_without_stage1_match": 11555511,
+    "parts": 212,
+    "bytes": 2111318981,
+    "output_sha256": "1b66fdd7a15098683fbb9e083de84d010bd70ad38efab8ee7558a6120c8ee379",
+    "seconds": 1739.5
+  },
+  "versions": {
+    "python": "3.13.7",
+    "pyarrow": "26.0.1"
+  },
+  "peak_memory_mb": 416.4,
+  "runtime_seconds": 2993.4
+}

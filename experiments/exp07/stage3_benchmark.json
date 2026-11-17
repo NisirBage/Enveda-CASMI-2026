@@ -1,0 +1,87 @@
+{
+  "stage2_survivors": 105536722,
+  "sample_n": 20000,
+  "seed": 20261116,
+  "workers": 4,
+  "rdkit_failures_in_sample": 2,
+  "wall_seconds_sample": 7.4,
+  "wall_ms_per_structure_4workers": 0.371,
+  "scaling_2000": {
+    "wall_1_worker_s": 4.0,
+    "wall_4_workers_s": 1.8,
+    "speedup": 2.18
+  },
+  "effective_parallelism": 3.24,
+  "cpu_ms_per_structure": {
+    "median": 1.136,
+    "mean": 1.203,
+    "p99": 2.42,
+    "max": 0.03
+  },
+  "estimated_full_stage3_hours_4workers": 10.88,
+  "estimated_full_stage3_hours_conservative_x1.3": 14.14,
+  "np_score_quantiles_pubchem": {
+    "5": -2.171,
+    "25": -1.509,
+    "50": -0.952,
+    "75": -0.325,
+    "95": 0.79
+  },
+  "share_kept_by_threshold": {
+    "-2.0": {
+      "pubchem_sample": 0.9148,
+      "est_pubchem_structures": 96544993,
+      "coconut_sample": 0.997,
+      "exp06b_found_gap_87": 1.0
+    },
+    "-1.0": {
+      "pubchem_sample": 0.5211,
+      "est_pubchem_structures": 54995185,
+      "coconut_sample": 0.9126,
+      "exp06b_found_gap_87": 1.0
+    },
+    "-0.5": {
+      "pubchem_sample": 0.3134,
+      "est_pubchem_structures": 33075208,
+      "coconut_sample": 0.8094,
+      "exp06b_found_gap_87": 1.0
+    },
+    "0.0": {
+      "pubchem_sample": 0.1548,
+      "est_pubchem_structures": 16337084,
+      "coconut_sample": 0.7088,
+      "exp06b_found_gap_87": 1.0
+    },
+    "0.5": {
+      "pubchem_sample": 0.0747,
+      "est_pubchem_structures": 7883593,
+      "coconut_sample": 0.5876,
+      "exp06b_found_gap_87": 1.0
+    },
+    "1.0": {
+      "pubchem_sample": 0.0379,
+      "est_pubchem_structures": 3999841,
+      "coconut_sample": 0.4792,
+      "exp06b_found_gap_87": 1.0
+    },
+    "1.5": {
+      "pubchem_sample": 0.0198,
+      "est_pubchem_structures": 2089627,
+      "coconut_sample": 0.3802,
+      "exp06b_found_gap_87": 0.3333
+    },
+    "2.0": {
+      "pubchem_sample": 0.0099,
+      "est_pubchem_structures": 1044813,
+      "coconut_sample": 0.2558,
+      "exp06b_found_gap_87": 0.1264
+    }
+  },
+  "calibration_caveat": "exp06b gap structures were selected with NP score >= 1.0 (as computed on the training rep SMILES), so their retention is ~1 for thresholds <= 1.0 by construction",
+  "n_exp06b_found": 87,
+  "peak_memory_mb": 485.5,
+  "versions": {
+    "python": "3.13.7",
+    "rdkit": "2026.03.3"
+  }
+}
