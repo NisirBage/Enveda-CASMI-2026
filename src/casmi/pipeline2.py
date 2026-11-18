@@ -286,6 +286,22 @@ def score_candidates(test: pa.Table, train_path: str, assets_dir: str, cfg: Conf
     return out
 
 
+def load_external(path: str) -> dict:
+    """Load an external candidate table (e.g. pubchem.parquet from scripts/build_pubchem_asset.py) for score_external.
+    SMILES and keys stay as pyarrow arrays and are only converted per mass window, so 10M+ rows fit in a few GB."""
+    t = pq.read_table(path, columns=["fast_ik14", "smiles", "mass", "np_score", "fp"])
+    for c in t.column_names:  # fail visibly rather than rank on incomplete records
+        if t[c].null_count:
+            raise ValueError(f"{path}: {t[c].null_count} null values in column {c!r}")
+    mass = t["mass"].to_numpy()
+    if not np.all(np.isfinite(mass)) or not np.all(np.isfinite(t["np_score"].to_numpy())):
+        raise ValueError(f"{path}: non-finite mass or np_score")
+    if len(mass) > 1 and not np.all(np.diff(mass) >= 0):
+        raise ValueError(f"{path}: rows must be sorted by mass")
+    return {"ext_mass": mass, "ext_fast": t["fast_ik14"].combine_chunks(), "ext_smiles": t["smiles"].combine_chunks(),
+            "ext_fp": _fp_matrix(t["fp"]), "ext_np": t["np_score"].to_numpy()}
+
+
 def score_external(scored: dict, ext_mass: np.ndarray, ext_fast: list, ext_smiles: list, ext_fp: np.ndarray,
                    ext_np: np.ndarray, ppm_window: float = 10.0) -> dict:
     """Analog-transfer score (same s2 as COCONUT) for an external structure source, e.g. PubChem (exp10).
@@ -308,11 +324,14 @@ def score_external(scored: dict, ext_mass: np.ndarray, ext_fast: list, ext_smile
                 sims = np.where(den > 0, inter / np.maximum(den, 1), 0.0)
                 s2 = sims @ w / w.sum()
                 ex = d["exclude_fast"]
+                win_fast, win_smi = ext_fast[a:b], ext_smiles[a:b]  # lists, or pyarrow arrays (sliced zero-copy)
+                if hasattr(win_fast, "to_pylist"):
+                    win_fast, win_smi = win_fast.to_pylist(), win_smi.to_pylist()
                 for j in range(b - a):
-                    f = ext_fast[a + j]
+                    f = win_fast[j]
                     if f in ex:
                         continue
-                    lst.append((f, ext_smiles[a + j], float(s2[j]), abs(m - ext_mass[a + j]) / m * 1e6, float(ext_np[a + j])))
+                    lst.append((f, win_smi[j], float(s2[j]), abs(m - ext_mass[a + j]) / m * 1e6, float(ext_np[a + j])))
         out[mid] = lst
     return out
 

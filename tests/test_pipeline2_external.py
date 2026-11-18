@@ -29,6 +29,35 @@ class TestExternal(unittest.TestCase):
         exp = float(np.dot(self.w, tanimoto(self.fp[2], self.nb)) / self.w.sum())
         self.assertAlmostEqual(ext[0][2], exp, places=12)
 
+    def test_arrow_inputs_and_load_external(self):
+        import tempfile
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+        from casmi.pipeline2 import load_external
+        fast, smi, nps = ["X0", "X1", "X2", "X3"], ["a", "b", "c", "d"], np.array([0.0, 1.0, 2.0, 3.0], np.float32)
+        ref = score_external(self.scored, self.mass, fast, smi, self.fp, nps)
+        d = tempfile.mkdtemp()
+        p = os.path.join(d, "ext.parquet")
+        pq.write_table(pa.table({"fast_ik14": fast, "smiles": smi, "mass": self.mass, "np_score": nps,
+                                 "fp": pa.array([r.tobytes() for r in self.fp], pa.binary(256))}), p)
+        self.assertEqual(score_external(self.scored, **load_external(p)), ref)
+
+    def test_load_external_rejects_bad_records(self):
+        import tempfile
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+        from casmi.pipeline2 import load_external
+        fp = pa.array([bytes(256)] * 2, pa.binary(256))
+        d = tempfile.mkdtemp()
+        for name, cols in {"null_smiles": dict(smiles=["a", None]), "nan_mass": dict(mass=[1.0, float("nan")]),
+                           "unsorted": dict(mass=[2.0, 1.0])}.items():
+            base = dict(fast_ik14=["A", "B"], smiles=["a", "b"], mass=[1.0, 2.0], np_score=pa.array([0.1, 0.2], pa.float32()), fp=fp)
+            base.update(cols)
+            p = os.path.join(d, name + ".parquet")
+            pq.write_table(pa.table(base), p)
+            with self.assertRaises(ValueError, msg=name):
+                load_external(p)
+
     def test_merge_default_and_tau(self):
         base = merge(self.scored, 1.5)
         self.assertEqual(base, merge(self.scored, 1.5, external={"m1": [("X2", "c", 0.99, 1.0, 2.0)]}, ext_tau=math.inf))

@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "wall_seconds": 344.6,
+  "peak_working_set_mb": 3652.4,
+  "peak_commit_mb": 9863.0,
+  "rdkit_loaded": false,
+  "exit_code": 0,
+  "process_wall_seconds": 345.6,
+  "working_dir_bytes": 461540,
+  "temp_dir_bytes": 0,
+  "input_dir_bytes": 4085837929,
+  "input_unchanged_bytes": true,
+  "stdout_tail": "C:\\Users\\BIT\\AppData\\Local\\Temp\\claude_kaggle_sim\\input\\enveda-casmi26\\train.parquet\nC:\\Users\\BIT\\AppData\\Local\\Temp\\claude_kaggle_sim\\input\\enveda-casmi26\\test.parquet\nC:\\Users\\BIT\\AppData\\Local\\Temp\\claude_kaggle_sim\\input\\casmi26-bundle-v3\nC:\\Users\\BIT\\AppData\\Local\\Temp\\claude_kaggle_sim\\input\\casmi26-bundle-v3\n{'lambda': 1.5, 'pubchem_tau': 0.0, 'pubchem_mu': 0.8, 'source': {'lambda': 'data/processed/submission_bundle_v2/sub002_settings.json (exp05 selected)', 'pubchem': 'experiments/exp10/results.json selected (pre-registered rule met)'}}\n[    2.2s] train metadata: 2,539,608 spectra; candidate pool 274,195 structures\n[   32.5s] reference spectra: 204,202 class-1, 707,001 neighbour-index (835,473 distinct)\n[  188.9s] loaded peaks (204,202 class-1, 707,001 index)\n[  200.4s] neighbour index: 497,367 positive / 209,634 negative spectra\n[  294.3s] scored 400 molecules\nscored training + COCONUT in 296s\nwrote 400 rows in 343s\nsubmission.csv passes format checks; guesses by source: {'train': 2764, 'coconut': 2936, 'external': 4300}\nSIMRESULT {\"status\": \"ok\", \"wall_seconds\": 344.6, \"peak_working_set_mb\": 3652.4, \"peak_commit_mb\": 9863.0, \"rdkit_loaded\": false}\n",
+  "stderr_tail": ""
+}

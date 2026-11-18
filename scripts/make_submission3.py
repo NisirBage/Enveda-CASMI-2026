@@ -1,0 +1,104 @@
+"""Build a versioned local submission with casmi.pipeline2 + PubChem candidates (exp10 selected system) and validate it.
+
+Output: submissions/<name>/{submission.csv, manifest.json}. Never overwrites an existing submission directory.
+Settings (lambda, PubChem tau and mu) are read from data/processed/submission_bundle_v3/sub003_settings.json, which
+scripts/build_pubchem_asset.py derives from exp05 and exp10. Checks as in make_submission2.py.
+
+Usage:  python scripts/make_submission3.py --name sub003_exp10
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+from dataclasses import asdict
+
+import pyarrow.parquet as pq
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+
+from casmi.evaluation import peak_memory_mb  # noqa: E402
+from casmi.identity import canonicalize_smiles_to_ik14  # noqa: E402
+from casmi.metric import parse_submission, read_submission_csv  # noqa: E402
+from casmi.pipeline2 import Config, load_external, merge, score_candidates, score_external, write_submission  # noqa: E402
+
+TRAIN, TEST = "data/raw/train.parquet", "data/raw/test.parquet"
+ASSETS = "data/processed/submission_bundle_v3"
+
+
+def sha(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        while b := fh.read(1 << 24):
+            h.update(b)
+    return h.hexdigest()
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--name", required=True)
+    args = ap.parse_args()
+    out = os.path.join("submissions", args.name)
+    if os.path.exists(out):
+        raise SystemExit(f"{out} exists; submissions are never overwritten")
+    st = json.load(open(os.path.join(ASSETS, "sub003_settings.json")))
+    os.makedirs(out)
+    t0 = time.time()
+    timings = {}
+    test = pq.read_table(TEST)
+    mol_ids = list(dict.fromkeys(test["molecule_id"].to_pylist()))
+    scored = score_candidates(test, TRAIN, ASSETS, Config())
+    timings["score_candidates"] = round(time.time() - t0, 1)
+    t1 = time.time()
+    ext = load_external(os.path.join(ASSETS, "pubchem.parquet"))
+    timings["load_pubchem"] = round(time.time() - t1, 1)
+    t1 = time.time()
+    external = score_external(scored, **ext)
+    del ext
+    timings["score_pubchem"] = round(time.time() - t1, 1)
+    ranked = merge(scored, st["lambda"], external=external, ext_mu=st["pubchem_mu"], ext_tau=st["pubchem_tau"])
+    path = os.path.join(out, "submission.csv")
+    write_submission(ranked, mol_ids, path)
+    runtime = time.time() - t0
+
+    guesses = parse_submission(read_submission_csv(path))
+    assert list(guesses) == mol_ids
+    n_bad, n_dupe, n_guess = 0, 0, 0
+    for g in guesses.values():
+        keys = [canonicalize_smiles_to_ik14(s) for s in g]
+        n_guess += len(keys)
+        n_bad += sum(k is None for k in keys)
+        n_dupe += len(keys) - len(set(keys))
+    assert n_bad == 0, f"{n_bad} guesses fail to parse"
+
+    exp = json.load(open("experiments/exp10/results.json"))
+    sel = exp["selected"]
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    dirty = bool(subprocess.run(["git", "status", "--porcelain", "--", "src", "scripts", "kaggle"],
+                                capture_output=True, text=True).stdout.strip())
+    kinds = {k: sum(1 for v in ranked.values() for kind, _, _ in v if kind == k) for k in ("train", "coconut", "external")}
+    manifest = {
+        "name": args.name, "system": "exp10 (casmi.pipeline2 + PubChem analog transfer): sub002 + PubChem NP >= tau, weight lambda*mu",
+        "git_commit": commit, "git_code_dirty": dirty, "settings": st, "config": asdict(Config()), "n_molecules": len(mol_ids),
+        "n_guesses": n_guess, "guesses_by_source": kinds,
+        "rows_without_candidates_fallback_C": sum(1 for m in mol_ids if not ranked.get(m)),
+        "rows_with_fewer_than_25": sum(1 for g in guesses.values() if len(g) < 25), "duplicate_scoring_keys_within_rows": n_dupe,
+        "runtime_seconds_local": round(runtime, 1), "timings": timings, "peak_memory_mb": round(peak_memory_mb(), 1),
+        "inputs": {"test_sha256": sha(TEST), "assets": json.load(open(f"{ASSETS}/assets_manifest.json"))["outputs"]},
+        "submission_sha256": sha(path),
+        "validation": {"exp10_selected": sel, "grid": exp["grid"][sel], "selected_vs_off": exp["selected_vs_off"]},
+        "note": "local test.parquet consists of training examples; this file checks format/runtime only",
+        "leaderboard": None,
+    }
+    with open(os.path.join(out, "manifest.json"), "w") as fh:
+        json.dump(manifest, fh, indent=2, default=str)
+    print(json.dumps({k: v for k, v in manifest.items() if k not in ("config", "inputs", "validation")}, indent=2, default=str))
+
+
+if __name__ == "__main__":
+    main()

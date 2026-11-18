@@ -9,11 +9,14 @@
 
 Nothing is uploaded by this script.
 
+--system v3 (sub003, exp10) builds data/processed/kaggle_upload_v3/: as v2 plus pubchem.parquet and sub003_settings.json,
+notebook `<user>/casmi26-exp10-pubchem` (from kaggle/casmi_submission_v3.py).
+
 --system v2 (sub002, exp05) builds data/processed/kaggle_upload_v2/ instead: dataset `<user>/casmi26-bundle-v2`
 (casmi/{__init__,adducts,spectra,fragindex,pipeline2}.py, structure_map.parquet and coconut.parquet with fingerprints,
 sub002_settings.json) and notebook `<user>/casmi26-exp05-coconut` (from kaggle/casmi_submission_v2.py).
 
-Usage:  python scripts/build_kaggle_bundle.py --user <kaggle-username> [--system v1|v2]
+Usage:  python scripts/build_kaggle_bundle.py --user <kaggle-username> [--system v1|v2|v3]
 """
 
 from __future__ import annotations
@@ -38,6 +41,13 @@ SYSTEMS = {
                       "data/processed/submission_bundle_v2/sub002_settings.json"],
            "notebook": "kaggle/casmi_submission_v2.py", "root": "data/processed/kaggle_upload_v2",
            "dataset": "casmi26-bundle-v2", "kernel": "casmi26-exp05-coconut"},
+    "v3": {"modules": ["__init__.py", "adducts.py", "spectra.py", "fragindex.py", "pipeline2.py"],
+           "assets": ["data/processed/submission_bundle_v3/structure_map.parquet",
+                      "data/processed/submission_bundle_v3/coconut.parquet",
+                      "data/processed/submission_bundle_v3/pubchem.parquet",
+                      "data/processed/submission_bundle_v3/sub003_settings.json"],
+           "notebook": "kaggle/casmi_submission_v3.py", "root": "data/processed/kaggle_upload_v3",
+           "dataset": "casmi26-bundle-v3", "kernel": "casmi26-exp10-pubchem"},
 }
 
 

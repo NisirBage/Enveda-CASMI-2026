@@ -125,3 +125,47 @@ the selected one does. Which is better on the test depends on the unknown COCONU
   structures at NP ≥ 0 (~3.2 GB of fingerprints plus SMILES) must fit the offline Kaggle bundle and the 9 h limit.
   That feasibility check comes first; no sub003 is built or submitted without approval.
 - Not claimed: any leaderboard improvement.
+
+## sub003 deployment audit (after exp10; configuration frozen at τ = 0, μ = 0.8)
+
+No new configuration was introduced. Build: `scripts/build_pubchem_asset.py` (reads τ, μ from `results.json` and λ from sub002's settings).
+Audit: `scripts/audit_pubchem_asset.py` → `submission_bundle_v3/asset_audit.json` (copied to `submissions/sub003_exp10/`).
+
+**Asset** (measured): 12,323,075 rows = exactly the exp10 candidate rows with NP ≥ 0 (24,761,905 total; 12,438,830 excluded for NP < 0;
+0 NaN NP). Same rows in the same order as the source (fast key, SMILES, mass, NP, CID). 0 nulls, 0 duplicate fast keys or CIDs,
+0 disconnected SMILES, 0 all-zero fingerprints (= 0 RDKit parse failures), masses finite and sorted (156.93–1159.52 Da),
+20,000 random fingerprints recomputed independently with 0 mismatches. pubchem.parquet is **981,533,228 bytes** (estimate was 1.1 GB);
+fingerprint build 1,608 s with 6 workers. All file hashes equal the manifest; structure_map and coconut are byte-identical to sub002's.
+
+**Equivalence with exp10** (`bundle_equivalence.py` → `bundle_equivalence.json`), deployment path = `load_external` on the bundle:
+
+| Set | n | PubChem candidates (exp10 / deploy) | same identity + order | identical top-25 | identical ranks | MRR deploy = exp10 |
+|---|---:|---|---:|---:|---:|---|
+| e180_class1 | 500 | 395,749 / 395,749 | 500 | 500 | 500 | 0.88761 = 0.88761 |
+| np_class1 | 250 | 249,690 / 249,690 | 250 | 250 | 250 | 0.80910 = 0.80910 |
+| rare_np_class2 | 500 | 402,181 / 402,181 | 500 | 500 | 500 | 0.37979 = 0.37979 |
+| np_class2 | 250 | 249,697 / 249,697 | 250 | 250 | 250 | 0.43374 = 0.43374 |
+| pc_gap | 476 | 357,114 / 357,114 | 476 | 476 | 476 | 0.13369 = 0.13369 |
+
+Objective 0.3829141473147613 in both (bit-identical). PubChem-off reproduces exp05/sub002 on the four v4 sets (identical MRR; candidate
+level verified in the exp10 audit). Fingerprints: all 1,204,923 shared keys identical.
+
+**One documented discrepancy (not scientific):** the strict script flag `all_identical` is false because s2 differs by at most
+1.1e-16 for some candidates (e.g. 113 of 476 pc_gap molecules have at least one such candidate). Cause, verified: the Tanimoto
+similarities are bit-identical; the weighted mean is a BLAS matrix product whose last-bit rounding depends on the matrix size
+(exp10's windows also contained NP < 0 rows; deployment windows don't). A fixed-order sum gives 0 differences on 191,216 candidates.
+Effect: no top-25 list, rank or MRR changed in 1,976 molecules. Residual risk: two hidden-test candidates within one ulp could swap order.
+The code was not changed, to keep exp10 as the exact reference.
+
+**Local submission** (`scripts/make_submission3.py --name sub003_exp10`, measured): 400/400 molecules, 10,000 guesses all parse,
+0 fallback rows, 382 s, peak 3.4 GB; PubChem load 39 s, PubChem scoring 15 s.
+
+**Simulated Kaggle run** (`scripts/simulate_kaggle_run.py`, measured): the v3 notebook source run in an isolated interpreter
+(`-I -B`) with network sockets, `rdkit` imports and subprocess/os.system blocked, inputs only from a simulated `/kaggle/input`
+(competition data + bundle). Status ok, **345 s wall, peak working set 3.65 GB (commit 9.9 GB), 0 temp bytes, 0.46 MB written**, inputs
+byte-for-byte unchanged, RDKit never loaded, `submission.csv` **byte-identical** to the local one (sha256 447907bf…).
+A first run found two harness faults (memory probe returned 0; Python wrote `__pycache__` into the inputs); both fixed and rerun.
+The notebook source (`kaggle/casmi_submission_v3.py`) was run rather than the converted `.ipynb`; the conversion is the same jupytext step used for sub001/sub002.
+
+**Estimates, not measured:** Kaggle run time ≈ 345–395 s × ~1.5 (sub002 ran 522 s on Kaggle vs 337 s locally) ≈ 9–10 min, versus the 9 h
+limit; upload ≈ 1.05 GB.

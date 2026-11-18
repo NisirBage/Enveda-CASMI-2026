@@ -1,0 +1,54 @@
+{
+  "script": "scripts/build_pubchem_asset.py",
+  "settings": {
+    "lambda": 1.5,
+    "pubchem_tau": 0.0,
+    "pubchem_mu": 0.8,
+    "source": {
+      "lambda": "data/processed/submission_bundle_v2/sub002_settings.json (exp05 selected)",
+      "pubchem": "experiments/exp10/results.json selected (pre-registered rule met)"
+    }
+  },
+  "inputs": {
+    "pubchem_candidates_sha256": "52d980e5446d91099271328b6c7e7aee1da147d30d719d8ac088f81709a4c3d6",
+    "exp10_results_sha256": "fb85be7e6926228435633fde50528c2414b5927515fd39f92795baa3d315f1c9",
+    "v2_assets_manifest": {
+      "structure_map.parquet": {
+        "sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+        "bytes": 25639119
+      },
+      "coconut.parquet": {
+        "sha256": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+        "bytes": 40502679
+      }
+    }
+  },
+  "outputs": {
+    "structure_map.parquet": {
+      "sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+      "bytes": 25639119
+    },
+    "coconut.parquet": {
+      "sha256": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+      "bytes": 40502679
+    },
+    "pubchem.parquet": {
+      "sha256": "acae574e228da70a044368fbffd8b7fc3721026a8f89e52d713020ff0a4db9bf",
+      "bytes": 981533228
+    },
+    "sub003_settings.json": {
+      "sha256": "900c0e97c42075ed43792cdc5b1a1889686922b73f4d9d6b74a71b2d34c3ba03",
+      "bytes": 263
+    }
+  },
+  "counts": {
+    "pubchem_rows": 12323075,
+    "pubchem_zero_fingerprints": 0
+  },
+  "versions": {
+    "python": "3.13.7",
+    "rdkit": "2026.03.3",
+    "pyarrow": "26.0.1"
+  },
+  "runtime_seconds": 1608.4
+}

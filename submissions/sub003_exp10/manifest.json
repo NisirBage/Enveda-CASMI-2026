@@ -1,0 +1,141 @@
+{
+  "name": "sub003_exp10",
+  "system": "exp10 (casmi.pipeline2 + PubChem analog transfer): sub002 + PubChem NP >= tau, weight lambda*mu",
+  "git_commit": "b9ed207732cea4b50976783872bd7a07989445e0",
+  "settings": {
+    "lambda": 1.5,
+    "pubchem_tau": 0.0,
+    "pubchem_mu": 0.8,
+    "source": {
+      "lambda": "data/processed/submission_bundle_v2/sub002_settings.json (exp05 selected)",
+      "pubchem": "experiments/exp10/results.json selected (pre-registered rule met)"
+    }
+  },
+  "config": {
+    "ppm_window": 10.0,
+    "ref_max_abs_ppm": 20.0,
+    "max_ref_per_candidate_mode": 16,
+    "nb_ref_per_molecule_mode": 2,
+    "nb_query_peaks": 50,
+    "nb_ref_peaks": 20,
+    "k_neighbours": 10,
+    "min_rel_intensity": 0.01,
+    "max_peaks": 50,
+    "precursor_margin": 1.6,
+    "fragment_tol": 0.01,
+    "lam": 1.0,
+    "seed": 20261116
+  },
+  "n_molecules": 400,
+  "n_guesses": 10000,
+  "guesses_by_source": {
+    "train": 2764,
+    "coconut": 2936,
+    "external": 4300
+  },
+  "rows_without_candidates_fallback_C": 0,
+  "rows_with_fewer_than_25": 0,
+  "duplicate_scoring_keys_within_rows": 12,
+  "runtime_seconds_local": 382.4,
+  "timings": {
+    "score_candidates": 327.3,
+    "load_pubchem": 39.1,
+    "score_pubchem": 14.6
+  },
+  "peak_memory_mb": 3409.0,
+  "inputs": {
+    "test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+    "assets": {
+      "structure_map.parquet": {
+        "sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+        "bytes": 25639119
+      },
+      "coconut.parquet": {
+        "sha256": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+        "bytes": 40502679
+      },
+      "pubchem.parquet": {
+        "sha256": "acae574e228da70a044368fbffd8b7fc3721026a8f89e52d713020ff0a4db9bf",
+        "bytes": 981533228
+      },
+      "sub003_settings.json": {
+        "sha256": "900c0e97c42075ed43792cdc5b1a1889686922b73f4d9d6b74a71b2d34c3ba03",
+        "bytes": 263
+      }
+    }
+  },
+  "submission_sha256": "447907bfdd6c84400d8836c18bad84d084695a4ce1f6ea94c0af3573e6ec6a1e",
+  "validation": {
+    "exp10_selected": "tau=0,mu=0.8",
+    "grid": {
+      "e180_class1": {
+        "n": 500,
+        "mrr@25": 0.8876079365079366,
+        "recall@1": 0.832,
+        "recall@5": 0.964,
+        "recall@10": 0.968,
+        "recall@25": 0.968,
+        "recall@100": 0.968,
+        "recall@pool": 0.968
+      },
+      "np_class1": {
+        "n": 250,
+        "mrr@25": 0.8091017316017316,
+        "recall@1": 0.732,
+        "recall@5": 0.892,
+        "recall@10": 0.916,
+        "recall@25": 0.948,
+        "recall@100": 0.948,
+        "recall@pool": 0.948
+      },
+      "rare_np_class2": {
+        "n": 500,
+        "mrr@25": 0.37979498245999527,
+        "recall@1": 0.262,
+        "recall@5": 0.524,
+        "recall@10": 0.602,
+        "recall@25": 0.7,
+        "recall@100": 0.7,
+        "recall@pool": 0.7
+      },
+      "np_class2": {
+        "n": 250,
+        "mrr@25": 0.4337375578662226,
+        "recall@1": 0.304,
+        "recall@5": 0.584,
+        "recall@10": 0.692,
+        "recall@25": 0.808,
+        "recall@100": 0.808,
+        "recall@pool": 0.808
+      },
+      "pc_gap": {
+        "n": 476,
+        "mrr@25": 0.13368641757293967,
+        "recall@1": 0.08823529411764706,
+        "recall@5": 0.18907563025210083,
+        "recall@10": 0.22899159663865545,
+        "recall@25": 0.26260504201680673,
+        "recall@100": 0.26260504201680673,
+        "recall@pool": 0.26260504201680673
+      },
+      "objective": 0.3829141473147613,
+      "objective_0.7_0.3": 0.42229151769669016,
+      "objective_0.3_0.7": 0.3435367769328324
+    },
+    "selected_vs_off": {
+      "objective_gain": 0.03960064279287018,
+      "objective_se_paired": 0.005413721215388903,
+      "per_set_se": {
+        "e180_class1": 0.001502885712728356,
+        "np_class1": 0.007949192056530855,
+        "rare_np_class2": 0.004096491576014141,
+        "np_class2": 0.00797456500536207,
+        "pc_gap": 0.012877556023503208
+      },
+      "np_class1_cost": 0.020948621553884772,
+      "decision_rule_met": true
+    }
+  },
+  "note": "local test.parquet consists of training examples; this file checks format/runtime only",
+  "leaderboard": null
+}
