@@ -12,3 +12,13 @@
 - Simulated Kaggle run (`kaggle_simulation.json`): v3 notebook source, offline, RDKit/network/subprocess blocked, isolated interpreter,
   inputs unchanged: 345 s wall, peak working set 3.65 GB (commit 9.9 GB), 0 temp bytes, output byte-identical to `submission.csv`.
 - Leaderboard: none. Upload and submission require explicit approval.
+
+## Kaggle (2026-11-19)
+
+- Private dataset `nisirsanangbage/casmi26-bundle-v3` created (status ready; 9 files, sizes equal to the local bundle;
+  pubchem.parquet 981,533,228 bytes). Two failed attempts first: a Kaggle CLI temp-path bug with forward-slash Windows paths
+  (no dataset created), then a DNS failure mid-upload; the third attempt resumed pubchem.parquet at byte 192,413,696 and succeeded.
+- Private notebook `nisirsanangbage/casmi26-exp10-pubchem` version 1 (internet off): status COMPLETE. Log `kaggle_run_v1.log`:
+  training + COCONUT scored in 438 s, all 400 rows written at 737 s (PubChem load + scoring ≈ 300 s on Kaggle vs 54 s locally),
+  session ≈ 758 s. Output `submission.csv` sha256 447907bf… — **byte-identical** to the local file.
+- **Not submitted to the competition.** The CLI can't submit for this account; submission is done from the notebook page, by the user.

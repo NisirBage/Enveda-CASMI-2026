@@ -9,7 +9,7 @@ Never overwrite a submission directory. Record the leaderboard score here once K
 Local checks for sub001: the official format rules pass; all 10,000 guesses parse under RDKit 2026.03.3; there are no duplicate scoring keys per row.
 The notebook dry run on simulated `/kaggle/input` gave a byte-identical file (sha256 9e094567…), in 114 s locally.
 | sub002_exp05 | exp05: class-1 entropy matching + COCONUT analog transfer, λ = 1.5 (`casmi.pipeline2`) | (this commit) | 0.830 | 0.891 (e180) | **0.237** | rare_np_class2 0.399, np_class2 0.448. Kaggle notebook `nisirsanangbage/casmi26-exp05-coconut` v1 ran in 522 s with output byte-identical to the local file (sha256 6731a5e8…) |
-| sub003_exp10 | exp10: sub002 + PubChem analog transfer, NP ≥ 0, weight λ·μ = 1.5 × 0.8 (`casmi.pipeline2` + `pubchem.parquet`, 12.3M structures) | (this commit; see PROVENANCE.md) | 0.809 | 0.888 (e180) | — | **Built locally, not uploaded or submitted.** Validation: pc_gap 0.134 (sub002 0.014), rare_np_class2 0.380 (0.399), objective 0.383 (0.343). Offline simulation byte-identical (sha256 447907bf…), 345 s, 3.65 GB |
+| sub003_exp10 | exp10: sub002 + PubChem analog transfer, NP ≥ 0, weight λ·μ = 1.5 × 0.8 (`casmi.pipeline2` + `pubchem.parquet`, 12.3M structures) | (this commit; see PROVENANCE.md) | 0.809 | 0.888 (e180) | — | **Uploaded, not submitted.** Kaggle notebook `nisirsanangbage/casmi26-exp10-pubchem` v1 ran in 737 s with output byte-identical to the local file. Validation: pc_gap 0.134 (sub002 0.014), rare_np_class2 0.380 (0.399), objective 0.383 (0.343). Offline simulation byte-identical (sha256 447907bf…), 345 s, 3.65 GB |
 
 ## Reading sub001 (public LB 0.144)
 

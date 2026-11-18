@@ -1,0 +1,30 @@
+[{"stream_name":"stderr","time":8.607893812,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.608130983,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.60814448,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.608149125,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.335133853,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.335170068,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.33517568,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.335180041,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.305920656,"data":"/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet\n"}
+,{"stream_name":"stdout","time":11.305966564,"data":"/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/test.parquet\n"}
+,{"stream_name":"stdout","time":11.305973533,"data":"/kaggle/input/datasets/nisirsanangbage/casmi26-bundle-v3\n"}
+,{"stream_name":"stdout","time":11.305978669,"data":"/kaggle/input/datasets/nisirsanangbage/casmi26-bundle-v3\n"}
+,{"stream_name":"stdout","time":11.679746348,"data":"{'lambda': 1.5, 'pubchem_tau': 0.0, 'pubchem_mu': 0.8, 'source': {'lambda': 'data/processed/submission_bundle_v2/sub002_settings.json (exp05 selected)', 'pubchem': 'experiments/exp10/results.json selected (pre-registered rule met)'}}\n"}
+,{"stream_name":"stdout","time":21.903685511,"data":"[    3.1s] train metadata: 2,539,608 spectra; candidate pool 274,195 structures\n"}
+,{"stream_name":"stdout","time":37.409108688,"data":"[   24.2s] reference spectra: 204,202 class-1, 707,001 neighbour-index (835,473 distinct)\n"}
+,{"stream_name":"stdout","time":383.674113471,"data":"[  370.3s] loaded peaks (204,202 class-1, 707,001 index)\n"}
+,{"stream_name":"stdout","time":389.099973279,"data":"[  375.9s] neighbour index: 497,367 positive / 209,634 negative spectra\n"}
+,{"stream_name":"stdout","time":449.638872372,"data":"[  436.1s] scored 400 molecules\n"}
+,{"stream_name":"stdout","time":449.638924411,"data":"scored training + COCONUT in 438s\n"}
+,{"stream_name":"stdout","time":748.7483471,"data":"wrote 400 rows in 737s\n"}
+,{"stream_name":"stdout","time":748.778158225,"data":"submission.csv passes format checks; guesses by source: {'train': 2764, 'coconut': 2936, 'external': 4300}\n"}
+,{"stream_name":"stderr","time":752.4464155,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":752.446453775,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":752.636106541,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":752.636140813,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":753.612333666,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":753.69892362,"data":"[NbConvertApp] Writing 8271 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":756.878201484,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":757.524217197,"data":"[NbConvertApp] Writing 292443 bytes to __results__.html\n"}
+]
