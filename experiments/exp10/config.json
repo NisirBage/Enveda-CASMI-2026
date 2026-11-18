@@ -1,0 +1,17 @@
+{
+  "experiment": "exp10",
+  "parents": ["exp05", "exp09"],
+  "title": "Does adding PubChem candidates (exp09 pool) to the sub002 ranker raise MRR@25, and at which NP-likeness threshold?",
+  "hypothesis": "PubChem candidates scored by the same analog transfer as COCONUT raise MRR on class-2 molecules outside COCONUT (pc_gap) from ~0 to a useful level, while the extra decoys cost some MRR on COCONUT-reachable class 2 (rare_np_class2) and class 1. An intermediate NP threshold (0.5-1.5) balances the two. Null outcome: no tau/mu beats the PubChem-off baseline on the objective.",
+  "split_version": "v5",
+  "query_sets": {"class1": ["e180_class1", "np_class1"], "class2_coconut": ["rare_np_class2", "np_class2"], "class2_outside_coconut": ["pc_gap"]},
+  "pc_gap": "splits_v5: single public library, test mass range, not in COCONUT (scoring key or any standard InChIKey14), own non-timsTOF test-adduct queries, molecule removed from the reference; NP-score distribution matched to np_class1 by decile bins (476 molecules; top bin had only 26); exp06b's 200 calibration molecules excluded; PubChem membership not used",
+  "system": "casmi.pipeline2 unchanged (lambda = 1.5 for COCONUT). PubChem candidates: exp09 stage-3 rows with a fast key (NP >= -0.5), one per fast InChIKey14 (max NP, then smallest CID), RDKit exact mass, within 10 ppm of the estimated neutral mass, skipping fast keys already present as training or COCONUT candidates for that molecule. Score lambda * mu * s2 with s2 = analog_wmean against the same 10 spectral neighbours (Morgan r2 2048).",
+  "grid": {"tau": ["off", 2.0, 1.5, 1.0, 0.5, 0.0, -0.5], "mu": [0.6, 0.8, 1.0]},
+  "selection_objective": "0.2 * MRR(e180_class1) + 0.8 * (0.5 * MRR(rare_np_class2) + 0.5 * MRR(pc_gap)); pc_gap molecules not in PubChem count as 0",
+  "sensitivity": "objective with class-2 weights 0.7/0.3 and 0.3/0.7; np_class1 and np_class2 reported as checks, not used for selection",
+  "evaluation": "key-based ranks within the top 25 (training: scoring key; COCONUT/PubChem: COCONUT key cache, else the official key computed for candidates with the answer's heavy-atom composition); the ported official scorer for the selected configuration and the off baseline on all sets",
+  "regression": "with PubChem off, merge() on fresh scores must equal merge() on the exp05 cached scores for the four v4 sets",
+  "decision_rule": "Adopt for a submission candidate only if the selected configuration beats 'off' on the objective by more than 2 standard errors (paired over molecules, per set) and costs np_class1 no more than 0.03. Otherwise record the null result.",
+  "seed": 20261116
+}

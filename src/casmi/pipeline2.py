@@ -246,6 +246,8 @@ def score_candidates(test: pa.Table, train_path: str, assets_dir: str, cfg: Conf
             train_list.append((c, s_smiles[best[c]], float(np.mean(per_q)), abs(m - key_mass[c]) / m * 1e6))
 
         coco_list = []
+        nb = (np.zeros((0, FP_BYTES), np.uint8), np.zeros(0))
+        train_ik = {s_ik[best[c]] for c in cands[mid]}
         if math.isfinite(m):
             total = np.zeros(len(nb_keys), dtype=np.float64)
             for qi, md in qspec[mid]:
@@ -259,8 +261,8 @@ def score_candidates(test: pa.Table, train_path: str, assets_dir: str, cfg: Conf
             top = np.argpartition(-total, k - 1)[:k] if k else np.array([], int)
             top = top[np.argsort(-total[top])]
             w = total[top]
+            nb = (nb_fp[top].copy(), w.copy())
             a, b = bisect_left(c_mass, m * (1 - cfg.ppm_window * 1e-6)), bisect_right(c_mass, m * (1 + cfg.ppm_window * 1e-6))
-            train_ik = {s_ik[best[c]] for c in cands[mid]}
             for i in range(a, b):
                 if c_fast[i] in train_ik:
                     continue
@@ -278,18 +280,55 @@ def score_candidates(test: pa.Table, train_path: str, assets_dir: str, cfg: Conf
                 kk = pool_keys[hi] if take_hi else pool_keys[lo]
                 hi, lo = (hi + 1, lo) if take_hi else (hi, lo - 1)
                 pad.append((kk, s_smiles[best[kk]]))
-        out[mid] = {"mass": m, "train": train_list, "coconut": coco_list, "pad": pad}
+        out[mid] = {"mass": m, "train": train_list, "coconut": coco_list, "pad": pad,
+                    "nb": nb, "exclude_fast": train_ik | {f for f, *_ in coco_list}}
     say(f"scored {len(out)} molecules")
     return out
 
 
-def merge(scored: dict, lam: float, seed: int = 20261116, n: int = MAX_GUESSES) -> dict[str, list[tuple[str, str, str]]]:
-    """Rank per molecule. Returns {mid: [(kind, id, smiles), ...]}, where kind is 'train' (id = scoring key) or
-    'coconut' (id = fast key)."""
+def score_external(scored: dict, ext_mass: np.ndarray, ext_fast: list, ext_smiles: list, ext_fp: np.ndarray,
+                   ext_np: np.ndarray, ppm_window: float = 10.0) -> dict:
+    """Analog-transfer score (same s2 as COCONUT) for an external structure source, e.g. PubChem (exp10).
+    ext_* are parallel arrays sorted by mass; ext_fp is (n, 256) uint8. Candidates whose fast key is already a training or
+    COCONUT candidate for that molecule are skipped. Returns {mid: [(fast, smiles, s2, ppm, np_score), ...]}."""
+    out = {}
+    for mid, d in scored.items():
+        m = d["mass"]
+        lst = []
+        top_fp, w = d["nb"]
+        if math.isfinite(m) and len(w) and w.sum() > 0:
+            a, b = np.searchsorted(ext_mass, [m * (1 - ppm_window * 1e-6), m * (1 + ppm_window * 1e-6)])
+            a, b = int(a), int(b)
+            if b > a:
+                fp = ext_fp[a:b]
+                inter = _POP[np.bitwise_and(fp[:, None, :], top_fp[None, :, :])].sum(axis=2).astype(np.float64)
+                na = _POP[fp].sum(axis=1).astype(np.float64)[:, None]
+                nb = _POP[top_fp].sum(axis=1).astype(np.float64)[None, :]
+                den = na + nb - inter
+                sims = np.where(den > 0, inter / np.maximum(den, 1), 0.0)
+                s2 = sims @ w / w.sum()
+                ex = d["exclude_fast"]
+                for j in range(b - a):
+                    f = ext_fast[a + j]
+                    if f in ex:
+                        continue
+                    lst.append((f, ext_smiles[a + j], float(s2[j]), abs(m - ext_mass[a + j]) / m * 1e6, float(ext_np[a + j])))
+        out[mid] = lst
+    return out
+
+
+def merge(scored: dict, lam: float, seed: int = 20261116, n: int = MAX_GUESSES, external: dict | None = None,
+          ext_mu: float = 1.0, ext_tau: float = math.inf) -> dict[str, list[tuple[str, str, str]]]:
+    """Rank per molecule. Returns {mid: [(kind, id, smiles), ...]}, where kind is 'train' (id = scoring key),
+    'coconut' or 'external' (id = fast key). External candidates (from score_external) with np_score >= ext_tau are
+    scored lam * ext_mu * s2; with external=None (default) the result is exactly the sub002 ranking."""
     res = {}
     for mid, d in scored.items():
         items = [(-s1, ppm, _h(k, seed), "train", k, smi) for k, smi, s1, ppm in d["train"]]
         items += [(-lam * s2, ppm, _h(f, seed), "coconut", f, smi) for f, smi, s2, ppm in d["coconut"]]
+        if external is not None:
+            items += [(-lam * ext_mu * s2, ppm, _h(f, seed), "external", f, smi)
+                      for f, smi, s2, ppm, nps in external.get(mid, ()) if nps >= ext_tau]
         items.sort()
         ranked = [(kind, i, smi) for *_, kind, i, smi in items[:n]]
         have = {i for _, i, _ in ranked}

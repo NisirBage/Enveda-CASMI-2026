@@ -26,6 +26,7 @@ enveda-np-examples molecule. Query spectra per molecule are capped at 16 (the te
               which are the only rows removed (class 1 analogue, less popularity-biased than np_class1).
 
 v2 = v1 + e180_class1. All v1 sets are unchanged (same seed and salts).
+v5 = v4 + pc_gap (class-2 analogue outside COCONUT, NP-score distribution matched to np_class1; see the code comment).
 
 Usage:  python scripts/build_splits.py [--version v1] [--workers 3]
 """
@@ -209,6 +210,36 @@ def main() -> None:
             for i, ls in enumerate(libs)
         ])
         sets["rare_np_class2"] = sample(rare_pool, "rare_np_class2", N_QUERY_MOLECULES)
+    if args.version not in ("v1", "v2", "v3", "v4"):
+        # v5+: pc_gap, a class-2 analogue for molecules COCONUT can't reach (exp10). Molecules with spectra in exactly one
+        # non-Enveda library, test mass range, own non-timsTOF test-adduct queries (as rare_np_class2), and neither the
+        # scoring key nor any standard InChIKey14 of the molecule in COCONUT 2026-11. PubChem membership is NOT used.
+        # The 200 molecules sampled in exp06b (calibration evidence for exp08/exp09) are excluded. To avoid baking in an
+        # NP-score threshold, molecules are sampled so their NP-score distribution matches np_class1 (the test's domain):
+        # 10 bins at np_class1's NP-score deciles, N/10 per bin, deterministic hash order within a bin.
+        import csv as _csv
+        coco_any = in_coco  # scoring keys with any standard InChIKey14 in COCONUT (built for rare_np_class2 above)
+        coco_fast = set(pq.read_table("data/interim/coconut_structures.parquet", columns=["fast_ik14"])["fast_ik14"].to_pylist())
+        exp06b = {r["scoring_ik14"] for r in _csv.DictReader(open("experiments/exp06b/lookups.csv"))}
+        gap_pool = np.array([
+            len(ls) == 1 and ls[0] not in ("enveda-180", NP_LIB) and np.isfinite(nps[i])
+            and MASS_RANGE[0] <= mass[i] <= MASS_RANGE[1] and keys[i] not in coco_any and keys[i] not in coco_fast
+            and keys[i] in rare_rows and keys[i] not in exp06b
+            for i, ls in enumerate(libs)
+        ])
+        del coco_fast
+        ref_np = np.array([nps[key_idx[k]] for k in sets["np_class1"]], dtype=float)
+        edges = np.nanpercentile(ref_np, np.arange(10, 100, 10))
+        bin_of = np.searchsorted(edges, nps, side="right")
+        per_bin = N_QUERY_MOLECULES // 10
+        pc_gap, bin_counts = [], {}
+        for bi in range(10):
+            got = sample(gap_pool & (bin_of == bi), "pc_gap", per_bin)
+            bin_counts[str(bi)] = {"pool": int((gap_pool & (bin_of == bi)).sum()), "taken": len(got)}
+            pc_gap += got
+        sets["pc_gap"] = sorted(pc_gap)
+        pc_gap_info = {"np_bin_edges_from_np_class1": [round(float(e), 4) for e in edges], "bins": bin_counts,
+                       "pool": int(gap_pool.sum()), "excluded_exp06b": len(exp06b)}
     ROW_EXCLUSION_LIB = {"np_class1": NP_LIB, "e180_class1": "enveda-180", "np_class2": NP_LIB}
     QUERY_SALT = {"np_class2": "np_class1"}  # identical query spectra to np_class1
 
@@ -227,7 +258,7 @@ def main() -> None:
     for name, mols in sets.items():
         mol_set = set(mols)
         for k in mols:
-            idxs = rare_rows.get(k, []) if name == "rare_np_class2" else rows_by_mol.get(k, [])
+            idxs = rare_rows.get(k, []) if name in ("rare_np_class2", "pc_gap") else rows_by_mol.get(k, [])
             if name in ROW_EXCLUSION_LIB:
                 idxs = [i for i in idxs if sp_lib[i] == ROW_EXCLUSION_LIB[name]]
             salt = QUERY_SALT.get(name, name)
@@ -243,7 +274,7 @@ def main() -> None:
             for i in np.flatnonzero(np.array([l == "enveda-180" for l in sp_lib])):
                 if sp_keys[i] in mol_set:
                     excl.append((name, "row", str(int(row_ids[i]))))
-        elif name.startswith("p1") or name in ("np_class2", "rare_np_class2"):
+        elif name.startswith("p1") or name in ("np_class2", "rare_np_class2", "pc_gap"):
             excl += [(name, "molecule", k) for k in mols]
         else:  # p2: remove every molecule in the same scaffold group as any query molecule
             groups = {p2_group[key_idx[k]] for k in mols}
@@ -332,6 +363,8 @@ def main() -> None:
         "runtime_seconds": round(time.time() - t0, 1),
         "summary": summary,
     }
+    if "pc_gap" in sets:
+        manifest["pc_gap_sampling"] = pc_gap_info
     with open(os.path.join(out, "manifest.json"), "w") as fh:
         json.dump(manifest, fh, indent=2)
     print(json.dumps(manifest, indent=2))

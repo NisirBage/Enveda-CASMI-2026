@@ -19,7 +19,7 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 QUERY_SETS = ("np_class1", "p1_random", "p1_nplike", "p2_nplike", "e180_class1", "np_class2",
-              "rare_np_class2")  # e180: v2+, np_class2: v3+, rare_np_class2: v4+ (non-timsTOF queries)
+              "rare_np_class2", "pc_gap")  # e180: v2+, np_class2: v3+, rare_np_class2: v4+ (non-timsTOF queries), pc_gap: v5+
 
 
 def splits_dir(version: str = "v1") -> str:
