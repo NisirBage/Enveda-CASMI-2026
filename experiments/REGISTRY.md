@@ -47,6 +47,7 @@ Candidate-source coverage:
 | exp06b | PubChem same-connectivity lookup of 200 sampled gap structures | **43.9%** found (CI 37–51%); GNPS 27%, spectraverse 72% | Both partial: full PubChem → ~67% coverage of rare NPs; the remaining ~33% need candidate generation |
 | exp07 | Full PubChem stages 1–2 (mass 156.5–1159.5 Da ±20 ppm, CHNOPS+halogens, uncharged, single component) | 124.9M → **105.5M** structures; RDKit stage 3 est. 10.9–14.1 h; NP ≥ 1.0 keeps 4.0M but only 48% of COCONUT | Stopped at the decision gate (over 10 h). Threshold to be chosen by downstream MRR |
 | exp08 | Formula-only prefilter calibrated on COCONUT (q = 99.9) | keeps 99.36% of COCONUT holdout and 87/87 gap structures, but **88.2%** of PubChem (93.1M) → 9.6–12.5 h | Hypothesis rejected (still over 10 h). Keep the prefilter. Two-pass stage 3 (InChIKey only above a permissive NP threshold) → 7.8–9.8 h conservative |
+| exp09 | Full PubChem stage 3, two-pass (keys for NP ≥ −0.5) | 93.1M scored in 5.0 h (6 workers); **24.8M distinct keys**; 87/87 gap structures pass NP, 84/87 match by fast key (3 tautomer mismatches) | Pool built. **Not yet ranked**; choose NP threshold by downstream MRR before any sub003 |
 
 Table for exp01/exp01b (splits_v1; e180_class1 didn't exist yet):
 

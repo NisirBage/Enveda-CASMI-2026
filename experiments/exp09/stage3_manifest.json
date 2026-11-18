@@ -1,0 +1,23 @@
+{
+  "script": "scripts/pubchem_stage3.py",
+  "signature": "36453a6d4660",
+  "rules": "experiments/exp08/prefilter_rules.json",
+  "np_key_threshold": -0.5,
+  "parts_total": 212,
+  "parts_done": 212,
+  "totals": {
+    "rows_in": 105536722,
+    "prefilter_kept": 93085627,
+    "rdkit_failures": 11289,
+    "np_ge_key_threshold": 29856439,
+    "keys": 29856438,
+    "seconds": 18080.0
+  },
+  "workers": 6,
+  "versions": {
+    "python": "3.13.7",
+    "rdkit": "2026.03.3",
+    "pyarrow": "26.0.1"
+  },
+  "peak_memory_mb": 563.0
+}
