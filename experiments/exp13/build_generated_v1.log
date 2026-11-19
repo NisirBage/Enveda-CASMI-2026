@@ -1,0 +1,65 @@
+[    0.3s] 277,566 parents from data/processed/submission_bundle_v2/structure_map.parquet
+[   37.9s] parents 5,000/277,566: provenance 75,895, products 75,850
+[  100.2s] parents 10,000/277,566: provenance 189,398, products 187,277
+[  157.2s] parents 15,000/277,566: provenance 294,408, products 285,518
+[  200.7s] parents 20,000/277,566: provenance 389,236, products 379,170
+[  245.0s] parents 25,000/277,566: provenance 485,588, products 474,489
+[  287.6s] parents 30,000/277,566: provenance 582,522, products 569,922
+[  332.8s] parents 35,000/277,566: provenance 680,694, products 666,112
+[  376.8s] parents 40,000/277,566: provenance 777,167, products 760,280
+[  418.5s] parents 45,000/277,566: provenance 871,066, products 851,657
+[  462.0s] parents 50,000/277,566: provenance 966,535, products 944,094
+[  483.5s] parents 55,000/277,566: provenance 1,024,048, products 1,001,155
+[  502.9s] parents 60,000/277,566: provenance 1,077,061, products 1,054,153
+[  522.1s] parents 65,000/277,566: provenance 1,130,096, products 1,107,162
+[  541.5s] parents 70,000/277,566: provenance 1,183,603, products 1,160,627
+[  561.0s] parents 75,000/277,566: provenance 1,236,948, products 1,213,950
+[  580.3s] parents 80,000/277,566: provenance 1,290,302, products 1,267,257
+[  599.4s] parents 85,000/277,566: provenance 1,343,115, products 1,320,021
+[  619.0s] parents 90,000/277,566: provenance 1,396,333, products 1,373,156
+[  638.5s] parents 95,000/277,566: provenance 1,449,737, products 1,426,448
+[  658.8s] parents 100,000/277,566: provenance 1,502,793, products 1,479,426
+[  693.3s] parents 105,000/277,566: provenance 1,576,785, products 1,551,913
+[  740.3s] parents 110,000/277,566: provenance 1,671,672, products 1,643,438
+[  782.1s] parents 115,000/277,566: provenance 1,755,747, products 1,724,738
+[  804.5s] parents 120,000/277,566: provenance 1,808,874, products 1,777,774
+[  827.0s] parents 125,000/277,566: provenance 1,861,915, products 1,830,712
+[  848.6s] parents 130,000/277,566: provenance 1,915,202, products 1,883,883
+[  874.4s] parents 135,000/277,566: provenance 1,968,282, products 1,936,838
+[  886.5s] parents 140,000/277,566: provenance 2,021,411, products 1,989,799
+[  895.9s] parents 145,000/277,566: provenance 2,074,740, products 2,043,001
+[ 1072.0s] parents 150,000/277,566: provenance 2,127,841, products 2,095,965
+[ 1089.1s] parents 155,000/277,566: provenance 2,180,841, products 2,148,815
+[ 1104.2s] parents 160,000/277,566: provenance 2,233,848, products 2,201,678
+[ 1119.0s] parents 165,000/277,566: provenance 2,286,786, products 2,254,447
+[ 1134.3s] parents 170,000/277,566: provenance 2,339,845, products 2,307,318
+[ 1149.4s] parents 175,000/277,566: provenance 2,393,007, products 2,360,312
+[ 1169.8s] parents 180,000/277,566: provenance 2,455,270, products 2,421,711
+[ 1224.5s] parents 185,000/277,566: provenance 2,586,270, products 2,548,326
+[ 1288.7s] parents 190,000/277,566: provenance 2,703,260, products 2,663,870
+[ 1321.2s] parents 195,000/277,566: provenance 2,768,013, products 2,728,268
+[ 1347.9s] parents 200,000/277,566: provenance 2,833,350, products 2,793,210
+[ 1369.6s] parents 205,000/277,566: provenance 2,898,237, products 2,857,712
+[ 1392.8s] parents 210,000/277,566: provenance 2,963,738, products 2,922,772
+[ 1411.6s] parents 215,000/277,566: provenance 3,021,463, products 2,980,177
+[ 1426.8s] parents 220,000/277,566: provenance 3,074,495, products 3,033,013
+[ 1442.1s] parents 225,000/277,566: provenance 3,127,303, products 3,085,577
+[ 1457.3s] parents 230,000/277,566: provenance 3,180,329, products 3,138,365
+[ 1472.5s] parents 235,000/277,566: provenance 3,232,999, products 3,190,820
+[ 1488.7s] parents 240,000/277,566: provenance 3,286,102, products 3,243,720
+[ 1504.4s] parents 245,000/277,566: provenance 3,339,090, products 3,296,479
+[ 1519.8s] parents 250,000/277,566: provenance 3,391,865, products 3,348,946
+[ 1534.9s] parents 255,000/277,566: provenance 3,444,813, products 3,401,631
+[ 1550.1s] parents 260,000/277,566: provenance 3,497,653, products 3,454,206
+[ 1565.3s] parents 265,000/277,566: provenance 3,550,244, products 3,506,513
+[ 1581.2s] parents 270,000/277,566: provenance 3,604,071, products 3,560,033
+[ 1596.4s] parents 275,000/277,566: provenance 3,656,955, products 3,612,614
+[ 1604.3s] parents 277,566/277,566: provenance 3,683,907, products 3,639,422
+[ 1615.6s] fingerprints 75,850/3,639,422
+[ 1718.7s] fingerprints 1,001,155/3,639,422
+[ 1770.6s] fingerprints 1,551,913/3,639,422
+[ 1826.8s] fingerprints 2,148,815/3,639,422
+[ 1903.7s] fingerprints 2,857,712/3,639,422
+[ 1952.8s] fingerprints 3,401,631/3,639,422
+[ 1975.1s] {"parents": 277566, "parent_status": {"ok": 276442, "no_products": 1124, "parse_failure": 0}, "provenance_rows": 3683907, "unique_product_smiles": 3639422, "product_keys_with_more_than_one_smiles": 29100, "zero_fingerprints": 0, "products_per_parent_mean": 13.272}
+[ 1975.1s] done -> data/processed/generated_v1

@@ -1,0 +1,53 @@
+{
+  "script": "scripts/build_generated_asset.py",
+  "reference": "exp12 (commit 4a00af4): casmi.generate.edit_products, unchanged",
+  "inputs": {
+    "structure_map_sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+    "generate_py_sha256": "3c96156232f52bf6e3800b5567db154094e68a7b612a3fb1b13f6ece3b39ec2f",
+    "fingerprints_py_sha256": "d90ca960b2aac3c89c883605ad4eba4d8569798d0d1bb2fd207a9b2a23073f6c"
+  },
+  "counts": {
+    "parents": 277566,
+    "parent_status": {
+      "ok": 276442,
+      "no_products": 1124,
+      "parse_failure": 0
+    },
+    "provenance_rows": 3683907,
+    "unique_product_smiles": 3639422,
+    "product_keys_with_more_than_one_smiles": 29100,
+    "zero_fingerprints": 0,
+    "products_per_parent_mean": 13.272
+  },
+  "conventions": {
+    "mass": "RDKit Descriptors.ExactMolWt of the sanitized product, monoisotopic, Da, float64",
+    "fast_ik14": "standard InChIKey first block of the product (stereo removed from the parent first)",
+    "product_identity": "product SMILES string exactly as edit_products returns it",
+    "order": "provenance ord = position in edit_products output; parents in structure_map order"
+  },
+  "versions": {
+    "python": "3.13.7",
+    "rdkit": "2026.03.3",
+    "pyarrow": "26.0.1",
+    "numpy": "2.5.4"
+  },
+  "runtime_seconds": 1975.1,
+  "outputs": {
+    "gen_parents.parquet": {
+      "sha256": "4721a0dac5e07e2a51fe61959f35cb6f77900001eb162820c5ed800edc166279",
+      "bytes": 7034039
+    },
+    "gen_provenance.parquet": {
+      "sha256": "0bee1aa8b00bf4099bfa9439e4352b1d88cbaa82b78a649b1c51671b7b38626d",
+      "bytes": 31686904
+    },
+    "gen_products.parquet": {
+      "sha256": "9b89e570c348b50517a8d2534ded11d6df7a426a5acae7bd729846a8aa662fbe",
+      "bytes": 208422410
+    },
+    "gen_rules.json": {
+      "sha256": "21879c4262aba8d2e6faf1f1ab37b60b9b1eaaef953629da56631eb3c441b0b9",
+      "bytes": 3401
+    }
+  }
+}

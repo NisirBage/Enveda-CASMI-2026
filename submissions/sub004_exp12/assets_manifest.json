@@ -1,0 +1,45 @@
+{
+  "script": "scripts/build_sub004_bundle.py",
+  "settings": {
+    "lambda": 1.5,
+    "mu_g": 1.0,
+    "source": {
+      "lambda": "submission_bundle_v2/sub002_settings.json (exp05)",
+      "mu_g": "experiments/exp12/results.json selected_mu_g"
+    }
+  },
+  "outputs": {
+    "coconut.parquet": {
+      "sha256": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+      "bytes": 40502679
+    },
+    "gen_manifest.json": {
+      "sha256": "a19833fdd6ac8c0d1045c250bd60e975a3150c982913956d5676d253c438a488",
+      "bytes": 1966
+    },
+    "gen_parents.parquet": {
+      "sha256": "4721a0dac5e07e2a51fe61959f35cb6f77900001eb162820c5ed800edc166279",
+      "bytes": 7034039
+    },
+    "gen_products.parquet": {
+      "sha256": "9b89e570c348b50517a8d2534ded11d6df7a426a5acae7bd729846a8aa662fbe",
+      "bytes": 208422410
+    },
+    "gen_provenance.parquet": {
+      "sha256": "0bee1aa8b00bf4099bfa9439e4352b1d88cbaa82b78a649b1c51671b7b38626d",
+      "bytes": 31686904
+    },
+    "gen_rules.json": {
+      "sha256": "21879c4262aba8d2e6faf1f1ab37b60b9b1eaaef953629da56631eb3c441b0b9",
+      "bytes": 3401
+    },
+    "structure_map.parquet": {
+      "sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+      "bytes": 25639119
+    },
+    "sub004_settings.json": {
+      "sha256": "959d7e2405961f3e3220d2899170444ad4b1ed0ab24ac865419baf2d524986ad",
+      "bytes": 186
+    }
+  }
+}

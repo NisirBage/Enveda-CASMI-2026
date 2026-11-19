@@ -1,0 +1,163 @@
+{
+  "name": "sub004_exp12",
+  "system": "exp12 via precomputed asset: sub002 + single-edit candidates of the top-10 neighbours, weight lambda*mu_g",
+  "git_commit": "4a00af4e6d84d2265bbf0d6c9a185a6c5b713323",
+  "git_code_dirty": true,
+  "settings": {
+    "lambda": 1.5,
+    "mu_g": 1.0,
+    "source": {
+      "lambda": "submission_bundle_v2/sub002_settings.json (exp05)",
+      "mu_g": "experiments/exp12/results.json selected_mu_g"
+    }
+  },
+  "config": {
+    "ppm_window": 10.0,
+    "ref_max_abs_ppm": 20.0,
+    "max_ref_per_candidate_mode": 16,
+    "nb_ref_per_molecule_mode": 2,
+    "nb_query_peaks": 50,
+    "nb_ref_peaks": 20,
+    "k_neighbours": 10,
+    "min_rel_intensity": 0.01,
+    "max_peaks": 50,
+    "precursor_margin": 1.6,
+    "fragment_tol": 0.01,
+    "lam": 1.0,
+    "seed": 20261116
+  },
+  "n_molecules": 400,
+  "n_guesses": 10000,
+  "guesses_by_source": {
+    "train": 5139,
+    "coconut": 4658,
+    "external": 203
+  },
+  "rows_without_candidates_fallback_C": 0,
+  "rows_with_fewer_than_25": 0,
+  "duplicate_scoring_keys_within_rows": 19,
+  "runtime_seconds_local": 364.6,
+  "timings": {
+    "score_candidates": 361.0,
+    "load_generated": 2.7,
+    "retrieve_generated": 0.6,
+    "score_generated": 0.0,
+    "merge_and_write": 0.0
+  },
+  "peak_memory_mb": 2935.3,
+  "inputs": {
+    "test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+    "assets": {
+      "coconut.parquet": {
+        "sha256": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+        "bytes": 40502679
+      },
+      "gen_manifest.json": {
+        "sha256": "a19833fdd6ac8c0d1045c250bd60e975a3150c982913956d5676d253c438a488",
+        "bytes": 1966
+      },
+      "gen_parents.parquet": {
+        "sha256": "4721a0dac5e07e2a51fe61959f35cb6f77900001eb162820c5ed800edc166279",
+        "bytes": 7034039
+      },
+      "gen_products.parquet": {
+        "sha256": "9b89e570c348b50517a8d2534ded11d6df7a426a5acae7bd729846a8aa662fbe",
+        "bytes": 208422410
+      },
+      "gen_provenance.parquet": {
+        "sha256": "0bee1aa8b00bf4099bfa9439e4352b1d88cbaa82b78a649b1c51671b7b38626d",
+        "bytes": 31686904
+      },
+      "gen_rules.json": {
+        "sha256": "21879c4262aba8d2e6faf1f1ab37b60b9b1eaaef953629da56631eb3c441b0b9",
+        "bytes": 3401
+      },
+      "structure_map.parquet": {
+        "sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+        "bytes": 25639119
+      },
+      "sub004_settings.json": {
+        "sha256": "959d7e2405961f3e3220d2899170444ad4b1ed0ab24ac865419baf2d524986ad",
+        "bytes": 186
+      }
+    }
+  },
+  "submission_sha256": "9411ad12ca2f1b8b33d0633b846d5fb68c7f089b55bdc2ec730901eff0d30690",
+  "validation": {
+    "exp12_selected_mu_g": "1.0",
+    "grid": {
+      "np_class1": {
+        "n": 250,
+        "mrr@25": 0.8127785714285715,
+        "recall@25": 0.956,
+        "diff_vs_sub002": -0.017271781727044883,
+        "se": 0.00654506067491345,
+        "n_better": 0,
+        "n_worse": 13
+      },
+      "e180_class1": {
+        "n": 500,
+        "mrr@25": 0.8806166946778713,
+        "recall@25": 0.98,
+        "diff_vs_sub002": -0.01006568668046929,
+        "se": 0.0031832840644654844,
+        "n_better": 0,
+        "n_worse": 13
+      },
+      "np_class2": {
+        "n": 250,
+        "mrr@25": 0.43057627634506357,
+        "recall@25": 0.868,
+        "diff_vs_sub002": -0.01749392075670848,
+        "se": 0.0058078574439094435,
+        "n_better": 0,
+        "n_worse": 16
+      },
+      "rare_np_class2": {
+        "n": 500,
+        "mrr@25": 0.3555879378400424,
+        "recall@25": 0.752,
+        "diff_vs_sub002": -0.043173960516607574,
+        "se": 0.006712610894010042,
+        "n_better": 0,
+        "n_worse": 66
+      },
+      "C3": {
+        "n": 226,
+        "mrr@25": 0.14542772861356928,
+        "recall@25": 0.168141592920354,
+        "diff_vs_sub002": 0.14542772861356928,
+        "se": 0.022604503315564232,
+        "n_better": 38,
+        "n_worse": 0
+      },
+      "np_class3": {
+        "n": 250,
+        "mrr@25": 0.11311111111111112,
+        "recall@25": 0.176,
+        "diff_vs_sub002": 0.11311111111111112,
+        "se": 0.018153214420930694,
+        "n_better": 44,
+        "n_worse": 0
+      },
+      "objective": 0.3482841527447889,
+      "objective_diff": 0.04785302298313404,
+      "objective_se_paired": 0.009188318442946873
+    },
+    "decision": {
+      "objective_gain": 0.04785302298313404,
+      "objective_se": 0.009188318442946873,
+      "c1_gain_gt_2se": true,
+      "np_class1_cost": 0.017271781727044883,
+      "np_class2_cost": 0.01749392075670848,
+      "c2_costs_le_0.03": true,
+      "np_class3_gain": 0.11311111111111112,
+      "np_class3_se": 0.018153214420930694,
+      "c3_np_class3_gain_gt_2se": true,
+      "rule_met": true
+    }
+  },
+  "generated_candidates_considered": 203,
+  "note": "local test.parquet consists of training examples; this file checks format/runtime only",
+  "leaderboard": null
+}

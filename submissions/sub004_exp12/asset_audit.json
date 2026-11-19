@@ -1,0 +1,52 @@
+{
+  "hashes_match": true,
+  "counts": {
+    "parents": 277566,
+    "parent_status": {
+      "ok": 276442,
+      "no_products": 1124,
+      "parse_failure": 0
+    },
+    "provenance_rows": 3683907,
+    "unique_product_smiles": 3639422,
+    "product_keys_with_more_than_one_smiles": 29100,
+    "zero_fingerprints": 0,
+    "products_per_parent_mean": 13.272
+  },
+  "parents_equal_structure_map_in_order": true,
+  "provenance": {
+    "rows": 3683907,
+    "sum_n_products": 3683907,
+    "prov_id_is_0_to_n": true,
+    "parent_ids_match_csr": true,
+    "start_is_cumsum": true,
+    "ord_is_position": true,
+    "product_ids_in_range": true,
+    "every_product_referenced": true,
+    "status_counts": {
+      "no_products": 1124,
+      "ok": 276442
+    }
+  },
+  "reproduction": {
+    "parents_sampled": 3000,
+    "products_compared": 40098,
+    "mismatching_parents": 0,
+    "examples": []
+  },
+  "collisions": {
+    "provenance_rows_product_key_equals_parent_key": 0,
+    "unique_product_smiles": 3639422,
+    "unique_product_keys": 3610322,
+    "provenance_rows_minus_unique_products": 44485,
+    "products_equal_to_a_training_structure_key": 34430,
+    "products_equal_to_a_validation_answer_key": 713,
+    "note": "Training/answer collisions are expected (an edit of one training structure can be another). They are legitimate under exp12's rules: at query time a product already present as a training or COCONUT candidate is dropped (exclude_fast), and validation answers are masked from the reference, so their own spectra never seed generation."
+  },
+  "products_mass": {
+    "finite": true,
+    "min": 16.031300127999998,
+    "max": 3561.6254635520045
+  },
+  "ok": true
+}
