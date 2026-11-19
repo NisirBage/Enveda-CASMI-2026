@@ -1,0 +1,1553 @@
+{
+  "config": {
+    "experiment": "exp14",
+    "parents": [
+      "exp05",
+      "exp10",
+      "exp11",
+      "exp12",
+      "exp13"
+    ],
+    "title": "Transfer-gap diagnostic: why validation gains on constructed sets (sub003, sub004) did not reach the public leaderboard",
+    "observed_public_lb": {
+      "sub001": 0.144,
+      "sub002": 0.237,
+      "sub003": 0.225,
+      "sub004": 0.235
+    },
+    "hypotheses": {
+      "H1_query_domain": "Sets queried with non-timsTOF public-library spectra (rare_np_class2, pc_gap, C3) have closer spectral neighbours than timsTOF queries, so analog transfer looks better there than on the timsTOF hidden test.",
+      "H2_family_density": "Answers in the constructed sets have more close structural relatives in the training reference (Tanimoto >= 0.7) than test-like molecules, so neighbour-based methods (analog transfer, generation) are flattered.",
+      "H3_mixture": "Under a mixture model LB(s) = sum_k c_k * MRR_k(s) with shares c_k >= 0, sum <= 1, the four LB results are inconsistent with the validation MRRs of the constructed proxies at their face value; the implied hidden MRR of the new components is a fraction of the proxy MRR.",
+      "H4_noise": "The LB differences between sub002, sub003 and sub004 are within the paired noise of the public split, so 'no transfer' may be partly noise."
+    },
+    "part_A_label_free": "For e180_class1, np_class1, np_class2(=np_class3 queries), rare_np_class2, pc_gap, C3 and the local test.parquet (format reference only: its 400 molecules are enveda-180 training examples): timsTOF share, adduct mix, spectra per molecule, precursor mass, top-1 and top-10 mean neighbour spectral score (pipeline2 nb weights).",
+    "part_B_family_density": "Per answer (labelled sets only): number of distinct training structures (reference after the set's mask) with Morgan r2 Tanimoto >= 0.7 and >= 0.5 to the answer; max Tanimoto. Compared across sets; np_class1-3 are the test-domain reference.",
+    "part_C_mixture": {
+      "classes": {
+        "class1": [
+          "np_class1",
+          "e180_class1"
+        ],
+        "class2_coconut": [
+          "np_class2",
+          "rare_np_class2"
+        ],
+        "class2_pubchem_only": [
+          "pc_gap_in_pubchem (exp11 C2p)",
+          "np_class3_with_pubchem"
+        ],
+        "class3": [
+          "np_class3",
+          "C3"
+        ]
+      },
+      "systems": "sub001 approximated by sub002 at lambda = 0 (class-1 only; exp05); sub002; sub003 (+PubChem tau 0, mu 0.8); sub004 (+generation mu_g 1.0). Missing system x set MRRs are computed from cached scores (no new rules or weights).",
+      "fit": "for each proxy combination: non-negative least squares for c_k (sum <= 1) on the 4 LB points, weights 1; report c_k, residuals, and the 'transfer factor' needed for the class-2-PubChem and class-3 components to match (implied hidden MRR / proxy MRR)",
+      "noise": "paired SE of LB differences between systems from per-molecule reciprocal-rank differences on the proxy sets, scaled to a public split of n = 100, 150 or 200 molecules (the public size is unknown)"
+    },
+    "outputs": "which proxies are consistent with the leaderboard, the implied hidden MRR of PubChem and generation components with uncertainty, and a recommendation for a validation objective to use before any further submission",
+    "no_submissions": "Analysis only. No leaderboard probing submissions.",
+    "seed": 20261116
+  },
+  "part_A_label_free": {
+    "np_class1": {
+      "molecules": 250,
+      "timstof_share": 1.0,
+      "spectra_per_molecule_median": 4.0,
+      "adduct_share": {
+        "[M+H]+": 0.481,
+        "[M-H]-": 0.233,
+        "[M+CH2O2-H]-": 0.089,
+        "[M+NH4]+": 0.082,
+        "[M+Na]+": 0.068
+      },
+      "mass_median": 354.2,
+      "top1_spectral_quartiles": [
+        0.525,
+        0.655,
+        0.778
+      ],
+      "top10_mean_spectral_median": 0.504
+    },
+    "e180_class1": {
+      "molecules": 500,
+      "timstof_share": 1.0,
+      "spectra_per_molecule_median": 4.0,
+      "adduct_share": {
+        "[M+H]+": 0.682,
+        "[M-H]-": 0.262,
+        "[M+CH2O2-H]-": 0.03,
+        "[M+Na]+": 0.016,
+        "[M+NH4]+": 0.004
+      },
+      "mass_median": 322.6,
+      "top1_spectral_quartiles": [
+        0.697,
+        0.78,
+        0.859
+      ],
+      "top10_mean_spectral_median": 0.635
+    },
+    "np_class2": {
+      "molecules": 250,
+      "timstof_share": 1.0,
+      "spectra_per_molecule_median": 4.0,
+      "adduct_share": {
+        "[M+H]+": 0.481,
+        "[M-H]-": 0.233,
+        "[M+CH2O2-H]-": 0.089,
+        "[M+NH4]+": 0.082,
+        "[M+Na]+": 0.068
+      },
+      "mass_median": 354.2,
+      "top1_spectral_quartiles": [
+        0.473,
+        0.611,
+        0.718
+      ],
+      "top10_mean_spectral_median": 0.49
+    },
+    "rare_np_class2": {
+      "molecules": 500,
+      "timstof_share": 0.0,
+      "spectra_per_molecule_median": 2.0,
+      "adduct_share": {
+        "[M+H]+": 0.49,
+        "[M+Na]+": 0.241,
+        "[M-H]-": 0.151,
+        "[M+NH4]+": 0.047,
+        "[M-H2O+H]+": 0.025
+      },
+      "mass_median": 408.3,
+      "top1_spectral_quartiles": [
+        0.411,
+        0.593,
+        0.795
+      ],
+      "top10_mean_spectral_median": 0.45
+    },
+    "pc_gap": {
+      "molecules": 476,
+      "timstof_share": 0.0,
+      "spectra_per_molecule_median": 2.0,
+      "adduct_share": {
+        "[M+H]+": 0.591,
+        "[M-H]-": 0.165,
+        "[M+NH4]+": 0.098,
+        "[M+Na]+": 0.08,
+        "[M-H2O+H]+": 0.035
+      },
+      "mass_median": 459.3,
+      "top1_spectral_quartiles": [
+        0.544,
+        0.703,
+        0.881
+      ],
+      "top10_mean_spectral_median": 0.57
+    },
+    "C3": {
+      "molecules": 226,
+      "timstof_share": 0.0,
+      "spectra_per_molecule_median": 1.0,
+      "adduct_share": {
+        "[M+H]+": 0.768,
+        "[M+Na]+": 0.088,
+        "[M-H]-": 0.071,
+        "[M+NH4]+": 0.06,
+        "[M-H2O+H]+": 0.006
+      },
+      "mass_median": 468.3,
+      "top1_spectral_quartiles": [
+        0.563,
+        0.711,
+        0.872
+      ],
+      "top10_mean_spectral_median": 0.597
+    },
+    "local_test (enveda-180 placeholder, format only)": {
+      "molecules": 400,
+      "timstof_share": 1.0,
+      "spectra_per_molecule_median": 3.0,
+      "adduct_share": {
+        "[M+H]+": 0.791,
+        "[M-H]-": 0.159,
+        "[M+CH2O2-H]-": 0.026,
+        "[M+Na]+": 0.018,
+        "[M+NH4]+": 0.003
+      },
+      "mass_median": 328.2,
+      "top1_spectral_quartiles": [
+        0.889,
+        0.931,
+        0.978
+      ],
+      "top10_mean_spectral_median": 0.691
+    }
+  },
+  "part_B_family_density": {
+    "np_class1": {
+      "n": 250,
+      "relatives_T07_median": 2.0,
+      "share_with_any_T07": 0.748,
+      "relatives_T05_median": 12.5,
+      "max_tanimoto_median": 0.784
+    },
+    "e180_class1": {
+      "n": 500,
+      "relatives_T07_median": 0.0,
+      "share_with_any_T07": 0.3,
+      "relatives_T05_median": 7.5,
+      "max_tanimoto_median": 0.645
+    },
+    "np_class2": {
+      "n": 250,
+      "relatives_T07_median": 2.0,
+      "share_with_any_T07": 0.728,
+      "relatives_T05_median": 12.0,
+      "max_tanimoto_median": 0.776
+    },
+    "rare_np_class2": {
+      "n": 500,
+      "relatives_T07_median": 1.5,
+      "share_with_any_T07": 0.688,
+      "relatives_T05_median": 11.0,
+      "max_tanimoto_median": 0.77
+    },
+    "pc_gap": {
+      "n": 476,
+      "relatives_T07_median": 5.0,
+      "share_with_any_T07": 0.731,
+      "relatives_T05_median": 77.5,
+      "max_tanimoto_median": 0.824
+    },
+    "C3": {
+      "n": 226,
+      "relatives_T07_median": 8.5,
+      "share_with_any_T07": 0.876,
+      "relatives_T05_median": 136.5,
+      "max_tanimoto_median": 0.845
+    }
+  },
+  "mrr_by_set_and_system": {
+    "np_class1": {
+      "sub001": 0.9139064935064934,
+      "sub002": 0.8300503531556164,
+      "sub003": 0.8091017316017316,
+      "sub004": 0.8127785714285715
+    },
+    "e180_class1": {
+      "sub001": 0.8991109713386028,
+      "sub002": 0.8906823813583404,
+      "sub003": 0.8876079365079366,
+      "sub004": 0.8806166946778713
+    },
+    "np_class2": {
+      "sub001": 0.0,
+      "sub002": 0.448070197101772,
+      "sub003": 0.43373755786622253,
+      "sub004": 0.43057627634506357
+    },
+    "rare_np_class2": {
+      "sub001": 0.0,
+      "sub002": 0.39876189835665,
+      "sub003": 0.37979498245999527,
+      "sub004": 0.3555879378400424
+    },
+    "pc_gap": {
+      "sub001": 0.0,
+      "sub002": 0.014180672268907563,
+      "sub003": 0.13368641757293967,
+      "sub004": 0.1112219887955182
+    },
+    "C2p": {
+      "sub001": 0.0,
+      "sub002": 0.0,
+      "sub003": 0.30330517699493376,
+      "sub004": 0.0803921568627451
+    },
+    "C3": {
+      "sub001": 0.0,
+      "sub002": 0.0,
+      "sub003": 0.0,
+      "sub004": 0.14542772861356928
+    },
+    "np_class3": {
+      "sub001": 0.0,
+      "sub002": 0.0,
+      "sub003": 0.1419213288956,
+      "sub004": 0.11311111111111112
+    }
+  },
+  "consistency_checks": {
+    "sub002_np_class1": 0.8300503531556164,
+    "exp05": 0.8300503531556164,
+    "sub004_np_class3": 0.11311111111111112,
+    "exp12": 0.11311111111111112,
+    "sub003_rare": 0.37979498245999527,
+    "exp10": 0.37979498245999527
+  },
+  "part_C_fits": [
+    {
+      "proxies": {
+        "class1": "np_class1",
+        "class2_coconut": "np_class2",
+        "class2_pubchem_only": "pc_gap_in_pubchem (exp11 C2p)",
+        "class3": "np_class3"
+      },
+      "proxy_mrr_by_system": {
+        "sub001": {
+          "class1": 0.9139,
+          "class2_coconut": 0.0,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub002": {
+          "class1": 0.8301,
+          "class2_coconut": 0.4481,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub003": {
+          "class1": 0.8091,
+          "class2_coconut": 0.4337,
+          "class2_pubchem_only": 0.3033,
+          "class3": 0.1419
+        },
+        "sub004": {
+          "class1": 0.8128,
+          "class2_coconut": 0.4306,
+          "class2_pubchem_only": 0.0804,
+          "class3": 0.1131
+        }
+      },
+      "best_fit": {
+        "chi2": 1.448,
+        "shares": [
+          0.16,
+          0.24,
+          0.0,
+          0.01
+        ],
+        "pred_lb": [
+          0.1462,
+          0.2403,
+          0.235,
+          0.2345
+        ],
+        "z": [
+          -0.06,
+          0.97,
+          -0.69,
+          0.11
+        ]
+      },
+      "feasible_share_vectors_all_abs_z_le_2": 5307,
+      "feasible_share_ranges": {
+        "class1": [
+          0.06,
+          0.25
+        ],
+        "class2_coconut": [
+          0.17,
+          0.32
+        ],
+        "class2_pubchem_only": [
+          0.0,
+          0.05
+        ],
+        "class3": [
+          0.0,
+          0.11
+        ]
+      }
+    },
+    {
+      "proxies": {
+        "class1": "np_class1",
+        "class2_coconut": "np_class2",
+        "class2_pubchem_only": "pc_gap_in_pubchem (exp11 C2p)",
+        "class3": "C3"
+      },
+      "proxy_mrr_by_system": {
+        "sub001": {
+          "class1": 0.9139,
+          "class2_coconut": 0.0,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub002": {
+          "class1": 0.8301,
+          "class2_coconut": 0.4481,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub003": {
+          "class1": 0.8091,
+          "class2_coconut": 0.4337,
+          "class2_pubchem_only": 0.3033,
+          "class3": 0.0
+        },
+        "sub004": {
+          "class1": 0.8128,
+          "class2_coconut": 0.4306,
+          "class2_pubchem_only": 0.0804,
+          "class3": 0.1454
+        }
+      },
+      "best_fit": {
+        "chi2": 0.666,
+        "shares": [
+          0.16,
+          0.24,
+          0.0,
+          0.03
+        ],
+        "pred_lb": [
+          0.1462,
+          0.2403,
+          0.2336,
+          0.2377
+        ],
+        "z": [
+          -0.06,
+          0.8,
+          -0.09,
+          0.11
+        ]
+      },
+      "feasible_share_vectors_all_abs_z_le_2": 22091,
+      "feasible_share_ranges": {
+        "class1": [
+          0.06,
+          0.25
+        ],
+        "class2_coconut": [
+          0.17,
+          0.32
+        ],
+        "class2_pubchem_only": [
+          0.0,
+          0.05
+        ],
+        "class3": [
+          0.0,
+          0.25
+        ]
+      }
+    },
+    {
+      "proxies": {
+        "class1": "np_class1",
+        "class2_coconut": "np_class2",
+        "class2_pubchem_only": "np_class3_with_pubchem",
+        "class3": "np_class3"
+      },
+      "proxy_mrr_by_system": {
+        "sub001": {
+          "class1": 0.9139,
+          "class2_coconut": 0.0,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub002": {
+          "class1": 0.8301,
+          "class2_coconut": 0.4481,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub003": {
+          "class1": 0.8091,
+          "class2_coconut": 0.4337,
+          "class2_pubchem_only": 0.1419,
+          "class3": 0.1419
+        },
+        "sub004": {
+          "class1": 0.8128,
+          "class2_coconut": 0.4306,
+          "class2_pubchem_only": 0.1131,
+          "class3": 0.1131
+        }
+      },
+      "best_fit": {
+        "chi2": 1.448,
+        "shares": [
+          0.16,
+          0.24,
+          0.01,
+          0.0
+        ],
+        "pred_lb": [
+          0.1462,
+          0.2403,
+          0.235,
+          0.2345
+        ],
+        "z": [
+          -0.06,
+          0.97,
+          -0.69,
+          0.11
+        ]
+      },
+      "feasible_share_vectors_all_abs_z_le_2": 9652,
+      "feasible_share_ranges": {
+        "class1": [
+          0.06,
+          0.25
+        ],
+        "class2_coconut": [
+          0.17,
+          0.32
+        ],
+        "class2_pubchem_only": [
+          0.0,
+          0.11
+        ],
+        "class3": [
+          0.0,
+          0.11
+        ]
+      }
+    },
+    {
+      "proxies": {
+        "class1": "np_class1",
+        "class2_coconut": "np_class2",
+        "class2_pubchem_only": "np_class3_with_pubchem",
+        "class3": "C3"
+      },
+      "proxy_mrr_by_system": {
+        "sub001": {
+          "class1": 0.9139,
+          "class2_coconut": 0.0,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub002": {
+          "class1": 0.8301,
+          "class2_coconut": 0.4481,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub003": {
+          "class1": 0.8091,
+          "class2_coconut": 0.4337,
+          "class2_pubchem_only": 0.1419,
+          "class3": 0.0
+        },
+        "sub004": {
+          "class1": 0.8128,
+          "class2_coconut": 0.4306,
+          "class2_pubchem_only": 0.1131,
+          "class3": 0.1454
+        }
+      },
+      "best_fit": {
+        "chi2": 0.666,
+        "shares": [
+          0.16,
+          0.24,
+          0.0,
+          0.03
+        ],
+        "pred_lb": [
+          0.1462,
+          0.2403,
+          0.2336,
+          0.2377
+        ],
+        "z": [
+          -0.06,
+          0.8,
+          -0.09,
+          0.11
+        ]
+      },
+      "feasible_share_vectors_all_abs_z_le_2": 37579,
+      "feasible_share_ranges": {
+        "class1": [
+          0.06,
+          0.25
+        ],
+        "class2_coconut": [
+          0.17,
+          0.32
+        ],
+        "class2_pubchem_only": [
+          0.0,
+          0.11
+        ],
+        "class3": [
+          0.0,
+          0.25
+        ]
+      }
+    },
+    {
+      "proxies": {
+        "class1": "np_class1",
+        "class2_coconut": "rare_np_class2",
+        "class2_pubchem_only": "pc_gap_in_pubchem (exp11 C2p)",
+        "class3": "np_class3"
+      },
+      "proxy_mrr_by_system": {
+        "sub001": {
+          "class1": 0.9139,
+          "class2_coconut": 0.0,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub002": {
+          "class1": 0.8301,
+          "class2_coconut": 0.3988,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub003": {
+          "class1": 0.8091,
+          "class2_coconut": 0.3798,
+          "class2_pubchem_only": 0.3033,
+          "class3": 0.1419
+        },
+        "sub004": {
+          "class1": 0.8128,
+          "class2_coconut": 0.3556,
+          "class2_pubchem_only": 0.0804,
+          "class3": 0.1131
+        }
+      },
+      "best_fit": {
+        "chi2": 2.586,
+        "shares": [
+          0.16,
+          0.27,
+          0.0,
+          0.03
+        ],
+        "pred_lb": [
+          0.1462,
+          0.2405,
+          0.2363,
+          0.2294
+        ],
+        "z": [
+          -0.07,
+          1.17,
+          -1.09,
+          0.12
+        ]
+      },
+      "feasible_share_vectors_all_abs_z_le_2": 6988,
+      "feasible_share_ranges": {
+        "class1": [
+          0.05,
+          0.25
+        ],
+        "class2_coconut": [
+          0.19,
+          0.37
+        ],
+        "class2_pubchem_only": [
+          0.0,
+          0.06
+        ],
+        "class3": [
+          0.0,
+          0.12
+        ]
+      }
+    },
+    {
+      "proxies": {
+        "class1": "np_class1",
+        "class2_coconut": "rare_np_class2",
+        "class2_pubchem_only": "pc_gap_in_pubchem (exp11 C2p)",
+        "class3": "C3"
+      },
+      "proxy_mrr_by_system": {
+        "sub001": {
+          "class1": 0.9139,
+          "class2_coconut": 0.0,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub002": {
+          "class1": 0.8301,
+          "class2_coconut": 0.3988,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub003": {
+          "class1": 0.8091,
+          "class2_coconut": 0.3798,
+          "class2_pubchem_only": 0.3033,
+          "class3": 0.0
+        },
+        "sub004": {
+          "class1": 0.8128,
+          "class2_coconut": 0.3556,
+          "class2_pubchem_only": 0.0804,
+          "class3": 0.1454
+        }
+      },
+      "best_fit": {
+        "chi2": 0.411,
+        "shares": [
+          0.16,
+          0.27,
+          0.0,
+          0.09
+        ],
+        "pred_lb": [
+          0.1462,
+          0.2405,
+          0.232,
+          0.2391
+        ],
+        "z": [
+          -0.07,
+          0.62,
+          0.06,
+          0.12
+        ]
+      },
+      "feasible_share_vectors_all_abs_z_le_2": 39664,
+      "feasible_share_ranges": {
+        "class1": [
+          0.05,
+          0.25
+        ],
+        "class2_coconut": [
+          0.19,
+          0.37
+        ],
+        "class2_pubchem_only": [
+          0.0,
+          0.06
+        ],
+        "class3": [
+          0.0,
+          0.37
+        ]
+      }
+    },
+    {
+      "proxies": {
+        "class1": "np_class1",
+        "class2_coconut": "rare_np_class2",
+        "class2_pubchem_only": "np_class3_with_pubchem",
+        "class3": "np_class3"
+      },
+      "proxy_mrr_by_system": {
+        "sub001": {
+          "class1": 0.9139,
+          "class2_coconut": 0.0,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub002": {
+          "class1": 0.8301,
+          "class2_coconut": 0.3988,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub003": {
+          "class1": 0.8091,
+          "class2_coconut": 0.3798,
+          "class2_pubchem_only": 0.1419,
+          "class3": 0.1419
+        },
+        "sub004": {
+          "class1": 0.8128,
+          "class2_coconut": 0.3556,
+          "class2_pubchem_only": 0.1131,
+          "class3": 0.1131
+        }
+      },
+      "best_fit": {
+        "chi2": 2.586,
+        "shares": [
+          0.16,
+          0.27,
+          0.03,
+          0.0
+        ],
+        "pred_lb": [
+          0.1462,
+          0.2405,
+          0.2363,
+          0.2294
+        ],
+        "z": [
+          -0.07,
+          1.17,
+          -1.09,
+          0.12
+        ]
+      },
+      "feasible_share_vectors_all_abs_z_le_2": 12757,
+      "feasible_share_ranges": {
+        "class1": [
+          0.05,
+          0.25
+        ],
+        "class2_coconut": [
+          0.19,
+          0.37
+        ],
+        "class2_pubchem_only": [
+          0.0,
+          0.12
+        ],
+        "class3": [
+          0.0,
+          0.12
+        ]
+      }
+    },
+    {
+      "proxies": {
+        "class1": "np_class1",
+        "class2_coconut": "rare_np_class2",
+        "class2_pubchem_only": "np_class3_with_pubchem",
+        "class3": "C3"
+      },
+      "proxy_mrr_by_system": {
+        "sub001": {
+          "class1": 0.9139,
+          "class2_coconut": 0.0,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub002": {
+          "class1": 0.8301,
+          "class2_coconut": 0.3988,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub003": {
+          "class1": 0.8091,
+          "class2_coconut": 0.3798,
+          "class2_pubchem_only": 0.1419,
+          "class3": 0.0
+        },
+        "sub004": {
+          "class1": 0.8128,
+          "class2_coconut": 0.3556,
+          "class2_pubchem_only": 0.1131,
+          "class3": 0.1454
+        }
+      },
+      "best_fit": {
+        "chi2": 0.411,
+        "shares": [
+          0.16,
+          0.27,
+          0.0,
+          0.09
+        ],
+        "pred_lb": [
+          0.1462,
+          0.2405,
+          0.232,
+          0.2391
+        ],
+        "z": [
+          -0.07,
+          0.62,
+          0.06,
+          0.12
+        ]
+      },
+      "feasible_share_vectors_all_abs_z_le_2": 69790,
+      "feasible_share_ranges": {
+        "class1": [
+          0.05,
+          0.25
+        ],
+        "class2_coconut": [
+          0.19,
+          0.37
+        ],
+        "class2_pubchem_only": [
+          0.0,
+          0.12
+        ],
+        "class3": [
+          0.0,
+          0.37
+        ]
+      }
+    },
+    {
+      "proxies": {
+        "class1": "e180_class1",
+        "class2_coconut": "np_class2",
+        "class2_pubchem_only": "pc_gap_in_pubchem (exp11 C2p)",
+        "class3": "np_class3"
+      },
+      "proxy_mrr_by_system": {
+        "sub001": {
+          "class1": 0.8991,
+          "class2_coconut": 0.0,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub002": {
+          "class1": 0.8907,
+          "class2_coconut": 0.4481,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub003": {
+          "class1": 0.8876,
+          "class2_coconut": 0.4337,
+          "class2_pubchem_only": 0.3033,
+          "class3": 0.1419
+        },
+        "sub004": {
+          "class1": 0.8806,
+          "class2_coconut": 0.4306,
+          "class2_pubchem_only": 0.0804,
+          "class3": 0.1131
+        }
+      },
+      "best_fit": {
+        "chi2": 3.614,
+        "shares": [
+          0.16,
+          0.22,
+          0.0,
+          0.0
+        ],
+        "pred_lb": [
+          0.1439,
+          0.2411,
+          0.2374,
+          0.2356
+        ],
+        "z": [
+          -0.27,
+          1.69,
+          -0.82,
+          0.14
+        ]
+      },
+      "feasible_share_vectors_all_abs_z_le_2": 683,
+      "feasible_share_ranges": {
+        "class1": [
+          0.06,
+          0.24
+        ],
+        "class2_coconut": [
+          0.17,
+          0.28
+        ],
+        "class2_pubchem_only": [
+          0.0,
+          0.02
+        ],
+        "class3": [
+          0.0,
+          0.04
+        ]
+      }
+    },
+    {
+      "proxies": {
+        "class1": "e180_class1",
+        "class2_coconut": "np_class2",
+        "class2_pubchem_only": "pc_gap_in_pubchem (exp11 C2p)",
+        "class3": "C3"
+      },
+      "proxy_mrr_by_system": {
+        "sub001": {
+          "class1": 0.8991,
+          "class2_coconut": 0.0,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub002": {
+          "class1": 0.8907,
+          "class2_coconut": 0.4481,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub003": {
+          "class1": 0.8876,
+          "class2_coconut": 0.4337,
+          "class2_pubchem_only": 0.3033,
+          "class3": 0.0
+        },
+        "sub004": {
+          "class1": 0.8806,
+          "class2_coconut": 0.4306,
+          "class2_pubchem_only": 0.0804,
+          "class3": 0.1454
+        }
+      },
+      "best_fit": {
+        "chi2": 2.95,
+        "shares": [
+          0.16,
+          0.22,
+          0.0,
+          0.02
+        ],
+        "pred_lb": [
+          0.1439,
+          0.2411,
+          0.2374,
+          0.2385
+        ],
+        "z": [
+          -0.27,
+          1.69,
+          -0.1,
+          0.14
+        ]
+      },
+      "feasible_share_vectors_all_abs_z_le_2": 5885,
+      "feasible_share_ranges": {
+        "class1": [
+          0.06,
+          0.24
+        ],
+        "class2_coconut": [
+          0.17,
+          0.28
+        ],
+        "class2_pubchem_only": [
+          0.0,
+          0.02
+        ],
+        "class3": [
+          0.0,
+          0.22
+        ]
+      }
+    },
+    {
+      "proxies": {
+        "class1": "e180_class1",
+        "class2_coconut": "np_class2",
+        "class2_pubchem_only": "np_class3_with_pubchem",
+        "class3": "np_class3"
+      },
+      "proxy_mrr_by_system": {
+        "sub001": {
+          "class1": 0.8991,
+          "class2_coconut": 0.0,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub002": {
+          "class1": 0.8907,
+          "class2_coconut": 0.4481,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub003": {
+          "class1": 0.8876,
+          "class2_coconut": 0.4337,
+          "class2_pubchem_only": 0.1419,
+          "class3": 0.1419
+        },
+        "sub004": {
+          "class1": 0.8806,
+          "class2_coconut": 0.4306,
+          "class2_pubchem_only": 0.1131,
+          "class3": 0.1131
+        }
+      },
+      "best_fit": {
+        "chi2": 3.614,
+        "shares": [
+          0.16,
+          0.22,
+          0.0,
+          0.0
+        ],
+        "pred_lb": [
+          0.1439,
+          0.2411,
+          0.2374,
+          0.2356
+        ],
+        "z": [
+          -0.27,
+          1.69,
+          -0.82,
+          0.14
+        ]
+      },
+      "feasible_share_vectors_all_abs_z_le_2": 1067,
+      "feasible_share_ranges": {
+        "class1": [
+          0.06,
+          0.24
+        ],
+        "class2_coconut": [
+          0.17,
+          0.28
+        ],
+        "class2_pubchem_only": [
+          0.0,
+          0.04
+        ],
+        "class3": [
+          0.0,
+          0.04
+        ]
+      }
+    },
+    {
+      "proxies": {
+        "class1": "e180_class1",
+        "class2_coconut": "np_class2",
+        "class2_pubchem_only": "np_class3_with_pubchem",
+        "class3": "C3"
+      },
+      "proxy_mrr_by_system": {
+        "sub001": {
+          "class1": 0.8991,
+          "class2_coconut": 0.0,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub002": {
+          "class1": 0.8907,
+          "class2_coconut": 0.4481,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub003": {
+          "class1": 0.8876,
+          "class2_coconut": 0.4337,
+          "class2_pubchem_only": 0.1419,
+          "class3": 0.0
+        },
+        "sub004": {
+          "class1": 0.8806,
+          "class2_coconut": 0.4306,
+          "class2_pubchem_only": 0.1131,
+          "class3": 0.1454
+        }
+      },
+      "best_fit": {
+        "chi2": 2.95,
+        "shares": [
+          0.16,
+          0.22,
+          0.0,
+          0.02
+        ],
+        "pred_lb": [
+          0.1439,
+          0.2411,
+          0.2374,
+          0.2385
+        ],
+        "z": [
+          -0.27,
+          1.69,
+          -0.1,
+          0.14
+        ]
+      },
+      "feasible_share_vectors_all_abs_z_le_2": 9349,
+      "feasible_share_ranges": {
+        "class1": [
+          0.06,
+          0.24
+        ],
+        "class2_coconut": [
+          0.17,
+          0.28
+        ],
+        "class2_pubchem_only": [
+          0.0,
+          0.04
+        ],
+        "class3": [
+          0.0,
+          0.22
+        ]
+      }
+    },
+    {
+      "proxies": {
+        "class1": "e180_class1",
+        "class2_coconut": "rare_np_class2",
+        "class2_pubchem_only": "pc_gap_in_pubchem (exp11 C2p)",
+        "class3": "np_class3"
+      },
+      "proxy_mrr_by_system": {
+        "sub001": {
+          "class1": 0.8991,
+          "class2_coconut": 0.0,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub002": {
+          "class1": 0.8907,
+          "class2_coconut": 0.3988,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub003": {
+          "class1": 0.8876,
+          "class2_coconut": 0.3798,
+          "class2_pubchem_only": 0.3033,
+          "class3": 0.1419
+        },
+        "sub004": {
+          "class1": 0.8806,
+          "class2_coconut": 0.3556,
+          "class2_pubchem_only": 0.0804,
+          "class3": 0.1131
+        }
+      },
+      "best_fit": {
+        "chi2": 5.337,
+        "shares": [
+          0.16,
+          0.25,
+          0.0,
+          0.02
+        ],
+        "pred_lb": [
+          0.1439,
+          0.2422,
+          0.2398,
+          0.2321
+        ],
+        "z": [
+          -0.32,
+          1.99,
+          -1.11,
+          0.17
+        ]
+      },
+      "feasible_share_vectors_all_abs_z_le_2": 857,
+      "feasible_share_ranges": {
+        "class1": [
+          0.06,
+          0.23
+        ],
+        "class2_coconut": [
+          0.21,
+          0.33
+        ],
+        "class2_pubchem_only": [
+          0.0,
+          0.02
+        ],
+        "class3": [
+          0.0,
+          0.05
+        ]
+      }
+    },
+    {
+      "proxies": {
+        "class1": "e180_class1",
+        "class2_coconut": "rare_np_class2",
+        "class2_pubchem_only": "pc_gap_in_pubchem (exp11 C2p)",
+        "class3": "C3"
+      },
+      "proxy_mrr_by_system": {
+        "sub001": {
+          "class1": 0.8991,
+          "class2_coconut": 0.0,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub002": {
+          "class1": 0.8907,
+          "class2_coconut": 0.3988,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub003": {
+          "class1": 0.8876,
+          "class2_coconut": 0.3798,
+          "class2_pubchem_only": 0.3033,
+          "class3": 0.0
+        },
+        "sub004": {
+          "class1": 0.8806,
+          "class2_coconut": 0.3556,
+          "class2_pubchem_only": 0.0804,
+          "class3": 0.1454
+        }
+      },
+      "best_fit": {
+        "chi2": 3.104,
+        "shares": [
+          0.15,
+          0.26,
+          0.0,
+          0.07
+        ],
+        "pred_lb": [
+          0.1349,
+          0.2373,
+          0.2319,
+          0.2347
+        ],
+        "z": [
+          -0.56,
+          1.67,
+          -0.06,
+          0.01
+        ]
+      },
+      "feasible_share_vectors_all_abs_z_le_2": 10114,
+      "feasible_share_ranges": {
+        "class1": [
+          0.06,
+          0.23
+        ],
+        "class2_coconut": [
+          0.21,
+          0.33
+        ],
+        "class2_pubchem_only": [
+          0.0,
+          0.02
+        ],
+        "class3": [
+          0.0,
+          0.34
+        ]
+      }
+    },
+    {
+      "proxies": {
+        "class1": "e180_class1",
+        "class2_coconut": "rare_np_class2",
+        "class2_pubchem_only": "np_class3_with_pubchem",
+        "class3": "np_class3"
+      },
+      "proxy_mrr_by_system": {
+        "sub001": {
+          "class1": 0.8991,
+          "class2_coconut": 0.0,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub002": {
+          "class1": 0.8907,
+          "class2_coconut": 0.3988,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub003": {
+          "class1": 0.8876,
+          "class2_coconut": 0.3798,
+          "class2_pubchem_only": 0.1419,
+          "class3": 0.1419
+        },
+        "sub004": {
+          "class1": 0.8806,
+          "class2_coconut": 0.3556,
+          "class2_pubchem_only": 0.1131,
+          "class3": 0.1131
+        }
+      },
+      "best_fit": {
+        "chi2": 5.337,
+        "shares": [
+          0.16,
+          0.25,
+          0.0,
+          0.02
+        ],
+        "pred_lb": [
+          0.1439,
+          0.2422,
+          0.2398,
+          0.2321
+        ],
+        "z": [
+          -0.32,
+          1.99,
+          -1.11,
+          0.17
+        ]
+      },
+      "feasible_share_vectors_all_abs_z_le_2": 1351,
+      "feasible_share_ranges": {
+        "class1": [
+          0.06,
+          0.23
+        ],
+        "class2_coconut": [
+          0.21,
+          0.33
+        ],
+        "class2_pubchem_only": [
+          0.0,
+          0.05
+        ],
+        "class3": [
+          0.0,
+          0.05
+        ]
+      }
+    },
+    {
+      "proxies": {
+        "class1": "e180_class1",
+        "class2_coconut": "rare_np_class2",
+        "class2_pubchem_only": "np_class3_with_pubchem",
+        "class3": "C3"
+      },
+      "proxy_mrr_by_system": {
+        "sub001": {
+          "class1": 0.8991,
+          "class2_coconut": 0.0,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub002": {
+          "class1": 0.8907,
+          "class2_coconut": 0.3988,
+          "class2_pubchem_only": 0.0,
+          "class3": 0.0
+        },
+        "sub003": {
+          "class1": 0.8876,
+          "class2_coconut": 0.3798,
+          "class2_pubchem_only": 0.1419,
+          "class3": 0.0
+        },
+        "sub004": {
+          "class1": 0.8806,
+          "class2_coconut": 0.3556,
+          "class2_pubchem_only": 0.1131,
+          "class3": 0.1454
+        }
+      },
+      "best_fit": {
+        "chi2": 3.104,
+        "shares": [
+          0.15,
+          0.26,
+          0.0,
+          0.07
+        ],
+        "pred_lb": [
+          0.1349,
+          0.2373,
+          0.2319,
+          0.2347
+        ],
+        "z": [
+          -0.56,
+          1.67,
+          -0.06,
+          0.01
+        ]
+      },
+      "feasible_share_vectors_all_abs_z_le_2": 16361,
+      "feasible_share_ranges": {
+        "class1": [
+          0.06,
+          0.23
+        ],
+        "class2_coconut": [
+          0.21,
+          0.33
+        ],
+        "class2_pubchem_only": [
+          0.0,
+          0.05
+        ],
+        "class3": [
+          0.0,
+          0.34
+        ]
+      }
+    }
+  ],
+  "transfer_factors": {
+    "np_class3 c1=0.16 c2c=0.24 unreached=0.6": {
+      "predicted_delta_sub004": 0.0609,
+      "observed": -0.002,
+      "transfer_factor_needed": 0.073
+    },
+    "np_class3 c1=0.2 c2c=0.28 unreached=0.52": {
+      "predicted_delta_sub004": 0.0505,
+      "observed": -0.002,
+      "transfer_factor_needed": 0.108
+    },
+    "np_class3 c1=0.24 c2c=0.33 unreached=0.43": {
+      "predicted_delta_sub004": 0.0387,
+      "observed": -0.002,
+      "transfer_factor_needed": 0.163
+    },
+    "C3 c1=0.16 c2c=0.24 unreached=0.6": {
+      "predicted_delta_sub004": 0.0803,
+      "observed": -0.002,
+      "transfer_factor_needed": 0.057
+    },
+    "C3 c1=0.2 c2c=0.28 unreached=0.52": {
+      "predicted_delta_sub004": 0.0673,
+      "observed": -0.002,
+      "transfer_factor_needed": 0.084
+    },
+    "C3 c1=0.24 c2c=0.33 unreached=0.43": {
+      "predicted_delta_sub004": 0.0526,
+      "observed": -0.002,
+      "transfer_factor_needed": 0.127
+    },
+    "sub003 C2p c1=0.16 c2c=0.24 unreached=0.6": {
+      "predicted_delta_sub003": 0.1752,
+      "observed": -0.012,
+      "transfer_factor_needed": -0.029
+    },
+    "sub003 C2p c1=0.2 c2c=0.28 unreached=0.52": {
+      "predicted_delta_sub003": 0.1495,
+      "observed": -0.012,
+      "transfer_factor_needed": -0.024
+    },
+    "sub003 C2p c1=0.24 c2c=0.33 unreached=0.43": {
+      "predicted_delta_sub003": 0.1207,
+      "observed": -0.012,
+      "transfer_factor_needed": -0.017
+    },
+    "sub003 np_class3 c1=0.16 c2c=0.24 unreached=0.6": {
+      "predicted_delta_sub003": 0.0784,
+      "observed": -0.012,
+      "transfer_factor_needed": -0.061
+    },
+    "sub003 np_class3 c1=0.2 c2c=0.28 unreached=0.52": {
+      "predicted_delta_sub003": 0.0656,
+      "observed": -0.012,
+      "transfer_factor_needed": -0.051
+    },
+    "sub003 np_class3 c1=0.24 c2c=0.33 unreached=0.43": {
+      "predicted_delta_sub003": 0.0513,
+      "observed": -0.012,
+      "transfer_factor_needed": -0.037
+    }
+  },
+  "paired_noise_sd_of_delta": {
+    "sub003 n_public=100": 0.0197,
+    "sub003 n_public=150": 0.0161,
+    "sub003 n_public=200": 0.014,
+    "sub004 n_public=100": 0.0218,
+    "sub004 n_public=150": 0.0178,
+    "sub004 n_public=200": 0.0154
+  },
+  "runtime_seconds": 2080.4,
+  "peak_memory_mb": 2862.5,
+  "versions": {
+    "python": "3.13.7",
+    "rdkit": "2026.03.3",
+    "pyarrow": "26.0.1"
+  }
+}

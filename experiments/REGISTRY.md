@@ -52,6 +52,7 @@ Candidate-source coverage:
 | exp11 | Class-3 diagnostic: LB mixture + answer-to-neighbour structural distance | 43–60% of public LB unreached; class-3 analogues: 44% within a 4-atom edit of a top-10 neighbour (91% GNPS); test-domain np_class2 (post-hoc): 32% | Rule says build; external validity marginal. Next: generator prototype judged on a test-domain class-3 set |
 | exp12 | Single-edit generation from top-10 neighbours (26 rules) on sub002; new test-domain np_class3 | μ_g = 1.0 (grid edge): objective +0.048 ± 0.009; np_class3 0 → 0.113 (17.6% reachable); np_class1/np_class2 −0.017; rare_np_class2 (check) −0.043 | **Decision rule met; public LB 0.235 (sub004) vs sub002 0.237 — no detectable transfer.** See submissions/REGISTRY.md |
 | exp13 | sub004 deployment: exp12 generation precomputed offline (247 MB asset), RDKit-free inference | Identical to exp12 at every stage on 6 sets (candidates, scores, top-25, ranks, official MRR, objective) | Deployment verified locally; nothing uploaded |
+| exp14 | Transfer-gap diagnostic (H1 query domain, H2 family density, H3 mixture, H4 noise) | sub002/3/4 tied on LB (|z| <= 0.9) but predicted gains are 2-10 SD above observed; gains sit in answers with a training relative >= 0.7 (69-88% of all stand-ins); transfer factor sub004 6-16%, sub003 ~0 | Next: family-held-out timsTOF sets stratified by proximity (proposal, needs approval) |
 
 Table for exp01/exp01b (splits_v1; e180_class1 didn't exist yet):
 

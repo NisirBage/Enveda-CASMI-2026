@@ -1,0 +1,276 @@
+{
+ "note": "post hoc; requested after pre-registration; does not change run.py's analysis",
+ "H1": {
+  "np_class1": {
+   "molecules": 250,
+   "top1_quantiles_10_25_50_75_90": [
+    0.416,
+    0.525,
+    0.655,
+    0.778,
+    0.863
+   ],
+   "top5_mean_median": 0.558,
+   "top10_mean_median": 0.504,
+   "cliffs_delta_top1_vs_np_class1": 0.0,
+   "cliffs_delta_top10_vs_np_class1": 0.0,
+   "neighbour_family_concentration_median": 0.204,
+   "cliffs_delta_concentration_vs_np_class1": 0.0,
+   "timstof_share": 1.0,
+   "query_peaks_median": 141.0,
+   "query_entropy_median": 2.497,
+   "sub002_mrr_by_top1_tertile": [
+    0.819,
+    0.814,
+    0.857
+   ],
+   "top1_tertile_edges": [
+    0.579,
+    0.727
+   ]
+  },
+  "e180_class1": {
+   "molecules": 500,
+   "top1_quantiles_10_25_50_75_90": [
+    0.579,
+    0.697,
+    0.78,
+    0.859,
+    0.936
+   ],
+   "top5_mean_median": 0.679,
+   "top10_mean_median": 0.635,
+   "cliffs_delta_top1_vs_np_class1": 0.406,
+   "cliffs_delta_top10_vs_np_class1": 0.406,
+   "neighbour_family_concentration_median": 0.248,
+   "cliffs_delta_concentration_vs_np_class1": 0.222,
+   "timstof_share": 1.0,
+   "query_peaks_median": 204.0,
+   "query_entropy_median": 1.81,
+   "sub002_mrr_by_top1_tertile": [
+    0.893,
+    0.945,
+    0.834
+   ],
+   "top1_tertile_edges": [
+    0.732,
+    0.837
+   ]
+  },
+  "np_class2": {
+   "molecules": 250,
+   "top1_quantiles_10_25_50_75_90": [
+    0.328,
+    0.473,
+    0.611,
+    0.718,
+    0.843
+   ],
+   "top5_mean_median": 0.526,
+   "top10_mean_median": 0.49,
+   "cliffs_delta_top1_vs_np_class1": -0.152,
+   "cliffs_delta_top10_vs_np_class1": -0.048,
+   "neighbour_family_concentration_median": 0.199,
+   "cliffs_delta_concentration_vs_np_class1": -0.045,
+   "timstof_share": 1.0,
+   "query_peaks_median": 141.0,
+   "query_entropy_median": 2.497,
+   "sub002_mrr_by_top1_tertile": [
+    0.463,
+    0.464,
+    0.417
+   ],
+   "top1_tertile_edges": [
+    0.526,
+    0.679
+   ]
+  },
+  "rare_np_class2": {
+   "molecules": 500,
+   "top1_quantiles_10_25_50_75_90": [
+    0.242,
+    0.411,
+    0.593,
+    0.795,
+    0.982
+   ],
+   "top5_mean_median": 0.498,
+   "top10_mean_median": 0.45,
+   "cliffs_delta_top1_vs_np_class1": -0.126,
+   "cliffs_delta_top10_vs_np_class1": -0.135,
+   "neighbour_family_concentration_median": 0.18,
+   "cliffs_delta_concentration_vs_np_class1": -0.119,
+   "timstof_share": 0.0,
+   "query_peaks_median": 14.0,
+   "query_entropy_median": 1.536,
+   "sub002_mrr_by_top1_tertile": [
+    0.36,
+    0.374,
+    0.462
+   ],
+   "top1_tertile_edges": [
+    0.469,
+    0.733
+   ]
+  },
+  "pc_gap": {
+   "molecules": 476,
+   "top1_quantiles_10_25_50_75_90": [
+    0.402,
+    0.544,
+    0.703,
+    0.881,
+    1.0
+   ],
+   "top5_mean_median": 0.627,
+   "top10_mean_median": 0.57,
+   "cliffs_delta_top1_vs_np_class1": 0.143,
+   "cliffs_delta_top10_vs_np_class1": 0.188,
+   "neighbour_family_concentration_median": 0.287,
+   "cliffs_delta_concentration_vs_np_class1": 0.278,
+   "timstof_share": 0.0,
+   "query_peaks_median": 38.0,
+   "query_entropy_median": 2.125,
+   "sub002_mrr_by_top1_tertile": [
+    0.02,
+    0.021,
+    0.001
+   ],
+   "top1_tertile_edges": [
+    0.594,
+    0.821
+   ]
+  },
+  "C3": {
+   "molecules": 226,
+   "top1_quantiles_10_25_50_75_90": [
+    0.438,
+    0.563,
+    0.711,
+    0.872,
+    1.0
+   ],
+   "top5_mean_median": 0.637,
+   "top10_mean_median": 0.597,
+   "cliffs_delta_top1_vs_np_class1": 0.179,
+   "cliffs_delta_top10_vs_np_class1": 0.244,
+   "neighbour_family_concentration_median": 0.356,
+   "cliffs_delta_concentration_vs_np_class1": 0.411,
+   "timstof_share": 0.0,
+   "query_peaks_median": 62.0,
+   "query_entropy_median": 2.664,
+   "sub002_mrr_by_top1_tertile": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top1_tertile_edges": [
+    0.616,
+    0.821
+   ]
+  },
+  "local_test": {
+   "molecules": 400,
+   "top1_quantiles_10_25_50_75_90": [
+    0.833,
+    0.889,
+    0.931,
+    0.978,
+    1.0
+   ],
+   "top5_mean_median": 0.757,
+   "top10_mean_median": 0.691,
+   "cliffs_delta_top1_vs_np_class1": 0.839,
+   "cliffs_delta_top10_vs_np_class1": 0.58,
+   "neighbour_family_concentration_median": 0.236,
+   "cliffs_delta_concentration_vs_np_class1": 0.175,
+   "timstof_share": 1.0,
+   "query_peaks_median": 230.0,
+   "query_entropy_median": 1.883,
+   "note": "enveda-180 training examples (format reference only); their own spectra are in the reference"
+  }
+ },
+ "H2": {
+  "np_class1": {
+   "n": 250,
+   "nearest_tanimoto_quantiles_10_25_50_75_90": [
+    0.608,
+    0.699,
+    0.784,
+    0.853,
+    0.906
+   ],
+   "share_no_relative_ge_0.5": 0.044,
+   "share_relative_ge_0.7": 0.748,
+   "relatives_ge_0.7_median": 2.0,
+   "cliffs_delta_nearest_vs_np_class1": 0.0,
+   "mrr_by_nearest_tanimoto_bin": {
+    "[0,0.5)": {
+     "n": 11,
+     "sub002": 0.939,
+     "sub003": 0.939,
+     "sub004": 0.939
+    },
+    "[0.5,0.7)": {
+     "n": 52,
+     "sub002": 0.946,
+     "sub003": 0.946,
+     "sub004": 0.946
+    },
+    "[0.7,1.0)": {
+     "n": 187,
+     "sub002": 0.792,
+     "sub003": 0.764,
+     "sub004": 0.768
+    }
+   }
+  },
+  "e180_class1": {
+   "n": 500,
+   "nearest_tanimoto_quantiles_10_25_50_75_90": [
+    0.529,
+    0.579,
+    0.645,
+    0.721,
+    0.788
+   ],
+   "share_no_relative_ge_0.5": 0.038,
+   "share_relative_ge_0.7": 0.3,
+   "relatives_ge_0.7_median": 0.0,
+   "cliffs_delta_nearest_vs_np_class1": -0.537,
+   "mrr_by_nearest_tanimoto_bin": {
+    "[0,0.5)": {
+     "n": 19,
+     "sub002": 0.974,
+     "sub003": 0.974,
+     "sub004": 0.974
+    },
+    "[0.5,0.7)": {
+     "n": 331,
+     "sub002": 0.893,
+     "sub003": 0.889,
+     "sub004": 0.89
+    },
+    "[0.7,1.0)": {
+     "n": 150,
+     "sub002": 0.874,
+     "sub003": 0.873,
+     "sub004": 0.848
+    }
+   }
+  },
+  "np_class2": {
+   "n": 250,
+   "nearest_tanimoto_quantiles_10_25_50_75_90": [
+    0.604,
+    0.688,
+    0.776,
+    0.845,
+    0.903
+   ],
+   "share_no_relative_ge_0.5": 0.044,
+   "share_relative_ge_0.7": 0.728,
+   "relatives_ge_0.7_median": 2.0,
+   "cliffs_delta_nearest_vs_np_class1": -0.034,
+   "mrr_by_nearest_tanimoto_bin": {
+    "[0,0.

@@ -1,0 +1,24 @@
+{
+  "experiment": "exp14",
+  "parents": ["exp05", "exp10", "exp11", "exp12", "exp13"],
+  "title": "Transfer-gap diagnostic: why validation gains on constructed sets (sub003, sub004) did not reach the public leaderboard",
+  "observed_public_lb": {"sub001": 0.144, "sub002": 0.237, "sub003": 0.225, "sub004": 0.235},
+  "hypotheses": {
+    "H1_query_domain": "Sets queried with non-timsTOF public-library spectra (rare_np_class2, pc_gap, C3) have closer spectral neighbours than timsTOF queries, so analog transfer looks better there than on the timsTOF hidden test.",
+    "H2_family_density": "Answers in the constructed sets have more close structural relatives in the training reference (Tanimoto >= 0.7) than test-like molecules, so neighbour-based methods (analog transfer, generation) are flattered.",
+    "H3_mixture": "Under a mixture model LB(s) = sum_k c_k * MRR_k(s) with shares c_k >= 0, sum <= 1, the four LB results are inconsistent with the validation MRRs of the constructed proxies at their face value; the implied hidden MRR of the new components is a fraction of the proxy MRR.",
+    "H4_noise": "The LB differences between sub002, sub003 and sub004 are within the paired noise of the public split, so 'no transfer' may be partly noise."
+  },
+  "part_A_label_free": "For e180_class1, np_class1, np_class2(=np_class3 queries), rare_np_class2, pc_gap, C3 and the local test.parquet (format reference only: its 400 molecules are enveda-180 training examples): timsTOF share, adduct mix, spectra per molecule, precursor mass, top-1 and top-10 mean neighbour spectral score (pipeline2 nb weights).",
+  "part_B_family_density": "Per answer (labelled sets only): number of distinct training structures (reference after the set's mask) with Morgan r2 Tanimoto >= 0.7 and >= 0.5 to the answer; max Tanimoto. Compared across sets; np_class1-3 are the test-domain reference.",
+  "part_C_mixture": {
+    "classes": {"class1": ["np_class1", "e180_class1"], "class2_coconut": ["np_class2", "rare_np_class2"],
+                "class2_pubchem_only": ["pc_gap_in_pubchem (exp11 C2p)", "np_class3_with_pubchem"], "class3": ["np_class3", "C3"]},
+    "systems": "sub001 approximated by sub002 at lambda = 0 (class-1 only; exp05); sub002; sub003 (+PubChem tau 0, mu 0.8); sub004 (+generation mu_g 1.0). Missing system x set MRRs are computed from cached scores (no new rules or weights).",
+    "fit": "for each proxy combination: non-negative least squares for c_k (sum <= 1) on the 4 LB points, weights 1; report c_k, residuals, and the 'transfer factor' needed for the class-2-PubChem and class-3 components to match (implied hidden MRR / proxy MRR)",
+    "noise": "paired SE of LB differences between systems from per-molecule reciprocal-rank differences on the proxy sets, scaled to a public split of n = 100, 150 or 200 molecules (the public size is unknown)"
+  },
+  "outputs": "which proxies are consistent with the leaderboard, the implied hidden MRR of PubChem and generation components with uncertainty, and a recommendation for a validation objective to use before any further submission",
+  "no_submissions": "Analysis only. No leaderboard probing submissions.",
+  "seed": 20261116
+}
