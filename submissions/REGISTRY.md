@@ -10,7 +10,7 @@ Local checks for sub001: the official format rules pass; all 10,000 guesses pars
 The notebook dry run on simulated `/kaggle/input` gave a byte-identical file (sha256 9e094567…), in 114 s locally.
 | sub002_exp05 | exp05: class-1 entropy matching + COCONUT analog transfer, λ = 1.5 (`casmi.pipeline2`) | (this commit) | 0.830 | 0.891 (e180) | **0.237** | rare_np_class2 0.399, np_class2 0.448. Kaggle notebook `nisirsanangbage/casmi26-exp05-coconut` v1 ran in 522 s with output byte-identical to the local file (sha256 6731a5e8…) |
 | sub003_exp10 | exp10: sub002 + PubChem analog transfer, NP ≥ 0, weight λ·μ = 1.5 × 0.8 (`casmi.pipeline2` + `pubchem.parquet`, 12.3M structures) | (this commit; see PROVENANCE.md) | 0.809 | 0.888 (e180) | **0.225** | Submitted by the user from the notebook page (2026-11-19). Kaggle notebook `nisirsanangbage/casmi26-exp10-pubchem` v1 ran in 737 s with output byte-identical to the local file. Validation: pc_gap 0.134 (sub002 0.014), rare_np_class2 0.380 (0.399), objective 0.383 (0.343). Offline simulation byte-identical (sha256 447907bf…), 345 s, 3.65 GB |
-| sub004_exp12 | exp12 via precomputed single-edit asset (`casmi.generated`, 3.64M products of 277,566 training structures), λ = 1.5, μ_g = 1.0 | (this commit; see PROVENANCE.md) | 0.813 | 0.881 (e180) | — | Submitted by the user from the notebook page (2026-11-19); public LB pending. Kaggle notebook `nisirsanangbage/casmi26-exp12-generated` v1 ran in ~1,006 s with output byte-identical to the local file. Validation: np_class3 0.113 (sub002 0), np_class2 0.431 (0.448), rare_np_class2 0.356 (0.399). Identical to exp12 at every stage (exp13). Offline simulation byte-identical (9411ad12…), 279 s, 2.89 GB |
+| sub004_exp12 | exp12 via precomputed single-edit asset (`casmi.generated`, 3.64M products of 277,566 training structures), λ = 1.5, μ_g = 1.0 | (this commit; see PROVENANCE.md) | 0.813 | 0.881 (e180) | **0.235** | Submitted by the user from the notebook page (2026-11-19); public LB 0.235. Kaggle notebook `nisirsanangbage/casmi26-exp12-generated` v1 ran in ~1,006 s with output byte-identical to the local file. Validation: np_class3 0.113 (sub002 0), np_class2 0.431 (0.448), rare_np_class2 0.356 (0.399). Identical to exp12 at every stage (exp13). Offline simulation byte-identical (9411ad12…), 279 s, 2.89 GB |
 
 ## Reading sub001 (public LB 0.144)
 
@@ -38,3 +38,14 @@ not resemble Enveda's test molecules). The −0.012 itself is within the ±0.03 
 smaller, but per-molecule data aren't available), so the result is "no detectable gain", not a proven loss.
 Implication: the zero-scoring 40–60% of the public set is mostly class 3 or otherwise out of reach of database retrieval. Keep sub002 as the
 primary final selection unless the private split is expected to differ.
+
+## Reading sub004 (public LB 0.235, −0.002 vs sub002)
+
+sub004 = sub002 + exp12 single-edit candidates (μ_g = 1.0). Validation predicted about +0.03 to +0.06 *if* np_class3 represents the
+hidden class 3. Mixture reading with the measured validation costs:
+- class 1 (share 0.16–0.24, ΔMRR −0.017) → about −0.003 to −0.004;
+- COCONUT class 2 (share 0.24–0.33, ΔMRR −0.017 on np_class2 to −0.043 on rare_np_class2) → about −0.004 to −0.014;
+- so the generated candidates recovered roughly **+0.005 to +0.016** on the unreached 43–60%, i.e. an MRR of about 0.01–0.04 there,
+  against 0.113 on np_class3. Hidden class-3 molecules are reached far less often than the simulated class 3 suggests.
+The −0.002 is well inside single-submission noise (±0.03), so the result is "no detectable change"; the split above is a model, not a measurement.
+Second time a validation gain on a constructed set failed to transfer (after sub003). sub002 (0.237) and sub004 (0.235) are statistically tied.
