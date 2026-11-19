@@ -1,0 +1,102 @@
+    pc_gap [    5.1s] train metadata: 2,539,608 spectra; candidate pool 273,719 structures
+    pc_gap [   51.2s] reference spectra: 54,319 class-1, 706,171 neighbour-index (741,182 distinct)
+    pc_gap [  257.5s] loaded peaks (54,319 class-1, 706,171 index)
+    pc_gap [  266.3s] neighbour index: 496,689 positive / 209,482 negative spectra
+    pc_gap [  349.9s] scored 476 molecules
+[  367.0s] pc_gap: 476 molecules; sub002 ranking identical to exp10: True  (peak 2543 MB)
+    rare_np_class2 [    4.4s] train metadata: 2,539,608 spectra; candidate pool 273,695 structures
+    rare_np_class2 [   43.9s] reference spectra: 58,663 class-1, 706,116 neighbour-index (746,251 distinct)
+    rare_np_class2 [  218.0s] loaded peaks (58,663 class-1, 706,116 index)
+    rare_np_class2 [  228.1s] neighbour index: 496,712 positive / 209,404 negative spectra
+    rare_np_class2 [  325.9s] scored 500 molecules
+[  707.5s] rare_np_class2: 500 molecules; sub002 ranking identical to exp10: True  (peak 2543 MB)
+[  801.7s] official keys for 418,047 same-composition window candidates  (peak 2543 MB)
+[ 1673.4s] populations {"C3": 226, "C2p": 187, "C3_excluded_low_np": 50, "reachable_by_official_key_only": 13, "C2c": 500}  (peak 2543 MB)
+[ 2158.2s] structural measures done  (peak 2543 MB)
+[ 2161.7s] decision {"C3_small_edit_share": 0.4425, "C3_small_edit_with_transform_share": 0.354, "verdict": "build"}  (peak 2543 MB)
+{
+ "C3": {
+  "n": 226,
+  "tanimoto_max_median": 0.7026,
+  "tanimoto_max_ge_0.7": 0.5177,
+  "top1_spectral_median": 0.71085,
+  "edit_min_quantiles_25_50_75": [
+   2.0,
+   6.0,
+   14.0
+  ],
+  "share_edit_le_2": 0.3009,
+  "share_edit_le_4": 0.4425,
+  "share_edit_le_8": 0.5973,
+  "share_substructure_relation": 0.4027,
+  "share_any_listed_transform": 0.5531,
+  "share_small_edit_with_listed_transform": 0.354,
+  "molecules_with_mcs_timeouts": 88,
+  "top_transforms": {
+   "CH2 (methyl)": 37,
+   "C2H4": 27,
+   "H2 (reduction)": 23,
+   "H2O": 21,
+   "O (hydroxyl)": 17,
+   "C2H3NO (glycine)": 13,
+   "C6H10O5 (hexose)": 9,
+   "CH2O": 9
+  }
+ },
+ "C2p": {
+  "n": 187,
+  "tanimoto_max_median": 0.6974,
+  "tanimoto_max_ge_0.7": 0.4973,
+  "top1_spectral_median": 0.7129,
+  "edit_min_quantiles_25_50_75": [
+   3.0,
+   14.0,
+   25.0
+  ],
+  "share_edit_le_2": 0.2406,
+  "share_edit_le_4": 0.3155,
+  "share_edit_le_8": 0.385,
+  "share_substructure_relation": 0.2888,
+  "share_any_listed_transform": 0.4332,
+  "share_small_edit_with_listed_transform": 0.262,
+  "molecules_with_mcs_timeouts": 42,
+  "top_transforms": {
+   "CH2 (methyl)": 27,
+   "H2 (reduction)": 23,
+   "C2H4": 21,
+   "O (hydroxyl)": 17,
+   "H2O": 11,
+   "C2H2O (acetyl)": 4,
+   "CO": 4,
+   "C5H8 (prenyl)": 4
+  }
+ },
+ "C2c": {
+  "n": 500,
+  "tanimoto_max_median": 0.51475,
+  "tanimoto_max_ge_0.7": 0.354,
+  "top1_spectral_median": 0.59305,
+  "edit_min_quantiles_25_50_75": [
+   3.0,
+   16.0,
+   28.0
+  ],
+  "share_edit_le_2": 0.202,
+  "share_edit_le_4": 0.29,
+  "share_edit_le_8": 0.384,
+  "share_substructure_relation": 0.248,
+  "share_any_listed_transform": 0.476,
+  "share_small_edit_with_listed_transform": 0.238,
+  "molecules_with_mcs_timeouts": 184,
+  "top_transforms": {
+   "CH2 (methyl)": 66,
+   "O (hydroxyl)": 58,
+   "H2 (reduction)": 51,
+   "H2O": 50,
+   "C2H4": 35,
+   "CH2O": 27,
+   "C2H2O (acetyl)": 26,
+   "C6H10O5 (hexose)": 18
+  }
+ }
+}

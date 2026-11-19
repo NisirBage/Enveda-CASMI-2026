@@ -247,6 +247,7 @@ def score_candidates(test: pa.Table, train_path: str, assets_dir: str, cfg: Conf
 
         coco_list = []
         nb = (np.zeros((0, FP_BYTES), np.uint8), np.zeros(0))
+        nb_struct = []
         train_ik = {s_ik[best[c]] for c in cands[mid]}
         if math.isfinite(m):
             total = np.zeros(len(nb_keys), dtype=np.float64)
@@ -262,6 +263,7 @@ def score_candidates(test: pa.Table, train_path: str, assets_dir: str, cfg: Conf
             top = top[np.argsort(-total[top])]
             w = total[top]
             nb = (nb_fp[top].copy(), w.copy())
+            nb_struct = [(nb_keys[i], s_smiles[best[nb_keys[i]]]) for i in top]  # diagnostics only (exp11)
             a, b = bisect_left(c_mass, m * (1 - cfg.ppm_window * 1e-6)), bisect_right(c_mass, m * (1 + cfg.ppm_window * 1e-6))
             for i in range(a, b):
                 if c_fast[i] in train_ik:
@@ -281,7 +283,7 @@ def score_candidates(test: pa.Table, train_path: str, assets_dir: str, cfg: Conf
                 hi, lo = (hi + 1, lo) if take_hi else (hi, lo - 1)
                 pad.append((kk, s_smiles[best[kk]]))
         out[mid] = {"mass": m, "train": train_list, "coconut": coco_list, "pad": pad,
-                    "nb": nb, "exclude_fast": train_ik | {f for f, *_ in coco_list}}
+                    "nb": nb, "nb_struct": nb_struct, "exclude_fast": train_ik | {f for f, *_ in coco_list}}
     say(f"scored {len(out)} molecules")
     return out
 

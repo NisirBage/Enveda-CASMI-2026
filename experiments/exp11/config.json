@@ -1,0 +1,25 @@
+{
+  "experiment": "exp11",
+  "parents": ["exp10", "exp06b"],
+  "title": "Class-3 diagnostic: how large is the out-of-database share, and could candidate generation from spectral neighbours reach it?",
+  "questions": {
+    "Q1": "Leaderboard mixture: given sub001 0.144, sub002 0.237, sub003 0.225 and the validated MRRs, what range of class-3 (+ unreachable) share is implied?",
+    "Q2": "For training analogues of class 3 (not findable in COCONUT or the PubChem pool), how structurally close is the answer to its top-10 spectral neighbours (the structures a generator would start from)?",
+    "Q3": "What fraction is reachable by one small edit of a top-10 neighbour, and how does that compare with class-2 analogues (where database retrieval already works)?"
+  },
+  "populations": {
+    "C3": "splits_v5 pc_gap molecules whose answer is NOT reachable: no stored PubChem fast key equal to any of the answer's standard InChIKey14s (exp09 pool, NP >= -0.5), not matched by official key to any COCONUT/PubChem candidate in exp10's selected or off ranking (removes the 10 COCONUT tautomers), and own NP score >= -0.5 (so absence from the stored PubChem keys means absence from PubChem after stages 1-2 and the prefilter, not a below-threshold NP)",
+    "C2p": "pc_gap molecules whose answer IS in the exp09 PubChem pool by fast key",
+    "C2c": "rare_np_class2 (answers in COCONUT)"
+  },
+  "neighbours": "exactly the sub002 neighbours: top 10 training structures by mean max entropy similarity in the fragment index, with the query molecule removed from the reference (pipeline2, splits_v5 reference masks)",
+  "measures": {
+    "tanimoto_max": "max Morgan r2 2048 Tanimoto between answer and its top-10 neighbours",
+    "top1_spectral_similarity": "spectral score of the best neighbour",
+    "edit_size": "for each top-10 neighbour: heavy atoms of answer + neighbour not in their maximum common substructure (RDKit rdFMCS, ringMatchesRingOnly, completeRingsOnly, timeout 2 s); report the minimum over neighbours. 'One small edit' = edit_size <= 4",
+    "substructure_relation": "answer contains a neighbour as substructure, or vice versa (pure addition/removal, e.g. conjugates and glycosides)",
+    "mass_delta_transformations": "|M(answer) - M(neighbour)| within 0.003 Da of a fixed list of 24 common natural-product modifications (see run.py TRANSFORMS), for any top-10 neighbour"
+  },
+  "decision_rule": "Candidate generation from neighbours is worth building (next milestone) if C3's 'one small edit' share >= 30% AND at least half of those also have a listed mass-delta transformation (so a rule set can generate them). If < 10%, reject neighbour-edit generation and consider de novo methods or stop. 10-30%: report as marginal.",
+  "seed": 20261116
+}

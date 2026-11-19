@@ -49,6 +49,7 @@ Candidate-source coverage:
 | exp08 | Formula-only prefilter calibrated on COCONUT (q = 99.9) | keeps 99.36% of COCONUT holdout and 87/87 gap structures, but **88.2%** of PubChem (93.1M) → 9.6–12.5 h | Hypothesis rejected (still over 10 h). Keep the prefilter. Two-pass stage 3 (InChIKey only above a permissive NP threshold) → 7.8–9.8 h conservative |
 | exp09 | Full PubChem stage 3, two-pass (keys for NP ≥ −0.5) | 93.1M scored in 5.0 h (6 workers); **24.8M distinct keys**; 87/87 gap structures pass NP, 84/87 match by fast key (3 tautomer mismatches) | Pool built. **Not yet ranked**; choose NP threshold by downstream MRR before any sub003 |
 | exp10 | PubChem candidates on sub002 (splits_v5 + new `pc_gap`), grid NP τ × μ, pre-registered objective | Selected τ = 0, μ = 0.8: objective +0.040 (SE 0.0054); pc_gap 0.014 → 0.134; rare_np_class2 −0.019; np_class1 −0.021; independently audited (0 mismatches) | **Decision rule met; public LB 0.225 vs sub002 0.237 — no transfer.** See exp10 README "Leaderboard outcome" |
+| exp11 | Class-3 diagnostic: LB mixture + answer-to-neighbour structural distance | 43–60% of public LB unreached; class-3 analogues: 44% within a 4-atom edit of a top-10 neighbour (91% GNPS); test-domain np_class2 (post-hoc): 32% | Rule says build; external validity marginal. Next: generator prototype judged on a test-domain class-3 set |
 
 Table for exp01/exp01b (splits_v1; e180_class1 didn't exist yet):
 

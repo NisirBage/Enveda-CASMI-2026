@@ -1,0 +1,183 @@
+{
+  "config": {
+    "experiment": "exp11",
+    "parents": [
+      "exp10",
+      "exp06b"
+    ],
+    "title": "Class-3 diagnostic: how large is the out-of-database share, and could candidate generation from spectral neighbours reach it?",
+    "questions": {
+      "Q1": "Leaderboard mixture: given sub001 0.144, sub002 0.237, sub003 0.225 and the validated MRRs, what range of class-3 (+ unreachable) share is implied?",
+      "Q2": "For training analogues of class 3 (not findable in COCONUT or the PubChem pool), how structurally close is the answer to its top-10 spectral neighbours (the structures a generator would start from)?",
+      "Q3": "What fraction is reachable by one small edit of a top-10 neighbour, and how does that compare with class-2 analogues (where database retrieval already works)?"
+    },
+    "populations": {
+      "C3": "splits_v5 pc_gap molecules whose answer is NOT reachable: no stored PubChem fast key equal to any of the answer's standard InChIKey14s (exp09 pool, NP >= -0.5), not matched by official key to any COCONUT/PubChem candidate in exp10's selected or off ranking (removes the 10 COCONUT tautomers), and own NP score >= -0.5 (so absence from the stored PubChem keys means absence from PubChem after stages 1-2 and the prefilter, not a below-threshold NP)",
+      "C2p": "pc_gap molecules whose answer IS in the exp09 PubChem pool by fast key",
+      "C2c": "rare_np_class2 (answers in COCONUT)"
+    },
+    "neighbours": "exactly the sub002 neighbours: top 10 training structures by mean max entropy similarity in the fragment index, with the query molecule removed from the reference (pipeline2, splits_v5 reference masks)",
+    "measures": {
+      "tanimoto_max": "max Morgan r2 2048 Tanimoto between answer and its top-10 neighbours",
+      "top1_spectral_similarity": "spectral score of the best neighbour",
+      "edit_size": "for each top-10 neighbour: heavy atoms of answer + neighbour not in their maximum common substructure (RDKit rdFMCS, ringMatchesRingOnly, completeRingsOnly, timeout 2 s); report the minimum over neighbours. 'One small edit' = edit_size <= 4",
+      "substructure_relation": "answer contains a neighbour as substructure, or vice versa (pure addition/removal, e.g. conjugates and glycosides)",
+      "mass_delta_transformations": "|M(answer) - M(neighbour)| within 0.003 Da of a fixed list of 24 common natural-product modifications (see run.py TRANSFORMS), for any top-10 neighbour"
+    },
+    "decision_rule": "Candidate generation from neighbours is worth building (next milestone) if C3's 'one small edit' share >= 30% AND at least half of those also have a listed mass-delta transformation (so a rule set can generate them). If < 10%, reject neighbour-edit generation and consider de novo methods or stop. 10-30%: report as marginal.",
+    "seed": 20261116
+  },
+  "regression_vs_exp10": {
+    "pc_gap": true,
+    "rare_np_class2": true
+  },
+  "populations": {
+    "C3": 226,
+    "C2p": 187,
+    "C3_excluded_low_np": 50,
+    "reachable_by_official_key_only": 13,
+    "C2c": 500
+  },
+  "structure": {
+    "C3": {
+      "n": 226,
+      "tanimoto_max_median": 0.7026,
+      "tanimoto_max_ge_0.7": 0.5177,
+      "top1_spectral_median": 0.71085,
+      "edit_min_quantiles_25_50_75": [
+        2.0,
+        6.0,
+        14.0
+      ],
+      "share_edit_le_2": 0.3009,
+      "share_edit_le_4": 0.4425,
+      "share_edit_le_8": 0.5973,
+      "share_substructure_relation": 0.4027,
+      "share_any_listed_transform": 0.5531,
+      "share_small_edit_with_listed_transform": 0.354,
+      "molecules_with_mcs_timeouts": 88,
+      "top_transforms": {
+        "CH2 (methyl)": 37,
+        "C2H4": 27,
+        "H2 (reduction)": 23,
+        "H2O": 21,
+        "O (hydroxyl)": 17,
+        "C2H3NO (glycine)": 13,
+        "C6H10O5 (hexose)": 9,
+        "CH2O": 9
+      }
+    },
+    "C2p": {
+      "n": 187,
+      "tanimoto_max_median": 0.6974,
+      "tanimoto_max_ge_0.7": 0.4973,
+      "top1_spectral_median": 0.7129,
+      "edit_min_quantiles_25_50_75": [
+        3.0,
+        14.0,
+        25.0
+      ],
+      "share_edit_le_2": 0.2406,
+      "share_edit_le_4": 0.3155,
+      "share_edit_le_8": 0.385,
+      "share_substructure_relation": 0.2888,
+      "share_any_listed_transform": 0.4332,
+      "share_small_edit_with_listed_transform": 0.262,
+      "molecules_with_mcs_timeouts": 42,
+      "top_transforms": {
+        "CH2 (methyl)": 27,
+        "H2 (reduction)": 23,
+        "C2H4": 21,
+        "O (hydroxyl)": 17,
+        "H2O": 11,
+        "C2H2O (acetyl)": 4,
+        "CO": 4,
+        "C5H8 (prenyl)": 4
+      }
+    },
+    "C2c": {
+      "n": 500,
+      "tanimoto_max_median": 0.51475,
+      "tanimoto_max_ge_0.7": 0.354,
+      "top1_spectral_median": 0.59305,
+      "edit_min_quantiles_25_50_75": [
+        3.0,
+        16.0,
+        28.0
+      ],
+      "share_edit_le_2": 0.202,
+      "share_edit_le_4": 0.29,
+      "share_edit_le_8": 0.384,
+      "share_substructure_relation": 0.248,
+      "share_any_listed_transform": 0.476,
+      "share_small_edit_with_listed_transform": 0.238,
+      "molecules_with_mcs_timeouts": 184,
+      "top_transforms": {
+        "CH2 (methyl)": 66,
+        "O (hydroxyl)": 58,
+        "H2 (reduction)": 51,
+        "H2O": 50,
+        "C2H4": 35,
+        "CH2O": 27,
+        "C2H2O (acetyl)": 26,
+        "C6H10O5 (hexose)": 18
+      }
+    }
+  },
+  "decision": {
+    "C3_small_edit_share": 0.4425,
+    "C3_small_edit_with_transform_share": 0.354,
+    "verdict": "build"
+  },
+  "leaderboard_mixture": [
+    {
+      "mrr1": 0.6,
+      "mrr2": 0.3,
+      "c1": 0.24,
+      "c2c": 0.326,
+      "rest_unreachable_or_misranked": 0.434
+    },
+    {
+      "mrr1": 0.6,
+      "mrr2": 0.4,
+      "c1": 0.24,
+      "c2c": 0.244,
+      "rest_unreachable_or_misranked": 0.516
+    },
+    {
+      "mrr1": 0.75,
+      "mrr2": 0.3,
+      "c1": 0.192,
+      "c2c": 0.323,
+      "rest_unreachable_or_misranked": 0.485
+    },
+    {
+      "mrr1": 0.75,
+      "mrr2": 0.4,
+      "c1": 0.192,
+      "c2c": 0.242,
+      "rest_unreachable_or_misranked": 0.566
+    },
+    {
+      "mrr1": 0.9,
+      "mrr2": 0.3,
+      "c1": 0.16,
+      "c2c": 0.321,
+      "rest_unreachable_or_misranked": 0.519
+    },
+    {
+      "mrr1": 0.9,
+      "mrr2": 0.4,
+      "c1": 0.16,
+      "c2c": 0.241,
+      "rest_unreachable_or_misranked": 0.6
+    }
+  ],
+  "runtime_seconds": 2161.6,
+  "peak_memory_mb": 2543.2,
+  "versions": {
+    "python": "3.13.7",
+    "rdkit": "2026.03.3",
+    "pyarrow": "26.0.1"
+  }
+}
