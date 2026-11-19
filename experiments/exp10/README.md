@@ -169,3 +169,12 @@ The notebook source (`kaggle/casmi_submission_v3.py`) was run rather than the co
 
 **Estimates, not measured:** Kaggle run time ≈ 345–395 s × ~1.5 (sub002 ran 522 s on Kaggle vs 337 s locally) ≈ 9–10 min, versus the 9 h
 limit; upload ≈ 1.05 GB.
+
+## Leaderboard outcome (2026-11-19)
+
+sub003 (this configuration) scored **0.225** on the public leaderboard, against **0.237** for sub002 (PubChem off). The validation gain
+(+0.040 objective) did not transfer. The mixture-model reading in `submissions/REGISTRY.md` attributes about −0.008 to the measured costs on
+class 1 and COCONUT-reachable class 2 and about 0 to PubChem-only class 2: the public test contains few PubChem-only molecules that this ranker
+can place, or pc_gap (63% GNPS synthetic analogues) is not representative of them. The pre-registered decision was applied correctly; its
+weakness was the assumed 50/50 split between COCONUT-reachable and PubChem-only class 2, which the leaderboard now contradicts.
+The difference is within single-submission noise, so the conclusion is "no detectable benefit", not a demonstrated loss.

@@ -9,7 +9,7 @@ Never overwrite a submission directory. Record the leaderboard score here once K
 Local checks for sub001: the official format rules pass; all 10,000 guesses parse under RDKit 2026.03.3; there are no duplicate scoring keys per row.
 The notebook dry run on simulated `/kaggle/input` gave a byte-identical file (sha256 9e094567…), in 114 s locally.
 | sub002_exp05 | exp05: class-1 entropy matching + COCONUT analog transfer, λ = 1.5 (`casmi.pipeline2`) | (this commit) | 0.830 | 0.891 (e180) | **0.237** | rare_np_class2 0.399, np_class2 0.448. Kaggle notebook `nisirsanangbage/casmi26-exp05-coconut` v1 ran in 522 s with output byte-identical to the local file (sha256 6731a5e8…) |
-| sub003_exp10 | exp10: sub002 + PubChem analog transfer, NP ≥ 0, weight λ·μ = 1.5 × 0.8 (`casmi.pipeline2` + `pubchem.parquet`, 12.3M structures) | (this commit; see PROVENANCE.md) | 0.809 | 0.888 (e180) | — | **Uploaded, not submitted.** Kaggle notebook `nisirsanangbage/casmi26-exp10-pubchem` v1 ran in 737 s with output byte-identical to the local file. Validation: pc_gap 0.134 (sub002 0.014), rare_np_class2 0.380 (0.399), objective 0.383 (0.343). Offline simulation byte-identical (sha256 447907bf…), 345 s, 3.65 GB |
+| sub003_exp10 | exp10: sub002 + PubChem analog transfer, NP ≥ 0, weight λ·μ = 1.5 × 0.8 (`casmi.pipeline2` + `pubchem.parquet`, 12.3M structures) | (this commit; see PROVENANCE.md) | 0.809 | 0.888 (e180) | **0.225** | Submitted by the user from the notebook page (2026-11-19). Kaggle notebook `nisirsanangbage/casmi26-exp10-pubchem` v1 ran in 737 s with output byte-identical to the local file. Validation: pc_gap 0.134 (sub002 0.014), rare_np_class2 0.380 (0.399), objective 0.383 (0.343). Offline simulation byte-identical (sha256 447907bf…), 345 s, 3.65 GB |
 
 ## Reading sub001 (public LB 0.144)
 
@@ -23,3 +23,17 @@ A simple mixture model, LB ≈ c1·MRR1 + c2c·MRR2, uses MRR1 ≈ 0.85 (sub002 
 That leaves 0.237 − 0.136 ≈ 0.10 from COCONUT-reachable class-2 molecules. With MRR2 ≈ 0.40 (rare_np_class2 validation) that's a share
 c2c ≈ 25%. If the real class-2 ranking is weaker (MRR2 ≈ 0.3), the share is about 34%. So roughly **40–60% of public-LB molecules still score 0**:
 they're PubChem-only class 2 or class 3. Standard error is around ±0.03 per submission, so these shares are rough.
+
+## Reading sub003 (public LB 0.225, −0.012 vs sub002)
+
+sub003 = sub002 + PubChem candidates (exp10: NP ≥ 0, μ = 0.8). The pre-registered validation objective rose by +0.040, but the public LB fell
+by 0.012. With the same mixture model and the measured validation deltas:
+- class 1 (c1 ≈ 0.16, ΔMRR −0.003 to −0.021) → −0.000 to −0.003;
+- COCONUT-reachable class 2 (c2c ≈ 0.25–0.34, ΔMRR −0.019) → about −0.005 to −0.006;
+- so PubChem-only class 2 contributed about −0.012 + 0.008 ≈ **−0.004 (≈ 0 within noise)**.
+At the in-pool MRR seen on pc_gap (≈ 0.34), even a 10% PubChem-only share would have added ≈ +0.03, so the public set holds **few PubChem-only
+class-2 molecules our ranker can place, or the ranker works much worse on them than on pc_gap** (pc_gap is 63% GNPS synthetic analogues and may
+not resemble Enveda's test molecules). The −0.012 itself is within the ±0.03 single-submission noise (the paired noise between two submissions is
+smaller, but per-molecule data aren't available), so the result is "no detectable gain", not a proven loss.
+Implication: the zero-scoring 40–60% of the public set is mostly class 3 or otherwise out of reach of database retrieval. Keep sub002 as the
+primary final selection unless the private split is expected to differ.
