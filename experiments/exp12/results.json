@@ -1,0 +1,459 @@
+{
+  "config": {
+    "experiment": "exp12",
+    "parents": [
+      "exp11",
+      "exp05"
+    ],
+    "title": "Prototype: single-edit candidate generation from spectral neighbours, added to sub002, judged on a test-domain class-3 analogue",
+    "hypothesis": "Generated single-edit analogues of the top-10 spectral neighbours, scored by the same analog transfer as COCONUT, put the answer in the top 25 for a useful share of test-domain class-3 molecules, without costing class 1 or COCONUT class 2 more than 0.03 each.",
+    "generator": "casmi.generate.RULES (26 single-edit reaction rules, both directions where meaningful), applied once at every matching site of each top-10 neighbour; products sanitized, single component, stereo dropped, deduplicated by fast InChIKey14; kept only within 10 ppm of the query's estimated neutral mass; products whose fast key is already a training or COCONUT candidate are dropped",
+    "scoring": "generated candidate score = lambda * mu_g * s2, s2 = analog_wmean over the same 10 neighbours (Morgan r2 2048), lambda = 1.5 (sub002); merged with sub002's training and COCONUT candidates",
+    "grid": {
+      "mu_g": [
+        0.0,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ]
+    },
+    "query_sets": {
+      "np_class1": "splits_v5 np_class1 (class 1, test domain)",
+      "np_class2": "splits_v5 np_class2 (COCONUT-reachable class 2, test domain; every spectrum of the answer removed)",
+      "np_class3": "NEW, test domain: np_class2 molecules and queries, with the answer additionally removed from COCONUT (every COCONUT candidate whose fast key is one of the answer's standard InChIKey14s or whose official key equals the answer). The answer is then in no candidate database, so only generation can reach it.",
+      "checks": "e180_class1, rare_np_class2, exp11 C3 (GNPS-heavy class-3 analogue: pc_gap minus PubChem/COCONUT-reachable) - reported, not used for selection"
+    },
+    "selection_objective": "0.2 * MRR(np_class1) + 0.3 * MRR(np_class2) + 0.5 * MRR(np_class3) (weights from exp11's leaderboard mixture: class 1 ~0.16-0.24, COCONUT class 2 ~0.24-0.33, unreached ~0.43-0.60)",
+    "decision_rule": "Build sub004 only if the selected mu_g beats mu_g = 0 (= sub002) on the objective by more than 2 paired SE, with np_class1 and np_class2 each losing no more than 0.03, AND the gain on np_class3 alone exceeds 2 paired SE. Also reported: generator reachability (answer among the products) on np_class3 and C3.",
+    "matching": "training: scoring key; COCONUT: key cache, else official key for same-composition candidates in the top 25; generated: official key for same-composition products (all, for reachability) ",
+    "deployment_note": "Generation needs RDKit at inference; Kaggle feasibility (bundled wheel or offline precomputation) is assessed only if the rule is met.",
+    "seed": 20261116
+  },
+  "regression_vs_exp10": {
+    "np_class1": true,
+    "e180_class1": true,
+    "np_class2": true,
+    "rare_np_class2": true,
+    "pc_gap": true
+  },
+  "np_class3": {
+    "n": 250,
+    "coconut_candidates_removed": 254,
+    "molecules_with_answer_removed": 241
+  },
+  "generation": {
+    "neighbour_structures": 11483,
+    "products_total": 202753,
+    "products_per_neighbour_median": 12.0
+  },
+  "reachability": {
+    "np_class1": {
+      "answer_generated": 1,
+      "n": 250,
+      "share": 0.004,
+      "candidates_median": 0.0,
+      "candidates_p90": 4.0,
+      "by_rule": {
+        "dehydration": 1
+      }
+    },
+    "e180_class1": {
+      "answer_generated": 0,
+      "n": 500,
+      "share": 0.0,
+      "candidates_median": 0.0,
+      "candidates_p90": 1.1000000000000227,
+      "by_rule": {}
+    },
+    "np_class2": {
+      "answer_generated": 1,
+      "n": 250,
+      "share": 0.004,
+      "candidates_median": 0.0,
+      "candidates_p90": 4.0,
+      "by_rule": {
+        "dehydration": 1
+      }
+    },
+    "rare_np_class2": {
+      "answer_generated": 1,
+      "n": 500,
+      "share": 0.002,
+      "candidates_median": 0.0,
+      "candidates_p90": 6.0,
+      "by_rule": {
+        "dehydration": 1
+      }
+    },
+    "C3": {
+      "answer_generated": 38,
+      "n": 226,
+      "share": 0.1681,
+      "candidates_median": 0.0,
+      "candidates_p90": 4.0,
+      "by_rule": {
+        "C=C reduction": 4,
+        "O-acetylation": 2,
+        "O-deacetylation": 3,
+        "O-demethylation": 3,
+        "O-hexosylation": 3,
+        "O-methylation": 2,
+        "aliphatic dehydroxylation": 5,
+        "chain extension (CH3 to C2H5)": 3,
+        "chain shortening (C2H5 to CH3)": 6,
+        "de-hexosylation": 2,
+        "glycine conjugation": 2,
+        "glycine deconjugation": 3
+      }
+    },
+    "np_class3": {
+      "answer_generated": 44,
+      "n": 250,
+      "share": 0.176,
+      "candidates_median": 0.0,
+      "candidates_p90": 4.0,
+      "by_rule": {
+        "N-methylation": 2,
+        "O-acetylation": 1,
+        "O-deacetylation": 4,
+        "O-demethylation": 2,
+        "O-deoxyhexosylation": 2,
+        "O-hexosylation": 3,
+        "O-methylation": 5,
+        "aliphatic dehydroxylation": 4,
+        "aromatic dehydroxylation": 1,
+        "chain shortening (C2H5 to CH3)": 1,
+        "de-deoxyhexosylation": 1,
+        "de-hexosylation": 9,
+        "de-pentosylation": 6,
+        "dehydration": 3
+      }
+    }
+  },
+  "mu0_equals_sub002_merge": {
+    "np_class1": true,
+    "e180_class1": true,
+    "np_class2": true,
+    "rare_np_class2": true,
+    "C3": true,
+    "np_class3": true
+  },
+  "grid": {
+    "0.0": {
+      "np_class1": {
+        "n": 250,
+        "mrr@25": 0.8300503531556164,
+        "recall@25": 0.956,
+        "diff_vs_sub002": 0.0,
+        "se": 0.0,
+        "n_better": 0,
+        "n_worse": 0
+      },
+      "e180_class1": {
+        "n": 500,
+        "mrr@25": 0.8906823813583404,
+        "recall@25": 0.98,
+        "diff_vs_sub002": 0.0,
+        "se": 0.0,
+        "n_better": 0,
+        "n_worse": 0
+      },
+      "np_class2": {
+        "n": 250,
+        "mrr@25": 0.448070197101772,
+        "recall@25": 0.872,
+        "diff_vs_sub002": 0.0,
+        "se": 0.0,
+        "n_better": 0,
+        "n_worse": 0
+      },
+      "rare_np_class2": {
+        "n": 500,
+        "mrr@25": 0.39876189835665,
+        "recall@25": 0.76,
+        "diff_vs_sub002": 0.0,
+        "se": 0.0,
+        "n_better": 0,
+        "n_worse": 0
+      },
+      "C3": {
+        "n": 226,
+        "mrr@25": 0.0,
+        "recall@25": 0.0,
+        "diff_vs_sub002": 0.0,
+        "se": 0.0,
+        "n_better": 0,
+        "n_worse": 0
+      },
+      "np_class3": {
+        "n": 250,
+        "mrr@25": 0.0,
+        "recall@25": 0.0,
+        "diff_vs_sub002": 0.0,
+        "se": 0.0,
+        "n_better": 0,
+        "n_worse": 0
+      },
+      "objective": 0.30043112976165487,
+      "objective_diff": 0.0,
+      "objective_se_paired": 0.0
+    },
+    "0.4": {
+      "np_class1": {
+        "n": 250,
+        "mrr@25": 0.8300503531556164,
+        "recall@25": 0.956,
+        "diff_vs_sub002": 0.0,
+        "se": 0.0,
+        "n_better": 0,
+        "n_worse": 0
+      },
+      "e180_class1": {
+        "n": 500,
+        "mrr@25": 0.8906754248366013,
+        "recall@25": 0.98,
+        "diff_vs_sub002": -6.956521739130431e-06,
+        "se": 6.95652173913043e-06,
+        "n_better": 0,
+        "n_worse": 1
+      },
+      "np_class2": {
+        "n": 250,
+        "mrr@25": 0.448070197101772,
+        "recall@25": 0.872,
+        "diff_vs_sub002": 0.0,
+        "se": 0.0,
+        "n_better": 0,
+        "n_worse": 0
+      },
+      "rare_np_class2": {
+        "n": 500,
+        "mrr@25": 0.39876189835665,
+        "recall@25": 0.76,
+        "diff_vs_sub002": 0.0,
+        "se": 0.0,
+        "n_better": 0,
+        "n_worse": 0
+      },
+      "C3": {
+        "n": 226,
+        "mrr@25": 0.08068865009130496,
+        "recall@25": 0.1592920353982301,
+        "diff_vs_sub002": 0.08068865009130496,
+        "se": 0.015468388010062917,
+        "n_better": 36,
+        "n_worse": 0
+      },
+      "np_class3": {
+        "n": 250,
+        "mrr@25": 0.016560799840891375,
+        "recall@25": 0.08,
+        "diff_vs_sub002": 0.016560799840891375,
+        "se": 0.006234807476657881,
+        "n_better": 20,
+        "n_worse": 0
+      },
+      "objective": 0.3087115296821006,
+      "objective_diff": 0.008280399920445687,
+      "objective_se_paired": 0.0031174037383289404
+    },
+    "0.6": {
+      "np_class1": {
+        "n": 250,
+        "mrr@25": 0.8299619047619048,
+        "recall@25": 0.956,
+        "diff_vs_sub002": -8.84483937115516e-05,
+        "se": 7.858794652968422e-05,
+        "n_better": 0,
+        "n_worse": 2
+      },
+      "e180_class1": {
+        "n": 500,
+        "mrr@25": 0.8905611391223156,
+        "recall@25": 0.98,
+        "diff_vs_sub002": -0.00012124223602484476,
+        "se": 0.00011448332274739793,
+        "n_better": 0,
+        "n_worse": 2
+      },
+      "np_class2": {
+        "n": 250,
+        "mrr@25": 0.44664162567320054,
+        "recall@25": 0.872,
+        "diff_vs_sub002": -0.0014285714285714286,
+        "se": 0.0014285714285714292,
+        "n_better": 0,
+        "n_worse": 1
+      },
+      "rare_np_class2": {
+        "n": 500,
+        "mrr@25": 0.3987462120821402,
+        "recall@25": 0.76,
+        "diff_vs_sub002": -1.568627450980392e-05,
+        "se": 1.568627450980392e-05,
+        "n_better": 0,
+        "n_worse": 1
+      },
+      "C3": {
+        "n": 226,
+        "mrr@25": 0.11379056047197642,
+        "recall@25": 0.168141592920354,
+        "diff_vs_sub002": 0.11379056047197642,
+        "se": 0.018997356148965323,
+        "n_better": 38,
+        "n_worse": 0
+      },
+      "np_class3": {
+        "n": 250,
+        "mrr@25": 0.03150793176551691,
+        "recall@25": 0.128,
+        "diff_vs_sub002": 0.03150793176551691,
+        "se": 0.008664297409237404,
+        "n_better": 32,
+        "n_worse": 0
+      },
+      "objective": 0.31573883453709956,
+      "objective_diff": 0.015307704775444715,
+      "objective_se_paired": 0.004157664393568909
+    },
+    "0.8": {
+      "np_class1": {
+        "n": 250,
+        "mrr@25": 0.8267833333333333,
+        "recall@25": 0.956,
+        "diff_vs_sub002": -0.0032670198222829803,
+        "se": 0.003002024477249957,
+        "n_better": 0,
+        "n_worse": 6
+      },
+      "e180_class1": {
+        "n": 500,
+        "mrr@25": 0.8886643137254903,
+        "recall@25": 0.98,
+        "diff_vs_sub002": -0.0020180676328502415,
+        "se": 0.001177876919168266,
+        "n_better": 0,
+        "n_worse": 5
+      },
+      "np_class2": {
+        "n": 250,
+        "mrr@25": 0.44651464154621645,
+        "recall@25": 0.872,
+        "diff_vs_sub002": -0.0015555555555555557,
+        "se": 0.0015555555555555561,
+        "n_better": 0,
+        "n_worse": 1
+      },
+      "rare_np_class2": {
+        "n": 500,
+        "mrr@25": 0.39301727736061964,
+        "recall@25": 0.76,
+        "diff_vs_sub002": -0.005744620996030339,
+        "se": 0.002554133867753,
+        "n_better": 0,
+        "n_worse": 13
+      },
+      "C3": {
+        "n": 226,
+        "mrr@25": 0.13805309734513274,
+        "recall@25": 0.168141592920354,
+        "diff_vs_sub002": 0.13805309734513274,
+        "se": 0.021754903919936928,
+        "n_better": 38,
+        "n_worse": 0
+      },
+      "np_class3": {
+        "n": 250,
+        "mrr@25": 0.05626649461649461,
+        "recall@25": 0.164,
+        "diff_vs_sub002": 0.05626649461649461,
+        "se": 0.011569385202318445,
+        "n_better": 41,
+        "n_worse": 0
+      },
+      "objective": 0.3274443064387789,
+      "objective_diff": 0.027013176677124044,
+      "objective_se_paired": 0.005693174227300558
+    },
+    "1.0": {
+      "np_class1": {
+        "n": 250,
+        "mrr@25": 0.8127785714285715,
+        "recall@25": 0.956,
+        "diff_vs_sub002": -0.017271781727044883,
+        "se": 0.00654506067491345,
+        "n_better": 0,
+        "n_worse": 13
+      },
+      "e180_class1": {
+        "n": 500,
+        "mrr@25": 0.8806166946778713,
+        "recall@25": 0.98,
+        "diff_vs_sub002": -0.01006568668046929,
+        "se": 0.0031832840644654844,
+        "n_better": 0,
+        "n_worse": 13
+      },
+      "np_class2": {
+        "n": 250,
+        "mrr@25": 0.43057627634506357,
+        "recall@25": 0.868,
+        "diff_vs_sub002": -0.01749392075670848,
+        "se": 0.0058078574439094435,
+        "n_better": 0,
+        "n_worse": 16
+      },
+      "rare_np_class2": {
+        "n": 500,
+        "mrr@25": 0.3555879378400424,
+        "recall@25": 0.752,
+        "diff_vs_sub002": -0.043173960516607574,
+        "se": 0.006712610894010042,
+        "n_better": 0,
+        "n_worse": 66
+      },
+      "C3": {
+        "n": 226,
+        "mrr@25": 0.14542772861356928,
+        "recall@25": 0.168141592920354,
+        "diff_vs_sub002": 0.14542772861356928,
+        "se": 0.022604503315564232,
+        "n_better": 38,
+        "n_worse": 0
+      },
+      "np_class3": {
+        "n": 250,
+        "mrr@25": 0.11311111111111112,
+        "recall@25": 0.176,
+        "diff_vs_sub002": 0.11311111111111112,
+        "se": 0.018153214420930694,
+        "n_better": 44,
+        "n_worse": 0
+      },
+      "objective": 0.3482841527447889,
+      "objective_diff": 0.04785302298313404,
+      "objective_se_paired": 0.009188318442946873
+    }
+  },
+  "selected_mu_g": 1.0,
+  "decision": {
+    "objective_gain": 0.04785302298313404,
+    "objective_se": 0.009188318442946873,
+    "c1_gain_gt_2se": true,
+    "np_class1_cost": 0.017271781727044883,
+    "np_class2_cost": 0.01749392075670848,
+    "c2_costs_le_0.03": true,
+    "np_class3_gain": 0.11311111111111112,
+    "np_class3_se": 0.018153214420930694,
+    "c3_np_class3_gain_gt_2se": true,
+    "rule_met": true
+  },
+  "runtime_seconds": 1805.2,
+  "peak_memory_mb": 461.6,
+  "versions": {
+    "python": "3.13.7",
+    "rdkit": "2026.03.3",
+    "pyarrow": "26.0.1"
+  }
+}

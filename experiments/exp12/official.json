@@ -1,0 +1,50 @@
+{
+  "mu_g=0.0 np_class1": {
+    "official": 0.8300503531556164,
+    "key_based": 0.8300503531556164
+  },
+  "mu_g=0.0 e180_class1": {
+    "official": 0.8906823813583404,
+    "key_based": 0.8906823813583404
+  },
+  "mu_g=0.0 np_class2": {
+    "official": 0.448070197101772,
+    "key_based": 0.448070197101772
+  },
+  "mu_g=0.0 rare_np_class2": {
+    "official": 0.39876189835665005,
+    "key_based": 0.39876189835665
+  },
+  "mu_g=0.0 C3": {
+    "official": 0.0,
+    "key_based": 0.0
+  },
+  "mu_g=0.0 np_class3": {
+    "official": 0.0,
+    "key_based": 0.0
+  },
+  "mu_g=1.0 np_class1": {
+    "official": 0.8127785714285715,
+    "key_based": 0.8127785714285715
+  },
+  "mu_g=1.0 e180_class1": {
+    "official": 0.8806166946778711,
+    "key_based": 0.8806166946778713
+  },
+  "mu_g=1.0 np_class2": {
+    "official": 0.43057627634506357,
+    "key_based": 0.43057627634506357
+  },
+  "mu_g=1.0 rare_np_class2": {
+    "official": 0.3555879378400424,
+    "key_based": 0.3555879378400424
+  },
+  "mu_g=1.0 C3": {
+    "official": 0.1454277286135693,
+    "key_based": 0.14542772861356928
+  },
+  "mu_g=1.0 np_class3": {
+    "official": 0.11311111111111112,
+    "key_based": 0.11311111111111112
+  }
+}

@@ -1,0 +1,73 @@
+{
+ "mu0_equals_sub002_merge": {
+  "np_class1": true,
+  "e180_class1": true,
+  "np_class2": true,
+  "rare_np_class2": true,
+  "C3": true,
+  "np_class3": true
+ },
+ "np_class3_generated_hits": {
+  "n_generated": 44,
+  "rank1": 21,
+  "rank_le_5": 41,
+  "rank_le_25": 44,
+  "rank_gt_25_or_absent": 0,
+  "pool_size_median_all": 0.0,
+  "pool_size_median_hits": 2.0,
+  "by_rule": {
+   "N-methylation": 2,
+   "O-acetylation": 1,
+   "O-deacetylation": 4,
+   "O-demethylation": 2,
+   "O-deoxyhexosylation": 2,
+   "O-hexosylation": 3,
+   "O-methylation": 5,
+   "aliphatic dehydroxylation": 4,
+   "aromatic dehydroxylation": 1,
+   "chain shortening (C2H5 to CH3)": 1,
+   "de-deoxyhexosylation": 1,
+   "de-hexosylation": 9,
+   "de-pentosylation": 6,
+   "dehydration": 3
+  }
+ },
+ "C3_generated_hits": {
+  "n_generated": 38,
+  "rank1": 29,
+  "rank_le_5": 38,
+  "rank_le_25": 38,
+  "rank_gt_25_or_absent": 0,
+  "pool_size_median_all": 0.0,
+  "pool_size_median_hits": 2.0,
+  "by_rule": {
+   "C=C reduction": 4,
+   "O-acetylation": 2,
+   "O-deacetylation": 3,
+   "O-demethylation": 3,
+   "O-hexosylation": 3,
+   "O-methylation": 2,
+   "aliphatic dehydroxylation": 5,
+   "chain extension (CH3 to C2H5)": 3,
+   "chain shortening (C2H5 to CH3)": 6,
+   "de-hexosylation": 2,
+   "glycine conjugation": 2,
+   "glycine deconjugation": 3
+  }
+ },
+ "rare_np_class2_losses": {
+  "n_worse": 66,
+  "n_better": 0,
+  "loss_from_rank1_drops": 27
+ },
+ "np_class2_losses": {
+  "n_worse": 16,
+  "n_better": 0,
+  "loss_from_rank1_drops": 4
+ },
+ "np_class1_losses": {
+  "n_worse": 13,
+  "n_better": 0,
+  "loss_from_rank1_drops": 5
+ }
+}

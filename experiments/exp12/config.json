@@ -1,0 +1,20 @@
+{
+  "experiment": "exp12",
+  "parents": ["exp11", "exp05"],
+  "title": "Prototype: single-edit candidate generation from spectral neighbours, added to sub002, judged on a test-domain class-3 analogue",
+  "hypothesis": "Generated single-edit analogues of the top-10 spectral neighbours, scored by the same analog transfer as COCONUT, put the answer in the top 25 for a useful share of test-domain class-3 molecules, without costing class 1 or COCONUT class 2 more than 0.03 each.",
+  "generator": "casmi.generate.RULES (26 single-edit reaction rules, both directions where meaningful), applied once at every matching site of each top-10 neighbour; products sanitized, single component, stereo dropped, deduplicated by fast InChIKey14; kept only within 10 ppm of the query's estimated neutral mass; products whose fast key is already a training or COCONUT candidate are dropped",
+  "scoring": "generated candidate score = lambda * mu_g * s2, s2 = analog_wmean over the same 10 neighbours (Morgan r2 2048), lambda = 1.5 (sub002); merged with sub002's training and COCONUT candidates",
+  "grid": {"mu_g": [0.0, 0.4, 0.6, 0.8, 1.0]},
+  "query_sets": {
+    "np_class1": "splits_v5 np_class1 (class 1, test domain)",
+    "np_class2": "splits_v5 np_class2 (COCONUT-reachable class 2, test domain; every spectrum of the answer removed)",
+    "np_class3": "NEW, test domain: np_class2 molecules and queries, with the answer additionally removed from COCONUT (every COCONUT candidate whose fast key is one of the answer's standard InChIKey14s or whose official key equals the answer). The answer is then in no candidate database, so only generation can reach it.",
+    "checks": "e180_class1, rare_np_class2, exp11 C3 (GNPS-heavy class-3 analogue: pc_gap minus PubChem/COCONUT-reachable) - reported, not used for selection"
+  },
+  "selection_objective": "0.2 * MRR(np_class1) + 0.3 * MRR(np_class2) + 0.5 * MRR(np_class3) (weights from exp11's leaderboard mixture: class 1 ~0.16-0.24, COCONUT class 2 ~0.24-0.33, unreached ~0.43-0.60)",
+  "decision_rule": "Build sub004 only if the selected mu_g beats mu_g = 0 (= sub002) on the objective by more than 2 paired SE, with np_class1 and np_class2 each losing no more than 0.03, AND the gain on np_class3 alone exceeds 2 paired SE. Also reported: generator reachability (answer among the products) on np_class3 and C3.",
+  "matching": "training: scoring key; COCONUT: key cache, else official key for same-composition candidates in the top 25; generated: official key for same-composition products (all, for reachability) ",
+  "deployment_note": "Generation needs RDKit at inference; Kaggle feasibility (bundled wheel or offline precomputation) is assessed only if the rule is met.",
+  "seed": 20261116
+}
