@@ -1,0 +1,24 @@
+{
+  "experiment": "exp16",
+  "parents": ["exp15"],
+  "title": "Neighbour-independent reranking of database candidates with an in-silico fragmentation score, judged at low structural proximity",
+  "hypothesis": "Adding a MetFrag-style fragment-explanation score to sub002's candidate score moves the answer up among the ~46 COCONUT + training candidates when no close training relative exists (exp15 P050: answer in the COCONUT window 96%, MRR 0.268), without costing class 1.",
+  "fragment_score": "casmi.fragments: fragments from cutting 1 acyclic bond, or 2 bonds (two acyclic, or two in the same smallest ring), at most 3000 two-cut pairs in fixed order; atoms carry their hydrogens; fragment ions M + k*m_H + m_proton (positive) / - m_proton (negative), k in -2..+2; peak matched within 0.01 Da; score = sqrt-intensity-weighted share of explained peaks of the cleaned query spectrum (pipeline2 cleaning: rel. intensity >= 0.01, <= 50 peaks, peaks within 1.6 Da of the precursor removed); per candidate, mean over the molecule's spectra. Computed for the candidate pools only (deployment precomputation deferred until the rule is met).",
+  "rules": {
+    "R0": "sub002 (baseline): training candidates s1, COCONUT candidates lambda*s2, lambda 1.5",
+    "RANK_a": "a * pct(sub002 score) + (1 - a) * pct(fragment score), pct = within-molecule rank percentile; a in {0.25, 0.5, 0.75}",
+    "LIN_b": "sub002 score + b * fragment score; b in {0.5, 1.0, 2.0}",
+    "ordering": "descending combined score, then |ppm|, then sha1 hash (as pipeline2.merge); top 25, padded with nearest-mass training structures as merge"
+  },
+  "tuning_set": "T: 300 molecules, not in any splits_v5 query set and not in exp15 populations; NP score >= 1; mass 157-1159 Da; at least one non-timsTOF test-adduct spectrum with |precursor error| <= 20 ppm from a non-Enveda library; answer in COCONUT (a standard InChIKey14 of the molecule equals a COCONUT fast key); sampled by sha1(seed:exp16_tune:key); up to 16 queries per molecule by sha1(seed:exp16_tune_rows:row_id). Reference: P050 masking as exp15 (the molecules and every training key with Tanimoto >= 0.5 to any of them removed). Class variant C2.",
+  "selection": "the rule with the highest MRR@25 on T (R0 included; if R0 is best, the result is null and no rule is evaluated further as a candidate)",
+  "evaluation_frozen": {
+    "primary": "exp15 population A at P050, class C2 (250 Enveda NP examples, timsTOF)",
+    "secondary": "exp15 population A at P070 and P100, C2",
+    "guards": "np_class1 and e180_class1 (splits_v5, exp12 scored caches): class-1 cost",
+    "report_only": "exp15 population B C2 (answers almost never in COCONUT)"
+  },
+  "decision_rule": "Adopt for a submission candidate only if, for the selected rule: gain on A/P050/C2 > 2 paired SE, gain on A/P070/C2 >= 0, and np_class1 and e180_class1 each lose <= 0.01. Leaderboard not used.",
+  "matching": "training candidates by scoring key; COCONUT by key cache, else the official key for same-composition top-25 candidates",
+  "seed": 20261116
+}

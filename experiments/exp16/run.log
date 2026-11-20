@@ -1,0 +1,21 @@
+[    7.1s] tuning set: {'molecules': 300, 'query_spectra': 2906, 'eligible_pool': 9720}  (peak 1240 MB)
+[  384.2s] tuning mask: {'excluded_keys': 12831, 'exclusion_sha256': '4274a7eec89768b5febc709380488bd9195944f2948368d8c5ba53de2eded23a', 'nearest_relative_max': 0.49624061584472656}  (peak 1240 MB)
+    T [    5.4s] train metadata: 2,539,608 spectra; candidate pool 261,364 structures
+    T [   37.8s] reference spectra: 34,437 class-1, 681,597 neighbour-index (704,442 distinct)
+    T [  336.0s] loaded peaks (34,437 class-1, 681,597 index)
+    T [  382.7s] neighbour index: 483,455 positive / 198,142 negative spectra
+    T [  494.5s] scored 300 molecules
+[  952.2s] sets: {"T_P050": 300, "A_P050": 250, "A_P070": 250, "A_P100": 250, "B_P050": 217, "np_class1": 250, "e180_class1": 500}  (peak 2688 MB)
+[ 1055.2s] fragmenting 114,156 candidate structures  (peak 2899 MB)
+[ 1207.8s] fragments: {'structures': 114156, 'empty': 0, 'median_fragments': 77.0}  (peak 2899 MB)
+[ 1319.8s] R0 == merge: {"T_P050": true, "A_P050": true, "A_P070": true, "A_P100": true, "B_P050": true, "np_class1": true, "e180_class1": true}  (peak 2899 MB)
+[ 1426.2s] official keys for 4,431 same-composition top-25 candidates  (peak 2899 MB)
+[ 1426.3s] T_P050: {"R0": 0.252, "RANK_0.25": 0.2948, "RANK_0.5": 0.2959, "RANK_0.75": 0.2721, "LIN_0.5": 0.2888, "LIN_1.0": 0.2806, "LIN_2.0": 0.2738}  (peak 2899 MB)
+[ 1426.3s] A_P050: {"R0": 0.2676, "RANK_0.25": 0.3376, "RANK_0.5": 0.3316, "RANK_0.75": 0.3158, "LIN_0.5": 0.3382, "LIN_1.0": 0.3299, "LIN_2.0": 0.3178}  (peak 2899 MB)
+[ 1426.3s] A_P070: {"R0": 0.3701, "RANK_0.25": 0.3611, "RANK_0.5": 0.4006, "RANK_0.75": 0.3977, "LIN_0.5": 0.409, "LIN_1.0": 0.3917, "LIN_2.0": 0.3558}  (peak 2899 MB)
+[ 1426.3s] A_P100: {"R0": 0.4481, "RANK_0.25": 0.3636, "RANK_0.5": 0.4228, "RANK_0.75": 0.455, "LIN_0.5": 0.475, "LIN_1.0": 0.4615, "LIN_2.0": 0.4016}  (peak 2899 MB)
+[ 1426.3s] B_P050: {"R0": 0.0, "RANK_0.25": 0.0006, "RANK_0.5": 0.0007, "RANK_0.75": 0.0004, "LIN_0.5": 0.0007, "LIN_1.0": 0.0007, "LIN_2.0": 0.0004}  (peak 2899 MB)
+[ 1426.3s] np_class1: {"R0": 0.8301, "RANK_0.25": 0.4516, "RANK_0.5": 0.582, "RANK_0.75": 0.6895, "LIN_0.5": 0.8234, "LIN_1.0": 0.7853, "LIN_2.0": 0.6768}  (peak 2899 MB)
+[ 1426.3s] e180_class1: {"R0": 0.8907, "RANK_0.25": 0.7728, "RANK_0.5": 0.8162, "RANK_0.75": 0.862, "LIN_0.5": 0.9038, "LIN_1.0": 0.9006, "LIN_2.0": 0.8877}  (peak 2899 MB)
+[ 1426.3s] selected RANK_0.5; decision {"A_P050_gain": 0.064, "A_P050_se": 0.0169, "c1_A_P050_gain_gt_2se": true, "A_P070_gain": 0.0305, "c2_A_P070_gain_ge_0": true, "np_class1_cost": 0.248, "e180_class1_cost": 0.0744, "c3_class1_costs_le_0.01": false, "rule_met": false}  (peak 2899 MB)
+[ 1426.3s] done  (peak 2899 MB)
