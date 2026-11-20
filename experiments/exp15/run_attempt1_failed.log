@@ -1,0 +1,63 @@
+[    9.5s] populations {"A_np": {"molecules": 250, "query_spectra": 1183}, "B_e180": {"molecules": 217, "query_spectra": 1009, "np_bins": {"0": {"pool": 172110, "taken": 50}, "1": {"pool": 4901, "taken": 50}, "2": {"pool": 588, "taken": 50}, "3": {"pool": 89, "taken": 50}, "4": {"pool": 15, "taken": 15}, "5": {"pool": 2, "taken": 2}, "6": {"pool": 0, "taken": 0}, "7": {"pool": 0, "taken": 0}, "8": {"pool": 0, "taken": 0}, "9": {"pool": 0, "taken": 0}}, "eligible_pool": 177705}}  (peak 978 MB)
+[  283.7s] proximity done  (peak 978 MB)
+    A_np/P100 [    2.9s] train metadata: 2,539,608 spectra; candidate pool 273,945 structures
+    A_np/P100 [   32.0s] reference spectra: 44,943 class-1, 706,080 neighbour-index (736,932 distinct)
+    A_np/P100 [  155.8s] loaded peaks (44,943 class-1, 706,080 index)
+    A_np/P100 [  163.8s] neighbour index: 496,869 positive / 209,211 negative spectra
+    A_np/P100 [  217.4s] scored 250 molecules
+[  503.9s] A_np/P100: {"excluded_keys": 250, "molecules_scored": 250, "molecules_expected": 250, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "nearest_relative_max": 1.0, "nearest_relative_quartiles": [0.689, 0.78, 0.846]}  (peak 2157 MB)
+    A_np/P070 [    2.9s] train metadata: 2,539,608 spectra; candidate pool 272,398 structures
+    A_np/P070 [   30.9s] reference spectra: 42,293 class-1, 702,255 neighbour-index (730,907 distinct)
+    A_np/P070 [  151.7s] loaded peaks (42,293 class-1, 702,255 index)
+    A_np/P070 [  160.1s] neighbour index: 494,650 positive / 207,605 negative spectra
+    A_np/P070 [  213.4s] scored 250 molecules
+[  718.4s] A_np/P070: {"excluded_keys": 1797, "molecules_scored": 250, "molecules_expected": 250, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "nearest_relative_max": 0.7457627118644068, "nearest_relative_quartiles": [0.612, 0.662, 0.688]}  (peak 2157 MB)
+    A_np/P050 [    2.9s] train metadata: 2,539,608 spectra; candidate pool 267,974 structures
+    A_np/P050 [   30.4s] reference spectra: 37,961 class-1, 691,521 neighbour-index (716,685 distinct)
+    A_np/P050 [  152.0s] loaded peaks (37,961 class-1, 691,521 index)
+    A_np/P050 [  160.5s] neighbour index: 487,919 positive / 203,602 negative spectra
+    A_np/P050 [  212.2s] scored 250 molecules
+[  931.7s] A_np/P050: {"excluded_keys": 6221, "molecules_scored": 250, "molecules_expected": 250, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "nearest_relative_max": 0.7457627118644068, "nearest_relative_quartiles": [0.455, 0.484, 0.49]}  (peak 2157 MB)
+    B_e180/P100 [    3.2s] train metadata: 2,539,608 spectra; candidate pool 273,978 structures
+    B_e180/P100 [   33.4s] reference spectra: 90,434 class-1, 706,390 neighbour-index (764,056 distinct)
+    B_e180/P100 [  161.9s] loaded peaks (90,434 class-1, 706,390 index)
+    B_e180/P100 [  170.9s] neighbour index: 496,949 positive / 209,441 negative spectra
+    B_e180/P100 [  242.5s] scored 217 molecules
+[ 1192.8s] B_e180/P100: {"excluded_keys": 217, "molecules_scored": 217, "molecules_expected": 217, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "nearest_relative_max": 1.0, "nearest_relative_quartiles": [0.529, 0.592, 0.677]}  (peak 2503 MB)
+    B_e180/P070 [    3.3s] train metadata: 2,539,608 spectra; candidate pool 273,915 structures
+    B_e180/P070 [   33.5s] reference spectra: 90,376 class-1, 706,218 neighbour-index (763,848 distinct)
+    B_e180/P070 [  162.6s] loaded peaks (90,376 class-1, 706,218 index)
+    B_e180/P070 [  171.6s] neighbour index: 496,831 positive / 209,387 negative spectra
+    B_e180/P070 [  242.3s] scored 217 molecules
+[ 1436.5s] B_e180/P070: {"excluded_keys": 280, "molecules_scored": 217, "molecules_expected": 217, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "nearest_relative_max": 0.6981132075471698, "nearest_relative_quartiles": [0.525, 0.569, 0.636]}  (peak 2503 MB)
+    B_e180/P050 [    3.0s] train metadata: 2,539,608 spectra; candidate pool 272,507 structures
+    B_e180/P050 [   33.0s] reference spectra: 88,994 class-1, 702,369 neighbour-index (759,098 distinct)
+    B_e180/P050 [  161.4s] loaded peaks (88,994 class-1, 702,369 index)
+    B_e180/P050 [  170.2s] neighbour index: 494,139 positive / 208,230 negative spectra
+    B_e180/P050 [  239.5s] scored 217 molecules
+[ 1677.2s] B_e180/P050: {"excluded_keys": 1688, "molecules_scored": 217, "molecules_expected": 217, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "nearest_relative_max": 0.4931506849315068, "nearest_relative_quartiles": [0.464, 0.485, 0.492]}  (peak 2503 MB)
+[ 2186.0s] A_np/P100: official keys for 154,543 same-composition DB candidates  (peak 2571 MB)
+Traceback (most recent call last):
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\experiments\exp15\run.py", line 314, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\experiments\exp15\run.py", line 211, in main
+    okeys.update(zip(same, pool.map(_official, same, chunksize=8)))
+                           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\pool.py", line 774, in get
+    raise self._value
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\pool.py", line 540, in _handle_tasks
+    put(task)
+    ~~~^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\connection.py", line 289, in _send_bytes
+    ov, err = _winapi.WriteFile(self._handle, buf, overlapped=True)
+              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 1450] Insufficient system resources exist to complete the requested service
+Exception ignored in: <_io.BytesIO object at 0x00000159EAF79C10>
+BufferError: Existing exports of data: object cannot be re-sized

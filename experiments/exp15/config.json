@@ -1,0 +1,28 @@
+{
+  "experiment": "exp15",
+  "parents": ["exp14"],
+  "title": "Proximity-stratified timsTOF validation: re-evaluate sub001-sub004 when the answer's close structural relatives are held out of the training reference",
+  "populations": {
+    "A_np": "all 250 enveda-np-examples molecules (test-domain chemistry). Queries: their timsTOF test-adduct spectra (the np_class1 query rows).",
+    "B_e180": "enveda-180 molecules with >= 1 timsTOF test-adduct spectrum, mass 157-1159 Da, not in any splits_v5 query set. Sampled up to 50 per np_class1 NP-score decile bin (edges from splits_v5 pc_gap sampling) by sha1(seed:fh_e180:key). The top bins are empty or nearly so (drug-like library: 32 molecules with NP >= 1, none >= 2), so the sample is NP-matched only where possible; shortfalls are recorded. Queries: up to 16 of their enveda-180 timsTOF test-adduct spectra by sha1(row_id) order."
+  },
+  "proximity_variants": {
+    "P100": "only the answer molecule is removed from the reference (its own spectra and structure); close relatives stay",
+    "P070": "the answer and every training structure key with Morgan r2 2048 Tanimoto >= 0.7 to it are removed from the reference",
+    "P050": "the answer and every training structure key with Tanimoto >= 0.5 to it are removed"
+  },
+  "exclusion_rule": "Direct neighbourhood, not transitive single-linkage families (chaining at 0.5 over 274k structures would merge most of the library). This guarantees that no remaining training structure has Tanimoto >= t to the answer. One reference mask per population x variant = union over that population's answers (conservative: a relative of one answer is removed for all queries of the set). Tanimoto is the maximum over all structure_map rows of the answer key and of each candidate key.",
+  "class_variants": {
+    "C2": "the answer stays in the candidate databases (COCONUT for sub002-sub004, PubChem NP >= 0 for sub003)",
+    "C3": "the answer is removed from COCONUT and PubChem candidate pools: every candidate whose fast key is one of the answer's standard InChIKey14s or whose official key equals the answer (official key computed for every same-composition window candidate). Generated candidates are NOT filtered: producing the answer is what generation is for."
+  },
+  "systems": "sub001 (training candidates only), sub002, sub003 (+PubChem tau 0, mu 0.8), sub004 (+generated, mu_g 1.0), all exactly as deployed; no weights tuned",
+  "leakage_checks": "for every set: no excluded key among any query's top-10 neighbours, generation parents, or training candidates; C3 baseline (sub002) MRR exactly 0; achieved nearest-relative Tanimoto of every answer after masking reported (must be < t for P070/P050)",
+  "predictions_written_before_scoring": {
+    "H_prox": "On C3, the gains of sub003 and sub004 over sub002 shrink as proximity drops: at P050 each gain is < 0.02 MRR; at P100 they are near exp14's np_class3 values (0.14 / 0.11) for population A.",
+    "H_class2": "On C2, sub002's COCONUT ranking (analog transfer) also degrades with proximity (P050 < P070 < P100) for population A.",
+    "H_class1_free": "sub001 is 0 on every set (no training spectrum of the answer remains)."
+  },
+  "leaderboard_use": "None for design or selection. After results, the four public LB scores may be compared against predictions computed from these strata under explicitly stated proximity profiles, as a post-hoc consistency check only.",
+  "seed": 20261116
+}

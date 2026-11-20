@@ -1,0 +1,491 @@
+[   10.3s] populations {"A_np": {"molecules": 250, "query_spectra": 1183}, "B_e180": {"molecules": 217, "query_spectra": 1009, "np_bins": {"0": {"pool": 172110, "taken": 50}, "1": {"pool": 4901, "taken": 50}, "2": {"pool": 588, "taken": 50}, "3": {"pool": 89, "taken": 50}, "4": {"pool": 15, "taken": 15}, "5": {"pool": 2, "taken": 2}, "6": {"pool": 0, "taken": 0}, "7": {"pool": 0, "taken": 0}, "8": {"pool": 0, "taken": 0}, "9": {"pool": 0, "taken": 0}}, "eligible_pool": 177705}}  (peak 969 MB)
+[   12.0s] proximity done  (peak 969 MB)
+[   13.4s] A_np/P100: {"excluded_keys": 250, "exclusion_set_sha256": "6da0773f7b56a9b5cf0299f1a50518fcaf5d5c7a217d261b204866c7aabbac26", "molecules_scored": 250, "molecules_expected": 250, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "nearest_relative_max": 1.0, "nearest_relative_quartiles": [0.689, 0.78, 0.846]}  (peak 969 MB)
+[   13.5s] A_np/P070: {"excluded_keys": 2027, "exclusion_set_sha256": "25fb308adca3b9f12e1db7996b7a21d9e9d5df6292ff856f04a719add96275a4", "molecules_scored": 250, "molecules_expected": 250, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "nearest_relative_max": 0.6987951807228916, "nearest_relative_quartiles": [0.612, 0.662, 0.688]}  (peak 969 MB)
+[   13.5s] A_np/P050: {"excluded_keys": 10681, "exclusion_set_sha256": "6230ed2f5abd514efcf7f1b32c31da09cea16378d4232a900d96a82bd291caeb", "molecules_scored": 250, "molecules_expected": 250, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "nearest_relative_max": 0.49557522123893805, "nearest_relative_quartiles": [0.455, 0.484, 0.49]}  (peak 969 MB)
+[   13.7s] B_e180/P100: {"excluded_keys": 217, "exclusion_set_sha256": "b29f781b5361121854fb7a9980ffc45201223bb64a76afed2e693382673d4e49", "molecules_scored": 217, "molecules_expected": 217, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "nearest_relative_max": 1.0, "nearest_relative_quartiles": [0.529, 0.592, 0.677]}  (peak 969 MB)
+    B_e180/P070 [    3.8s] train metadata: 2,539,608 spectra; candidate pool 273,915 structures
+    B_e180/P070 [   38.2s] reference spectra: 90,376 class-1, 706,218 neighbour-index (763,848 distinct)
+    B_e180/P070 [  213.1s] loaded peaks (90,376 class-1, 706,218 index)
+    B_e180/P070 [  228.7s] neighbour index: 496,831 positive / 209,387 negative spectra
+    B_e180/P070 [  316.6s] scored 217 molecules
+[  359.9s] B_e180/P070: {"excluded_keys": 280, "exclusion_set_sha256": "7d0281664837751f8e4edde09778e4f31c5f165f7d2ad080ebf2d2c2a2f05e92", "molecules_scored": 217, "molecules_expected": 217, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "nearest_relative_max": 0.6981132075471698, "nearest_relative_quartiles": [0.525, 0.569, 0.636]}  (peak 3116 MB)
+[  360.0s] B_e180/P050: cached scores were built with a different exclusion set; rescoring  (peak 3116 MB)
+    B_e180/P050 [    3.4s] train metadata: 2,539,608 spectra; candidate pool 272,507 structures
+    B_e180/P050 [   34.3s] reference spectra: 88,994 class-1, 702,369 neighbour-index (759,098 distinct)
+    B_e180/P050 [  180.9s] loaded peaks (88,994 class-1, 702,369 index)
+    B_e180/P050 [  198.0s] neighbour index: 494,139 positive / 208,230 negative spectra
+    B_e180/P050 [  314.4s] scored 217 molecules
+[  677.0s] B_e180/P050: {"excluded_keys": 1688, "exclusion_set_sha256": "95f7d00c89f041a9d6496d066420422e1af6aed4a5dd94f5853ca097085cb9ca", "molecules_scored": 217, "molecules_expected": 217, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "nearest_relative_max": 0.4931506849315068, "nearest_relative_quartiles": [0.464, 0.485, 0.492]}  (peak 3570 MB)
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 reOpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 1OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error:OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed afteOpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+[ 1102.3s] A_np/P100: class variants (official keys for 0 COCONUT same-composition candidates)  (peak 3570 MB)
+OpeOpenBLOOpenBLAnOpenBLAAS error: Memory allocation stiSOpenBLAS eBLASprlr o ererrorl:en Memo: M failed afteSBLAS eremor y rror: ry aerrallocation stil1ll Memory allr0 retries, givirorloco ocng ufailed after 10 retriear:patio .s: Mn
+,OMemory allocation still  penBLAS error: Memory allocattfaiileion dgiviemonor sy allocation still failed afng up. sst il
+l attfter 10 retries, giving up.
+failed after 10er 10 retries, giving up.
+ill f ailed after 10retries,  retrgiviing upes.
+, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS errorOpe: MemornBLAS erroy allocation still fr: Memory alailedlocatio after 10 retries, gin svitill failed after 10 retring up.
+es, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OOpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+[ 1163.5s] A_np/P070: class variants (official keys for 0 COCONUT same-composition candidates)  (peak 3570 MB)
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, givinOpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving u[ 1181.7s] A_np/P050: class variants (official keys for 0 COCONUT same-composition candidates)  (peak 3570 MB)
+OpenBOpenBLLAS error: Memory aAS lelocrror: Memory allocaattioion stiln still failed afterl fai l10 ed after 10 retries, retries,gi gvingiving  up.
+up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory aOpenBLllAS ocation stierror: Memory alloll catifailon still faeiled after d 10 rafter 10 retries, giving up.
+etries, giving up.OpenB
+LAOpenBLAS error:S err Meormory allocation still : Mfailed aftemoer 10 retrriesy, giv allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocaOpention still failed afteBLAS error:r 10 retries, giving up.
+ MemOpenory allocation still failed after 10 retries, giving up.
+BLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 rOpeetnBLAS error: Memory allocation stilries, giving up.
+l failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giOvipeng nBLAS error: Memory aup.
+lOpenBLAS error: Memory locatiallocation still fon stiailed after 10ll f retrailed afies, giving up.ter
+ 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpeOpenBLAS error: Memory anBLAS llocaterror: Memoiry allocationon still failed after 10 retries, giving up.
+ still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still faileOpenBLAS erOpenBLAS error: Memory allocation still failed after 10 rror: Memoetries, givingry allocation still failed after  up.
+10 retriesOpenBLAS error: Memory allocation still failed after 10 , givretrieing up.
+sOpenBLAS error: Memor, giving up.
+yOpenBLAS error: Memory allocation sti lallocation still failed after 10 retries, giving up.
+OOOpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+penBLAS error: Memory allocation still failed after 10 retries, giving up.
+OOpenBLAS error: penBLAS error: Memory alloMemory aclloation still failedcation still fail after 1ed0 retries, gi after 10 retriving es, gup.
+ivOpenBing upLAS error:.
+ MemOpenBLAS erroryor: Memory  alallocation stillocatl faioiln still faied after led after 10 ret10 reriest, giving up.
+ries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OOpenBLASpenBLAS error: Memory all erocation still failed after 10 retries, giving up.
+ror: MeOpenBLAS error: morMemory allocation still faiy alloled after 10 retries, giving up.
+catiOpenBLAS error: Memory allocaon sttion still fill failed after 10ailed after 10 retries, givi retries, giving up.
+ng upOpenBLAS error: Memory allocation still fail.
+eOpend after 10 retries, giving up.
+BLAS errorOpen: MBLAemory allocation stS error: Memorilly al failed alfter 10 retries, giving up.
+ocation still failed after 10 retries, giving OpenBLAS error:up.
+ Memory aOpenllocaBLAS ertion stillro far:iled af Meter 10 retries, givimory allong upcation st.
+ill failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory alloOOpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+penBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+Traceback (most recent call last):
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=228, pipe_handle=2176)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 259, in _get_code_from_file
+MemoryError
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS OpenBLAS error: Memory alloerror: Memocry allocation still failed after 10 retries, giving up.ation stil
+l failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation [ 1225.4s] B_e180/P100: class variants (official keys for 1,415 COCONUT same-composition candidates)  (peak 3570 MB)
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=228, pipe_handle=2308)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=228, pipe_handle=2288)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=228, pipe_handle=2340)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 88, in _run_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\experiments\exp15\run.py", line 23, in <module>
+    import pyarrow as pa
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\experiments\exp15\run.py", line 23, in <module>
+    import pyarrow as pa
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\experiments\exp15\run.py", line 23, in <module>
+    import pyarrow as pa
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\.venv\Lib\site-packages\pyarrow\__init__.py", line 71, in <module>
+    from pyarrow.lib import (BuildInfo, CppBuildInfo, RuntimeInfo, set_timezone_db_path,
+    ...<3 lines>...
+                             io_thread_count, is_opentelemetry_enabled, set_io_thread_count)
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\.venv\Lib\site-packages\pyarrow\__init__.py", line 71, in <module>
+    from pyarrow.lib import (BuildInfo, CppBuildInfo, RuntimeInfo, set_timezone_db_path,
+    ...<3 lines>...
+                             io_thread_count, is_opentelemetry_enabled, set_io_thread_count)
+ImportError: DLL load failed while importing lib: The paging file is too small for this operation to complete.
+ImportError: DLL load failed while importing lib: The paging file is too small for this operation to complete.
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\.venv\Lib\site-packages\pyarrow\__init__.py", line 71, in <module>
+    from pyarrow.lib import (BuildInfo, CppBuildInfo, RuntimeInfo, set_timezone_db_path,
+    ...<3 lines>...
+                             io_thread_count, is_opentelemetry_enabled, set_io_thread_count)
+ImportError: DLL load failed while importing lib: The paging file is too small for this operation to complete.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=228, pipe_handle=2448)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=228, pipe_handle=2312)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=228, pipe_handle=2460)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 88, in _run_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "<frozen runpy>", line 287, in run_path
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\experiments\exp15\run.py", line 23, in <module>
+    import pyarrow as pa
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\experiments\exp15\run.py", line 23, in <module>
+    import pyarrow as pa
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\.venv\Lib\site-packages\pyarrow\__init__.py", line 71, in <module>
+    from pyarrow.lib import (BuildInfo, CppBuildInfo, RuntimeInfo, set_timezone_db_path,
+    ...<3 lines>...
+                             io_thread_count, is_opentelemetry_enabled, set_io_thread_count)
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\.venv\Lib\site-packages\pyarrow\__init__.py", line 71, in <module>
+    from pyarrow.lib import (BuildInfo, CppBuildInfo, RuntimeInfo, set_timezone_db_path,
+    ...<3 lines>...
+                             io_thread_count, is_opentelemetry_enabled, set_io_thread_count)
+  File "<frozen runpy>", line 88, in _run_code
+ImportError: DLL load failed while importing lib: The paging file is too small for this operation to complete.
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\experiments\exp15\run.py", line 23, in <module>
+    import pyarrow as pa
+ImportError: DLL load failed while importing lib: The paging file is too small for this operation to complete.
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\.venv\Lib\site-packages\pyarrow\__init__.py", line 71, in <module>
+    from pyarrow.lib import (BuildInfo, CppBuildInfo, RuntimeInfo, set_timezone_db_path,
+    ...<3 lines>...
+                             io_thread_count, is_opentelemetry_enabled, set_io_thread_count)
+ImportError: DLL load failed while importing lib: The paging file is too small for this operation to complete.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=228, pipe_handle=1892)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\experiments\exp15\run.py", line 23, in <module>
+    import pyarrow as pa
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\.venv\Lib\site-packages\pyarrow\__init__.py", line 71, in <module>
+    from pyarrow.lib import (BuildInfo, CppBuildInfo, RuntimeInfo, set_timezone_db_path,
+    ...<3 lines>...
+                             io_thread_count, is_opentelemetry_enabled, set_io_thread_count)
+ImportError: DLL load failed while importing lib: The paging file is too small for this operation to complete.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=228, pipe_handle=2452)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\experiments\exp15\run.py", line 23, in <module>
+    import pyarrow as pa
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\.venv\Lib\site-packages\pyarrow\__init__.py", line 71, in <module>
+    from pyarrow.lib import (BuildInfo, CppBuildInfo, RuntimeInfo, set_timezone_db_path,
+    ...<3 lines>...
+                             io_thread_count, is_opentelemetry_enabled, set_io_thread_count)
+ImportError: DLL load failed while importing lib: The paging file is too small for this operation to complete.
+[ 1251.9s] B_e180/P070: class variants (official keys for 1 COCONUT same-composition candidates)  (peak 3570 MB)
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+Traceback (most recent call last):
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\.venv\Lib\site-packages\numpy\_core\__init__.py", line 24, in <module>
+    from . import multiarray
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\.venv\Lib\site-packages\numpy\_core\multiarray.py", line 11, in <module>
+    from . import _multiarray_umath, overrides
+ImportError: DLL load failed while importing _multiarray_umath: The paging file is too small for this operation to complete.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=228, pipe_handle=2284)
+                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                                  run_name="__mp_main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\experiments\exp15\run.py", line 22, in <module>
+    import numpy as np
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\.venv\Lib\site-packages\numpy\__init__.py", line 122, in <module>
+    from numpy.__config__ import show_config
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\.venv\Lib\site-packages\numpy\__config__.py", line 4, in <module>
+    from numpy._core._multiarray_umath import (
+    ...<3 lines>...
+    )
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\.venv\Lib\site-packages\numpy\_core\__init__.py", line 85, in <module>
+    raise ImportError(msg) from exc
+ImportError: 
+
+IMPORTANT: PLEASE READ THIS FOR ADVICE ON HOW TO SOLVE THIS ISSUE!
+
+Importing the numpy C-extensions failed. This error can happen for
+many reasons, often due to issues with your setup or how NumPy was
+installed.
+
+We have compiled some common reasons and troubleshooting tips at:
+
+    https://numpy.org/devdocs/user/troubleshooting-importerror.html
+
+Please note and check the following:
+
+  * The Python version is: Python 3.13 from "C:\Users\BIT\Documents\casmi26-novelty-study\.venv\Scripts\python.exe"
+  * The NumPy version is: "2.5.4"
+
+and make sure that they are the versions you expect.
+
+Please carefully study the information and documentation linked above.
+This is unlikely to be a NumPy issue but will be caused by a bad install
+or environment on your machine.
+
+Original error was: DLL load failed while importing _multiarray_umath: The paging file is too small for this operation to complete.
+
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\experiments\exp15\run.py", line 44, in _comp
+    from casmi.identity import heavy_atom_composition
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\experiments\exp15\..\..\src\casmi\identity.py", line 19, in <module>
+    import rdkit
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\.venv\Lib\site-packages\rdkit\__init__.py", line 17, in <module>
+    from . import rdBase
+ImportError: DLL load failed while importing rdBase: The paging file is too small for this operation to complete.
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\experiments\exp15\run.py", line 334, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\experiments\exp15\run.py", line 231, in main
+    n_off = ensure_official({m: [x[1] for x in d["coconut"]] for m, d in sc.items()})
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\experiments\exp15\run.py", line 220, in ensure_official
+    comps = dict(zip(need, chunked(_comp, need, chunksize=256)))
+                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\Documents\casmi26-novelty-study\experiments\exp15\run.py", line 214, in chunked
+    out += pool.map(fn, items[i:i + size], chunksize=chunksize)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\BIT\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\pool.py", line 774, in get
+    raise self._value
+ImportError: DLL load failed while importing rdBase: The paging file is too small for this operation to complete.

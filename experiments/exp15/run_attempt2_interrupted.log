@@ -1,0 +1,33 @@
+[    5.2s] populations {"A_np": {"molecules": 250, "query_spectra": 1183}, "B_e180": {"molecules": 217, "query_spectra": 1009, "np_bins": {"0": {"pool": 172110, "taken": 50}, "1": {"pool": 4901, "taken": 50}, "2": {"pool": 588, "taken": 50}, "3": {"pool": 89, "taken": 50}, "4": {"pool": 15, "taken": 15}, "5": {"pool": 2, "taken": 2}, "6": {"pool": 0, "taken": 0}, "7": {"pool": 0, "taken": 0}, "8": {"pool": 0, "taken": 0}, "9": {"pool": 0, "taken": 0}}, "eligible_pool": 177705}}  (peak 1032 MB)
+[  305.7s] proximity done  (peak 1032 MB)
+[  307.3s] A_np/P100: cached scores were built with a different exclusion set; rescoring  (peak 1032 MB)
+    A_np/P100 [    3.4s] train metadata: 2,539,608 spectra; candidate pool 273,945 structures
+    A_np/P100 [   38.3s] reference spectra: 44,943 class-1, 706,080 neighbour-index (736,932 distinct)
+    A_np/P100 [  243.5s] loaded peaks (44,943 class-1, 706,080 index)
+    A_np/P100 [  267.0s] neighbour index: 496,869 positive / 209,211 negative spectra
+    A_np/P100 [  332.1s] scored 250 molecules
+[  641.0s] A_np/P100: {"excluded_keys": 250, "exclusion_set_sha256": "6da0773f7b56a9b5cf0299f1a50518fcaf5d5c7a217d261b204866c7aabbac26", "molecules_scored": 250, "molecules_expected": 250, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "nearest_relative_max": 1.0, "nearest_relative_quartiles": [0.689, 0.78, 0.846]}  (peak 3537 MB)
+[  641.1s] A_np/P070: cached scores were built with a different exclusion set; rescoring  (peak 3537 MB)
+    A_np/P070 [    3.7s] train metadata: 2,539,608 spectra; candidate pool 272,168 structures
+    A_np/P070 [   35.7s] reference spectra: 42,276 class-1, 701,830 neighbour-index (730,468 distinct)
+    A_np/P070 [  181.0s] loaded peaks (42,276 class-1, 701,830 index)
+    A_np/P070 [  195.4s] neighbour index: 494,517 positive / 207,313 negative spectra
+    A_np/P070 [  260.2s] scored 250 molecules
+[  903.2s] A_np/P070: {"excluded_keys": 2027, "exclusion_set_sha256": "25fb308adca3b9f12e1db7996b7a21d9e9d5df6292ff856f04a719add96275a4", "molecules_scored": 250, "molecules_expected": 250, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "nearest_relative_max": 0.6987951807228916, "nearest_relative_quartiles": [0.612, 0.662, 0.688]}  (peak 3908 MB)
+[  903.3s] A_np/P050: cached scores were built with a different exclusion set; rescoring  (peak 3908 MB)
+    A_np/P050 [    3.4s] train metadata: 2,539,608 spectra; candidate pool 263,514 structures
+    A_np/P050 [   34.7s] reference spectra: 37,841 class-1, 684,317 neighbour-index (709,386 distinct)
+    A_np/P050 [  209.5s] loaded peaks (37,841 class-1, 684,317 index)
+    A_np/P050 [  224.9s] neighbour index: 483,398 positive / 200,919 negative spectra
+    A_np/P050 [  290.1s] scored 250 molecules
+[ 1195.9s] A_np/P050: {"excluded_keys": 10681, "exclusion_set_sha256": "6230ed2f5abd514efcf7f1b32c31da09cea16378d4232a900d96a82bd291caeb", "molecules_scored": 250, "molecules_expected": 250, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "nearest_relative_max": 0.49557522123893805, "nearest_relative_quartiles": [0.455, 0.484, 0.49]}  (peak 3908 MB)
+[ 1196.0s] B_e180/P100: cached scores were built with a different exclusion set; rescoring  (peak 3908 MB)
+    B_e180/P100 [    3.9s] train metadata: 2,539,608 spectra; candidate pool 273,978 structures
+    B_e180/P100 [   43.4s] reference spectra: 90,434 class-1, 706,390 neighbour-index (764,056 distinct)
+    B_e180/P100 [  258.8s] loaded peaks (90,434 class-1, 706,390 index)
+    B_e180/P100 [  278.7s] neighbour index: 496,949 positive / 209,441 negative spectra
+    B_e180/P100 [  363.5s] scored 217 molecules
+[ 1582.9s] B_e180/P100: {"excluded_keys": 217, "exclusion_set_sha256": "b29f781b5361121854fb7a9980ffc45201223bb64a76afed2e693382673d4e49", "molecules_scored": 217, "molecules_expected": 217, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "nearest_relative_max": 1.0, "nearest_relative_quartiles": [0.529, 0.592, 0.677]}  (peak 3908 MB)
+[ 1583.0s] B_e180/P070: cached scores were built with a different exclusion set; rescoring  (peak 3908 MB)
+    B_e180/P070 [    3.6s] train metadata: 2,539,608 spectra; candidate pool 273,915 structures
+    B_e180/P070 [   41.1s] reference spectra: 90,376 class-1, 706,218 neighbour-index (763,848 distinct)

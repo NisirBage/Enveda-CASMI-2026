@@ -1,0 +1,100 @@
+{
+  "config_sha256": "503572bfaee96ae0a04209d7e4801a3220e7f42357bb6334e3cc57614320416d",
+  "config_matches_preregistration": true,
+  "proximity_v2_covers_all_answers": true,
+  "proximity_completeness_sample": {
+    "answers_checked": 50,
+    "answers_with_missing_or_different_relatives": 0,
+    "examples": []
+  },
+  "caches": {
+    "A_np/P100": {
+      "excluded_keys": 250,
+      "exclusion_sha256": "6da0773f7b56a9b5cf0299f1a50518fcaf5d5c7a217d261b204866c7aabbac26",
+      "cache_exists": true,
+      "sidecar_exists": true,
+      "sidecar_matches": true,
+      "superseded_copy_present": true,
+      "answers_without_remaining_relative_in_list": 0,
+      "nearest_relative_max": 1.0,
+      "nearest_below_threshold": true,
+      "molecules_scored": 250,
+      "molecules_expected": 250,
+      "excluded_in_neighbours": 0,
+      "excluded_in_training_candidates": 0,
+      "usable": true
+    },
+    "A_np/P070": {
+      "excluded_keys": 2027,
+      "exclusion_sha256": "25fb308adca3b9f12e1db7996b7a21d9e9d5df6292ff856f04a719add96275a4",
+      "cache_exists": true,
+      "sidecar_exists": true,
+      "sidecar_matches": true,
+      "superseded_copy_present": true,
+      "answers_without_remaining_relative_in_list": 0,
+      "nearest_relative_max": 0.6987951807228916,
+      "nearest_below_threshold": true,
+      "molecules_scored": 250,
+      "molecules_expected": 250,
+      "excluded_in_neighbours": 0,
+      "excluded_in_training_candidates": 0,
+      "usable": true
+    },
+    "A_np/P050": {
+      "excluded_keys": 10681,
+      "exclusion_sha256": "6230ed2f5abd514efcf7f1b32c31da09cea16378d4232a900d96a82bd291caeb",
+      "cache_exists": true,
+      "sidecar_exists": true,
+      "sidecar_matches": true,
+      "superseded_copy_present": true,
+      "answers_without_remaining_relative_in_list": 0,
+      "nearest_relative_max": 0.49557522123893805,
+      "nearest_below_threshold": true,
+      "molecules_scored": 250,
+      "molecules_expected": 250,
+      "excluded_in_neighbours": 0,
+      "excluded_in_training_candidates": 0,
+      "usable": true
+    },
+    "B_e180/P100": {
+      "excluded_keys": 217,
+      "exclusion_sha256": "b29f781b5361121854fb7a9980ffc45201223bb64a76afed2e693382673d4e49",
+      "cache_exists": true,
+      "sidecar_exists": true,
+      "sidecar_matches": true,
+      "superseded_copy_present": true,
+      "answers_without_remaining_relative_in_list": 0,
+      "nearest_relative_max": 1.0,
+      "nearest_below_threshold": true,
+      "molecules_scored": 217,
+      "molecules_expected": 217,
+      "excluded_in_neighbours": 0,
+      "excluded_in_training_candidates": 0,
+      "usable": true
+    },
+    "B_e180/P070": {
+      "excluded_keys": 280,
+      "exclusion_sha256": "7d0281664837751f8e4edde09778e4f31c5f165f7d2ad080ebf2d2c2a2f05e92",
+      "cache_exists": false,
+      "sidecar_exists": false,
+      "sidecar_matches": false,
+      "superseded_copy_present": true,
+      "answers_without_remaining_relative_in_list": 0,
+      "nearest_relative_max": 0.6981132075471698,
+      "nearest_below_threshold": true,
+      "usable": false
+    },
+    "B_e180/P050": {
+      "excluded_keys": 1688,
+      "exclusion_sha256": "95f7d00c89f041a9d6496d066420422e1af6aed4a5dd94f5853ca097085cb9ca",
+      "cache_exists": true,
+      "sidecar_exists": false,
+      "sidecar_matches": false,
+      "superseded_copy_present": false,
+      "answers_without_remaining_relative_in_list": 0,
+      "nearest_relative_max": 0.4931506849315068,
+      "nearest_below_threshold": true,
+      "usable": false
+    }
+  }
+}
