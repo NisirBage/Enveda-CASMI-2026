@@ -1,0 +1,53 @@
+{
+  "assumptions": {
+    "shares": {
+      "class1": 0.16,
+      "coconut_class2": 0.25,
+      "unreached": 0.57,
+      "pubchem_only": 0.0
+    },
+    "class1_cost_source": "exp14 np_class1",
+    "noise_sd_n150": {
+      "sub003": 0.0161,
+      "sub004": 0.0178
+    }
+  },
+  "profiles": {
+    "P100": {
+      "sub003": {
+        "predicted_delta": -0.0069,
+        "observed_delta": -0.012,
+        "z": -0.32
+      },
+      "sub004": {
+        "predicted_delta": 0.0573,
+        "observed_delta": -0.002,
+        "z": -3.33
+      }
+    },
+    "P070": {
+      "sub003": {
+        "predicted_delta": -0.0089,
+        "observed_delta": -0.012,
+        "z": -0.19
+      },
+      "sub004": {
+        "predicted_delta": 0.011,
+        "observed_delta": -0.002,
+        "z": -0.73
+      }
+    },
+    "P050": {
+      "sub003": {
+        "predicted_delta": -0.0111,
+        "observed_delta": -0.012,
+        "z": -0.06
+      },
+      "sub004": {
+        "predicted_delta": -0.004,
+        "observed_delta": -0.002,
+        "z": 0.11
+      }
+    }
+  }
+}

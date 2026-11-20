@@ -53,6 +53,7 @@ Candidate-source coverage:
 | exp12 | Single-edit generation from top-10 neighbours (26 rules) on sub002; new test-domain np_class3 | μ_g = 1.0 (grid edge): objective +0.048 ± 0.009; np_class3 0 → 0.113 (17.6% reachable); np_class1/np_class2 −0.017; rare_np_class2 (check) −0.043 | **Decision rule met; public LB 0.235 (sub004) vs sub002 0.237 — no detectable transfer.** See submissions/REGISTRY.md |
 | exp13 | sub004 deployment: exp12 generation precomputed offline (247 MB asset), RDKit-free inference | Identical to exp12 at every stage on 6 sets (candidates, scores, top-25, ranks, official MRR, objective) | Deployment verified locally; nothing uploaded |
 | exp14 | Transfer-gap diagnostic (H1 query domain, H2 family density, H3 mixture, H4 noise) | sub002/3/4 tied on LB (|z| <= 0.9) but predicted gains are 2-10 SD above observed; gains sit in answers with a training relative >= 0.7 (69-88% of all stand-ins); transfer factor sub004 6-16%, sub003 ~0 | Next: family-held-out timsTOF sets stratified by proximity (proposal, needs approval) |
+| exp15 | Proximity-stratified timsTOF validation (NP examples + enveda-180; relatives >= 0.7 / >= 0.5 held out) | Generation class-3 MRR 0.113 -> 0.030 -> 0 as relatives are removed (0 for drug-like); sub002 COCONUT ranking 0.448 -> 0.370 -> 0.268; only the low-proximity profiles reproduce the LB (post hoc) | Use P050/P070 strata as primary class-2/3 evidence; sub002 stays primary |
 
 Table for exp01/exp01b (splits_v1; e180_class1 didn't exist yet):
 
