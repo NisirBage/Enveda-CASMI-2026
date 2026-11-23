@@ -16,7 +16,7 @@ notebook `<user>/casmi26-exp10-pubchem` (from kaggle/casmi_submission_v3.py).
 (casmi/{__init__,adducts,spectra,fragindex,pipeline2}.py, structure_map.parquet and coconut.parquet with fingerprints,
 sub002_settings.json) and notebook `<user>/casmi26-exp05-coconut` (from kaggle/casmi_submission_v2.py).
 
-Usage:  python scripts/build_kaggle_bundle.py --user <kaggle-username> [--system v1|v2|v3|v4]
+Usage:  python scripts/build_kaggle_bundle.py --user <kaggle-username> [--system v1|v2|v3|v4|v5]
 """
 
 from __future__ import annotations
@@ -54,6 +54,12 @@ SYSTEMS = {
                        "gen_products.parquet", "gen_rules.json", "gen_manifest.json", "sub004_settings.json")],
            "notebook": "kaggle/casmi_submission_v4.py", "root": "data/processed/kaggle_upload_v4",
            "dataset": "casmi26-bundle-v4", "kernel": "casmi26-exp12-generated"},
+    "v5": {"modules": ["__init__.py", "adducts.py", "spectra.py", "fragindex.py", "pipeline2.py", "fragments.py", "fragrank.py"],
+           "assets": ["data/processed/submission_bundle_v5/" + f for f in
+                      ("structure_map.parquet", "coconut.parquet", "frag_index.parquet", "frag_masses.parquet", "frag_manifest.json",
+                       "sub005_settings.json")],
+           "notebook": "kaggle/casmi_submission_v5.py", "root": "data/processed/kaggle_upload_v5",
+           "dataset": "casmi26-bundle-v5", "kernel": "casmi26-exp16b-fragments"},
 }
 
 

@@ -1,0 +1,32 @@
+{
+  "script": "scripts/build_fragment_asset.py",
+  "reference": "exp16/exp16b casmi.fragments.fragment_masses (unchanged)",
+  "inputs": {
+    "structure_map_sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+    "coconut_sha256": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+    "fragments_py_sha256": "c8709f58f29c2c819397ff8329d62dd06fd48ef7fb19bb6a6884c8edf2d1fb07"
+  },
+  "counts": {
+    "structures": 753506,
+    "fragment_masses": 96164162,
+    "structures_without_fragments": 134
+  },
+  "encoding": "mass_e5 = rint(mass * 1e5) as int32; mass = mass_e5 / 1e5 reproduces fragment_masses exactly (asserted)",
+  "versions": {
+    "python": "3.13.7",
+    "rdkit": "2026.03.3",
+    "pyarrow": "26.0.1",
+    "numpy": "2.5.4"
+  },
+  "outputs": {
+    "frag_index.parquet": {
+      "sha256": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+      "bytes": 15597449
+    },
+    "frag_masses.parquet": {
+      "sha256": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+      "bytes": 180234743
+    }
+  },
+  "runtime_seconds": 3239.6
+}
