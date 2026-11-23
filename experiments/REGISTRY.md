@@ -55,6 +55,7 @@ Candidate-source coverage:
 | exp14 | Transfer-gap diagnostic (H1 query domain, H2 family density, H3 mixture, H4 noise) | sub002/3/4 tied on LB (|z| <= 0.9) but predicted gains are 2-10 SD above observed; gains sit in answers with a training relative >= 0.7 (69-88% of all stand-ins); transfer factor sub004 6-16%, sub003 ~0 | Next: family-held-out timsTOF sets stratified by proximity (proposal, needs approval) |
 | exp15 | Proximity-stratified timsTOF validation (NP examples + enveda-180; relatives >= 0.7 / >= 0.5 held out) | Generation class-3 MRR 0.113 -> 0.030 -> 0 as relatives are removed (0 for drug-like); sub002 COCONUT ranking 0.448 -> 0.370 -> 0.268; only the low-proximity profiles reproduce the LB (post hoc) | Use P050/P070 strata as primary class-2/3 evidence; sub002 stays primary |
 | exp16 | MetFrag-style fragment-explanation score blended with sub002 (rank and linear rules), selected on a P050 NP tuning set | Selected RANK_0.5: A P050 +0.064 +- 0.017, P070 +0.031, but np_class1 -0.248, e180 -0.074 | **Decision rule not met** (tuning objective lacked a class-1 guard). Post hoc, LIN_0.5 looks safe; needs a new pre-registration with fresh evaluation |
+| exp16b | exp16 rules, class-1-guarded selection (G1) and fresh family-disjoint evaluation (E2, E1) | Selected LIN_0.5: E2 P050 +0.060 +- 0.015, P070 +0.040; E1 +0.002, np_class1 -0.007, e180 +0.013 | **Decision rule met.** Expected LB effect ~ +0.01 (within noise). Next: sub005 build (needs approval) |
 
 Table for exp01/exp01b (splits_v1; e180_class1 didn't exist yet):
 

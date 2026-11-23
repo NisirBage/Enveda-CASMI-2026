@@ -1,0 +1,18 @@
+{
+  "experiment": "exp16b",
+  "parents": ["exp16"],
+  "title": "Fragmentation-score reranking, corrected protocol: class-1-guarded rule selection and fresh, family-disjoint evaluation",
+  "what_changed_from_exp16": "Only the protocol: (1) rule selection is constrained by a class-1 tuning guard; (2) the decision uses new evaluation molecules never seen by any fragment rule. Fragment score, rule grid and ordering are exactly exp16's (casmi.fragments; R0, RANK_{0.25,0.5,0.75}, LIN_{0.5,1.0,2.0}).",
+  "common_pool": "molecules not in any splits_v5 query set, not in exp15 populations A/B, not in exp16's tuning set T; NP score >= 1; mass 157-1159 Da; with non-timsTOF test-adduct spectra (|precursor error| <= 20 ppm) from non-Enveda libraries",
+  "sets": {
+    "T": "exp16's tuning set, reused for tuning only (class 2, P050). Its exclusion set is recomputed and must hash to exp16's 4274a7ee...",
+    "G1": "tuning class-1 guard, 300 molecules with spectra in >= 2 such libraries, sampled by sha1(seed:exp16b_g1:key). Query library = first of the molecule's libraries in sha1(seed:exp16b_lib:key:lib) order; up to 16 of its spectra by sha1(seed:exp16b_rows:row_id). Only those query rows are removed from the reference; the molecule's other spectra stay (class 1).",
+    "E1": "evaluation class-1 guard, built exactly as G1 from the remaining pool, sampled by sha1(seed:exp16b_e1:key)",
+    "E2": "primary evaluation, class 2: 300 molecules whose answer is in COCONUT, not in G1 or E1, and family-disjoint from T (no T answer at Tanimoto >= 0.5), sampled by sha1(seed:exp16b_e2:key); queries as T (up to 16 spectra, all qualifying libraries, sha1(seed:exp16b_e2rows:row_id)). Two references: P050 and P070 (exp15 rule: the answers and every training key with Tanimoto >= t to any of them removed)."
+  },
+  "selection": "Among the 7 rules, those whose MRR on G1 is at most 0.01 below R0's qualify; the qualifying rule with the highest MRR on T is selected (ties: R0 first, then the grid order). If R0 is selected the result is null.",
+  "decision_rule": "Adopt for a submission candidate only if, for the selected rule: gain on E2/P050 > 2 paired SE; gain on E2/P070 >= 0; loss <= 0.01 on E1, np_class1 and e180_class1. exp15 population A results are reported but not used (seen in exp16). Leaderboard not used.",
+  "limitation_stated_in_advance": "E1/E2/G1/T use public-library (non-timsTOF) spectra: no fresh timsTOF NP molecules exist. exp14 showed query-domain differences can matter.",
+  "matching": "training candidates by scoring key; COCONUT by key cache, else the official key for same-composition top-25 candidates",
+  "seed": 20261116
+}
