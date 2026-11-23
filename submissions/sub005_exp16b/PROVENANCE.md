@@ -10,3 +10,11 @@
 - Validation (exp16b, fresh sets): E2 P050 +0.060 ± 0.015 over sub002; class-1 guards within 0.01. Expected leaderboard effect
   ≈ +0.01 to +0.015, at or below single-submission noise: a leaderboard result could confirm a large effect but not resolve this one.
 - Leaderboard: none. Upload and submission require explicit approval.
+
+## Kaggle (2026-11-24)
+
+- Private dataset `nisirsanangbage/casmi26-bundle-v5` created in one attempt (status ready; 13 files, sizes equal to the local bundle).
+- Private notebook `nisirsanangbage/casmi26-exp16b-fragments` version 1 (internet off): status COMPLETE. Log `kaggle_run_v1.log`:
+  training + COCONUT scored at 398 s, all 400 rows written at 416 s (fragment load + reranking 18 s), session about 435 s.
+  Output `submission.csv` sha256 b4b14ef8..., **byte-identical** to the local file (6,708 training, 3,292 COCONUT guesses).
+- **Not submitted to the competition.** Submission is done from the notebook page, by the user.
