@@ -12,7 +12,7 @@ The notebook dry run on simulated `/kaggle/input` gave a byte-identical file (sh
 | sub003_exp10 | exp10: sub002 + PubChem analog transfer, NP ≥ 0, weight λ·μ = 1.5 × 0.8 (`casmi.pipeline2` + `pubchem.parquet`, 12.3M structures) | (this commit; see PROVENANCE.md) | 0.809 | 0.888 (e180) | **0.225** | Submitted by the user from the notebook page (2026-11-19). Kaggle notebook `nisirsanangbage/casmi26-exp10-pubchem` v1 ran in 737 s with output byte-identical to the local file. Validation: pc_gap 0.134 (sub002 0.014), rare_np_class2 0.380 (0.399), objective 0.383 (0.343). Offline simulation byte-identical (sha256 447907bf…), 345 s, 3.65 GB |
 | sub004_exp12 | exp12 via precomputed single-edit asset (`casmi.generated`, 3.64M products of 277,566 training structures), λ = 1.5, μ_g = 1.0 | (this commit; see PROVENANCE.md) | 0.813 | 0.881 (e180) | **0.235** | Submitted by the user from the notebook page (2026-11-19); public LB 0.235. Kaggle notebook `nisirsanangbage/casmi26-exp12-generated` v1 ran in ~1,006 s with output byte-identical to the local file. Validation: np_class3 0.113 (sub002 0), np_class2 0.431 (0.448), rare_np_class2 0.356 (0.399). Identical to exp12 at every stage (exp13). Offline simulation byte-identical (9411ad12…), 279 s, 2.89 GB |
 | sub005_exp16b | exp16b: sub002 candidates re-ranked by sub002 score + 0.5 x fragment-explanation score (`casmi.fragrank`, 753,506 structures precomputed) | (this commit; see PROVENANCE.md) | 0.823 | 0.904 (e180) | **0.284** | Submitted by the user from the notebook page (2026-11-24). Kaggle notebook `nisirsanangbage/casmi26-exp16b-fragments` v1 ran in ~435 s with output byte-identical to the local file. Fresh validation: E2 P050 0.305 (sub002 0.245), E1 0.828 (0.826). Identical to exp16b at every stage (exp17). Offline simulation byte-identical (b4b14ef8...), 418 s, 2.97 GB |
-| sub006_exp18 | exp18: sub002 candidates re-ranked by a pairwise logistic model on 11 RDKit-free features (`casmi.learnrank`) | (this commit; see PROVENANCE.md) | 0.855 | 0.907 (e180) | - | **Uploaded, not submitted.** Kaggle notebook `nisirsanangbage/casmi26-exp18-learnrank` v1 ran in ~364 s with output byte-identical to the local file. Fresh validation vs sub005: E3 P050 0.347 (0.310), E4 0.909 (0.904). Identical to exp18 at every stage (exp19). Offline simulation byte-identical (8cc705e2...), 582 s, 2.2 GB |
+| sub006_exp18 | exp18: sub002 candidates re-ranked by a pairwise logistic model on 11 RDKit-free features (`casmi.learnrank`) | (this commit; see PROVENANCE.md) | 0.855 | 0.907 (e180) | **0.285** | Submitted by the user from the notebook page (2026-11-24). Kaggle notebook `nisirsanangbage/casmi26-exp18-learnrank` v1 ran in ~364 s with output byte-identical to the local file. Fresh validation vs sub005: E3 P050 0.347 (0.310), E4 0.909 (0.904). Identical to exp18 at every stage (exp19). Offline simulation byte-identical (8cc705e2...), 582 s, 2.2 GB |
 
 ## Reading sub001 (public LB 0.144)
 
@@ -67,3 +67,12 @@ sub005 = sub002 + exp16b's fragment reranking (LIN_0.5), submitted as a single p
   np_class1 -0.007, e180 +0.013), so sub005 is the primary final selection; sub002 is the conservative second.
 - Lever confirmed: ranking among database candidates without close relatives. Further work there should keep the exp16b protocol
   (guarded selection, fresh family-disjoint evaluation) and use the leaderboard only for single pre-specified confirmations.
+
+## Reading sub006 (public LB 0.285, +0.001 vs sub005)
+
+sub006 = sub002 candidates re-ranked by exp18's learned model, submitted as a single pre-specified confirmation test.
+- **No detectable difference from sub005** (0.284): +0.001 is far inside single-submission paired noise (SD roughly 0.015-0.02).
+- The pre-submission expectation was about +0.02 to +0.03; the observation is about 1-1.5 SD below that range, so the result neither
+  confirms nor rules out exp18's smaller validation step (E3 P050 +0.037 +- 0.014). The public split cannot resolve effects this size.
+- **Final selection:** sub006 and sub005 are statistically tied on the leaderboard. sub006 has the stronger validation (fresh E3 +0.037
+  over sub005, timsTOF np_class1 +0.032, no class-1 loss), so it is the primary; sub005 (simpler, one fewer learned component) is the second.
