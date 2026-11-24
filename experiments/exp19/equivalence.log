@@ -1,0 +1,6 @@
+[ 348.6s] E3_P050: {"queries": 300, "features_equal": 300, "model_ranks_equal_committed": 300, "sub005_ranks_equal_committed": 300, "mrr_deploy": 0.347291, "mrr_exp18": 0.3473, "official_mrr_deploy": 0.347291}
+[ 680.0s] E3_P070: {"queries": 300, "features_equal": 300, "model_ranks_equal_committed": 300, "sub005_ranks_equal_committed": 300, "mrr_deploy": 0.364936, "mrr_exp18": 0.3649, "official_mrr_deploy": 0.364936}
+[ 916.7s] E4: {"queries": 300, "features_equal": 300, "model_ranks_equal_committed": 300, "sub005_ranks_equal_committed": 300, "mrr_deploy": 0.908578, "mrr_exp18": 0.9086, "official_mrr_deploy": 0.908578}
+[1036.5s] np_class1: {"queries": 250, "features_equal": 250, "model_ranks_equal_committed": 250, "sub005_ranks_equal_committed": 250, "mrr_deploy": 0.855315, "mrr_exp18": 0.8553, "official_mrr_deploy": 0.855315}
+[1301.2s] e180_class1: {"queries": 500, "features_equal": 500, "model_ranks_equal_committed": 500, "sub005_ranks_equal_committed": 500, "mrr_deploy": 0.907445, "mrr_exp18": 0.9074, "official_mrr_deploy": 0.907445}
+[1301.2s] all identical: True

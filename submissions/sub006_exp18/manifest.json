@@ -1,0 +1,120 @@
+{
+  "name": "sub006_exp18",
+  "system": "exp18: sub002 candidates re-ranked by a pairwise logistic model on 11 RDKit-free features (precomputed fragments)",
+  "git_commit": "fe9ffb98fd00ca9db089d2ccb6199a7e5e61264c",
+  "git_code_dirty": true,
+  "settings": {
+    "lambda": 1.5,
+    "model": "rerank_model.json",
+    "source": {
+      "lambda": "submission_bundle_v2/sub002_settings.json (exp05)",
+      "model": "experiments/exp18/model.json (sha256 a388e9ab05bb; decision rule met)"
+    }
+  },
+  "config": {
+    "ppm_window": 10.0,
+    "ref_max_abs_ppm": 20.0,
+    "max_ref_per_candidate_mode": 16,
+    "nb_ref_per_molecule_mode": 2,
+    "nb_query_peaks": 50,
+    "nb_ref_peaks": 20,
+    "k_neighbours": 10,
+    "min_rel_intensity": 0.01,
+    "max_peaks": 50,
+    "precursor_margin": 1.6,
+    "fragment_tol": 0.01,
+    "lam": 1.0,
+    "seed": 20261116
+  },
+  "n_molecules": 400,
+  "n_guesses": 10000,
+  "guesses_by_source": {
+    "train": 7953,
+    "coconut": 2047,
+    "external": 0
+  },
+  "rows_without_candidates_fallback_C": 0,
+  "rows_with_fewer_than_25": 0,
+  "duplicate_scoring_keys_within_rows": 9,
+  "runtime_seconds_local": 398.0,
+  "timings": {
+    "score_candidates": 348.8,
+    "load_fragments": 2.2,
+    "fragment_rerank": 47.0,
+    "merge_and_write": 0.0
+  },
+  "peak_memory_mb": 1889.7,
+  "inputs": {
+    "test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+    "assets": {
+      "coconut.parquet": {
+        "sha256": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+        "bytes": 40502679
+      },
+      "frag_index.parquet": {
+        "sha256": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+        "bytes": 15597449
+      },
+      "frag_manifest.json": {
+        "sha256": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+        "bytes": 1146
+      },
+      "frag_masses.parquet": {
+        "sha256": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+        "bytes": 180234743
+      },
+      "rerank_model.json": {
+        "sha256": "a388e9ab05bbc2f1ff415c57a8cc2f568e2b28889c343f86c63d31f498b4feac",
+        "bytes": 1109
+      },
+      "structure_map.parquet": {
+        "sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+        "bytes": 25639119
+      },
+      "sub006_settings.json": {
+        "sha256": "bcfa8d9cf70f4b44a57bc7905d533cd898542ea9b20d774995cb45f440afcbf6",
+        "bytes": 229
+      }
+    }
+  },
+  "submission_sha256": "8cc705e2c96865dbe0001b7d7953e2e5abdde8c8e5cd743ed392664901d42362",
+  "validation": {
+    "exp18_selected_l2": "100.0",
+    "decision": {
+      "E3_P050_gain": 0.0371,
+      "E3_P050_se": 0.0143,
+      "c1_E3_P050_gain_gt_2se": true,
+      "E3_P070_gain": 0.0231,
+      "c2_E3_P070_gain_ge_0": true,
+      "losses": {
+        "E4": -0.0044,
+        "np_class1": -0.0319,
+        "e180_class1": -0.0036
+      },
+      "c3_class1_losses_le_0.01": true,
+      "rule_met": true
+    },
+    "E3_P050": {
+      "sub005": 0.3102,
+      "model": 0.3473,
+      "gain": 0.0371,
+      "se": 0.0143,
+      "better": 92,
+      "worse": 66,
+      "rank1_sub005": 59,
+      "rank1_model": 73
+    },
+    "E4": {
+      "sub005": 0.9042,
+      "model": 0.9086,
+      "gain": 0.0044,
+      "se": 0.0091,
+      "better": 17,
+      "worse": 10,
+      "rank1_sub005": 262,
+      "rank1_model": 262
+    }
+  },
+  "note": "local test.parquet consists of training examples; this file checks format/runtime only",
+  "leaderboard": null
+}

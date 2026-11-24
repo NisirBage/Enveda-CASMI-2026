@@ -1,0 +1,52 @@
+{
+  "reference_commit": "fe9ffb9",
+  "sets": {
+    "E3_P050": {
+      "queries": 300,
+      "features_equal": 300,
+      "model_ranks_equal_committed": 300,
+      "sub005_ranks_equal_committed": 300,
+      "mrr_deploy": 0.34729119339913866,
+      "mrr_exp18": 0.3473,
+      "official_mrr_deploy": 0.3472911933991386
+    },
+    "E3_P070": {
+      "queries": 300,
+      "features_equal": 300,
+      "model_ranks_equal_committed": 300,
+      "sub005_ranks_equal_committed": 300,
+      "mrr_deploy": 0.3649364672765602,
+      "mrr_exp18": 0.3649,
+      "official_mrr_deploy": 0.36493646727656015
+    },
+    "E4": {
+      "queries": 300,
+      "features_equal": 300,
+      "model_ranks_equal_committed": 300,
+      "sub005_ranks_equal_committed": 300,
+      "mrr_deploy": 0.9085781625781626,
+      "mrr_exp18": 0.9086,
+      "official_mrr_deploy": 0.9085781625781626
+    },
+    "np_class1": {
+      "queries": 250,
+      "features_equal": 250,
+      "model_ranks_equal_committed": 250,
+      "sub005_ranks_equal_committed": 250,
+      "mrr_deploy": 0.8553148034971564,
+      "mrr_exp18": 0.8553,
+      "official_mrr_deploy": 0.8553148034971564
+    },
+    "e180_class1": {
+      "queries": 500,
+      "features_equal": 500,
+      "model_ranks_equal_committed": 500,
+      "sub005_ranks_equal_committed": 500,
+      "mrr_deploy": 0.9074453102453103,
+      "mrr_exp18": 0.9074,
+      "official_mrr_deploy": 0.9074453102453103
+    }
+  },
+  "all_identical": true,
+  "runtime_seconds": 1301.2
+}
