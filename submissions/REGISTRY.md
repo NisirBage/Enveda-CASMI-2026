@@ -11,7 +11,7 @@ The notebook dry run on simulated `/kaggle/input` gave a byte-identical file (sh
 | sub002_exp05 | exp05: class-1 entropy matching + COCONUT analog transfer, λ = 1.5 (`casmi.pipeline2`) | (this commit) | 0.830 | 0.891 (e180) | **0.237** | rare_np_class2 0.399, np_class2 0.448. Kaggle notebook `nisirsanangbage/casmi26-exp05-coconut` v1 ran in 522 s with output byte-identical to the local file (sha256 6731a5e8…) |
 | sub003_exp10 | exp10: sub002 + PubChem analog transfer, NP ≥ 0, weight λ·μ = 1.5 × 0.8 (`casmi.pipeline2` + `pubchem.parquet`, 12.3M structures) | (this commit; see PROVENANCE.md) | 0.809 | 0.888 (e180) | **0.225** | Submitted by the user from the notebook page (2026-11-19). Kaggle notebook `nisirsanangbage/casmi26-exp10-pubchem` v1 ran in 737 s with output byte-identical to the local file. Validation: pc_gap 0.134 (sub002 0.014), rare_np_class2 0.380 (0.399), objective 0.383 (0.343). Offline simulation byte-identical (sha256 447907bf…), 345 s, 3.65 GB |
 | sub004_exp12 | exp12 via precomputed single-edit asset (`casmi.generated`, 3.64M products of 277,566 training structures), λ = 1.5, μ_g = 1.0 | (this commit; see PROVENANCE.md) | 0.813 | 0.881 (e180) | **0.235** | Submitted by the user from the notebook page (2026-11-19); public LB 0.235. Kaggle notebook `nisirsanangbage/casmi26-exp12-generated` v1 ran in ~1,006 s with output byte-identical to the local file. Validation: np_class3 0.113 (sub002 0), np_class2 0.431 (0.448), rare_np_class2 0.356 (0.399). Identical to exp12 at every stage (exp13). Offline simulation byte-identical (9411ad12…), 279 s, 2.89 GB |
-| sub005_exp16b | exp16b: sub002 candidates re-ranked by sub002 score + 0.5 x fragment-explanation score (`casmi.fragrank`, 753,506 structures precomputed) | (this commit; see PROVENANCE.md) | 0.823 | 0.904 (e180) | - | **Uploaded, not submitted.** Kaggle notebook `nisirsanangbage/casmi26-exp16b-fragments` v1 ran in ~435 s with output byte-identical to the local file. Fresh validation: E2 P050 0.305 (sub002 0.245), E1 0.828 (0.826). Identical to exp16b at every stage (exp17). Offline simulation byte-identical (b4b14ef8...), 418 s, 2.97 GB |
+| sub005_exp16b | exp16b: sub002 candidates re-ranked by sub002 score + 0.5 x fragment-explanation score (`casmi.fragrank`, 753,506 structures precomputed) | (this commit; see PROVENANCE.md) | 0.823 | 0.904 (e180) | **0.284** | Submitted by the user from the notebook page (2026-11-24). Kaggle notebook `nisirsanangbage/casmi26-exp16b-fragments` v1 ran in ~435 s with output byte-identical to the local file. Fresh validation: E2 P050 0.305 (sub002 0.245), E1 0.828 (0.826). Identical to exp16b at every stage (exp17). Offline simulation byte-identical (b4b14ef8...), 418 s, 2.97 GB |
 
 ## Reading sub001 (public LB 0.144)
 
@@ -50,3 +50,19 @@ hidden class 3. Mixture reading with the measured validation costs:
   against 0.113 on np_class3. Hidden class-3 molecules are reached far less often than the simulated class 3 suggests.
 The −0.002 is well inside single-submission noise (±0.03), so the result is "no detectable change"; the split above is a model, not a measurement.
 Second time a validation gain on a constructed set failed to transfer (after sub003). sub002 (0.237) and sub004 (0.235) are statistically tied.
+
+## Reading sub005 (public LB 0.284, +0.047 vs sub002)
+
+sub005 = sub002 + exp16b's fragment reranking (LIN_0.5), submitted as a single pre-specified confirmation test.
+- **Direction confirmed.** +0.047 over sub002 (0.237) is about 2.1-3.4 paired SD above zero, using the paired-noise SDs estimated for
+  sub003/sub004 (0.014-0.022 for a public split of 100-200 molecules; sub005's own paired SD was not estimated). It is the first change
+  since sub002 that moved the leaderboard, and the first whose validation evidence came from proximity-stratified, fresh sets.
+- **Larger than predicted.** The pre-submission estimate was +0.01 to +0.015; the observed gain is about 1.5-2.5 SD above that range.
+  Plausible (not established): the exp14 mixture under-counted COCONUT-reachable molecules. Its "unreached" remainder scored 0 for every
+  earlier system, but at low proximity sub002 ranks 28% of COCONUT-reachable answers below 25 (exp15, A P050) - such molecules look
+  unreached on the leaderboard yet can be lifted into the top 25 by better ranking. The public split is small, so the size of the gain
+  is uncertain even though its sign is not.
+- **Selection.** sub005 is the best public score (0.284 vs 0.237 for sub002). Validation found no class-1 cost (E1 +0.002,
+  np_class1 -0.007, e180 +0.013), so sub005 is the primary final selection; sub002 is the conservative second.
+- Lever confirmed: ranking among database candidates without close relatives. Further work there should keep the exp16b protocol
+  (guarded selection, fresh family-disjoint evaluation) and use the leaderboard only for single pre-specified confirmations.
