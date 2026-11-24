@@ -57,6 +57,7 @@ Candidate-source coverage:
 | exp16 | MetFrag-style fragment-explanation score blended with sub002 (rank and linear rules), selected on a P050 NP tuning set | Selected RANK_0.5: A P050 +0.064 +- 0.017, P070 +0.031, but np_class1 -0.248, e180 -0.074 | **Decision rule not met** (tuning objective lacked a class-1 guard). Post hoc, LIN_0.5 looks safe; needs a new pre-registration with fresh evaluation |
 | exp16b | exp16 rules, class-1-guarded selection (G1) and fresh family-disjoint evaluation (E2, E1) | Selected LIN_0.5: E2 P050 +0.060 +- 0.015, P070 +0.040; E1 +0.002, np_class1 -0.007, e180 +0.013 | **Decision rule met; sub005 public LB 0.284 vs sub002 0.237 (+0.047, confirmed in direction; larger than the +0.01 predicted).** |
 | exp17 | sub005 deployment: exp16b fragments precomputed for 753,506 structures (196 MB), RDKit-free reranking | Identical to exp16b at every stage on 9 sets (fragments, scores, top-25, ranks, official MRR) | Deployment verified locally; nothing uploaded |
+| exp18 | Pairwise logistic reranker on 11 RDKit-free features (sub002 score, ppm, 5 fragment-explanation variants, fragment count, rank percentiles), trained on 3,300 masked queries | vs sub005 on fresh E3: P050 +0.037 +- 0.014, P070 +0.023; class-1 guards all improve (E4 +0.004, np_class1 +0.032, e180 +0.004) | **Decision rule met (2.6 SE).** Next: sub006 build (needs approval) |
 
 Table for exp01/exp01b (splits_v1; e180_class1 didn't exist yet):
 

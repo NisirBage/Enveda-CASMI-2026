@@ -1,0 +1,193 @@
+{
+  "config_sha256": "3d17b635245a966eaabd69fa8f4ae64f0033c73c924d560d7bf3bda6ddeb9ef9",
+  "sets": {
+    "E3": {
+      "molecules": 300,
+      "queries": 2790
+    },
+    "E4": {
+      "molecules": 300,
+      "queries": 1826
+    },
+    "TR2a": {
+      "molecules": 600,
+      "queries": 5740
+    },
+    "TR2b": {
+      "molecules": 600,
+      "queries": 5779
+    },
+    "TR1": {
+      "molecules": 600,
+      "queries": 3720
+    }
+  },
+  "disjointness": {
+    "E3_E4_vs_prev_families": true,
+    "training_vs_E3_E4_families": true,
+    "blocked_keys_B0": 18703,
+    "blocked_keys_B1": 3363
+  },
+  "leakage": {
+    "TR2a_P050": {
+      "excluded_keys": 14502,
+      "excluded_in_neighbours": 0,
+      "excluded_in_training_candidates": 0
+    },
+    "TR2b_P070": {
+      "excluded_keys": 7020,
+      "excluded_in_neighbours": 0,
+      "excluded_in_training_candidates": 0
+    },
+    "E3_P050": {
+      "excluded_keys": 1919,
+      "excluded_in_neighbours": 0,
+      "excluded_in_training_candidates": 0
+    },
+    "E3_P070": {
+      "excluded_keys": 596,
+      "excluded_in_neighbours": 0,
+      "excluded_in_training_candidates": 0
+    }
+  },
+  "training_queries": {
+    "total": 3300,
+    "with_positive": 3177
+  },
+  "cv": {
+    "0.01": {
+      "cv_c2_mrr": 0.3446011468026746,
+      "cv_c1_mrr": 0.8429682937168038,
+      "sub005_c2_mrr": 0.3157410746686894,
+      "sub005_c1_mrr": 0.8223227065788976
+    },
+    "0.1": {
+      "cv_c2_mrr": 0.3446011468026746,
+      "cv_c1_mrr": 0.8429682937168038,
+      "sub005_c2_mrr": 0.3157410746686894,
+      "sub005_c1_mrr": 0.8223227065788976
+    },
+    "1.0": {
+      "cv_c2_mrr": 0.34417757524752407,
+      "cv_c1_mrr": 0.8429682937168038,
+      "sub005_c2_mrr": 0.3157410746686894,
+      "sub005_c1_mrr": 0.8223227065788976
+    },
+    "10.0": {
+      "cv_c2_mrr": 0.34446575121281914,
+      "cv_c1_mrr": 0.842992210041707,
+      "sub005_c2_mrr": 0.3157410746686894,
+      "sub005_c1_mrr": 0.8223227065788976
+    },
+    "100.0": {
+      "cv_c2_mrr": 0.3450156614845455,
+      "cv_c1_mrr": 0.8435046611628975,
+      "sub005_c2_mrr": 0.3157410746686894,
+      "sub005_c1_mrr": 0.8223227065788976
+    }
+  },
+  "qualifying_l2": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "selected_l2": 100.0,
+  "model": {
+    "l2": 100.0,
+    "weights": {
+      "base": 0.8588,
+      "is_coconut": -0.3412,
+      "abs_ppm": -1.4492,
+      "f_sqrt": 1.0052,
+      "f_count": -0.7227,
+      "f_int": 0.2062,
+      "f_noshift": 0.4609,
+      "f_top5": 0.231,
+      "log_nfrag": -1.026,
+      "pct_base": 0.318,
+      "pct_fsqrt": 0.4983
+    }
+  },
+  "sub005_from_features_equals_rerank_lin": {
+    "E3_P050": true,
+    "E3_P070": true,
+    "E4": true,
+    "np_class1": true,
+    "e180_class1": true
+  },
+  "results": {
+    "E3_P050": {
+      "sub005": 0.3102,
+      "model": 0.3473,
+      "gain": 0.0371,
+      "se": 0.0143,
+      "better": 92,
+      "worse": 66,
+      "rank1_sub005": 59,
+      "rank1_model": 73
+    },
+    "E3_P070": {
+      "sub005": 0.3418,
+      "model": 0.3649,
+      "gain": 0.0231,
+      "se": 0.0141,
+      "better": 82,
+      "worse": 77,
+      "rank1_sub005": 65,
+      "rank1_model": 77
+    },
+    "E4": {
+      "sub005": 0.9042,
+      "model": 0.9086,
+      "gain": 0.0044,
+      "se": 0.0091,
+      "better": 17,
+      "worse": 10,
+      "rank1_sub005": 262,
+      "rank1_model": 262
+    },
+    "np_class1": {
+      "sub005": 0.8234,
+      "model": 0.8553,
+      "gain": 0.0319,
+      "se": 0.0129,
+      "better": 38,
+      "worse": 15,
+      "rank1_sub005": 187,
+      "rank1_model": 195
+    },
+    "e180_class1": {
+      "sub005": 0.9038,
+      "model": 0.9074,
+      "gain": 0.0036,
+      "se": 0.0048,
+      "better": 18,
+      "worse": 11,
+      "rank1_sub005": 425,
+      "rank1_model": 426
+    }
+  },
+  "decision": {
+    "E3_P050_gain": 0.0371,
+    "E3_P050_se": 0.0143,
+    "c1_E3_P050_gain_gt_2se": true,
+    "E3_P070_gain": 0.0231,
+    "c2_E3_P070_gain_ge_0": true,
+    "losses": {
+      "E4": -0.0044,
+      "np_class1": -0.0319,
+      "e180_class1": -0.0036
+    },
+    "c3_class1_losses_le_0.01": true,
+    "rule_met": true
+  },
+  "runtime_seconds": 7809.9,
+  "peak_memory_mb": 3244.0,
+  "versions": {
+    "python": "3.13.7",
+    "rdkit": "2026.03.3",
+    "pyarrow": "26.0.1"
+  }
+}

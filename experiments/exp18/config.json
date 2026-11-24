@@ -1,0 +1,36 @@
+{
+  "experiment": "exp18",
+  "parents": ["exp16b", "exp17"],
+  "title": "Learned pairwise reranker over sub002 candidates with RDKit-free fragment features, judged against sub005 on fresh family-disjoint sets",
+  "baseline": "sub005 = sub002 candidates re-ranked by sub002 score + 0.5 x fragment-explanation score (exp16b LIN_0.5, casmi.fragrank)",
+  "features_per_candidate": {
+    "base": "sub002 score (training: s1; COCONUT: lambda * s2, lambda 1.5)",
+    "is_coconut": "1 for COCONUT candidates, 0 for training candidates",
+    "abs_ppm": "|mass error| in ppm",
+    "f_sqrt": "exp16 explanation score (sqrt-intensity weighted explained share; H shifts -2..+2; 0.01 Da)",
+    "f_count": "share of peaks explained (unweighted), same matching",
+    "f_int": "intensity-weighted explained share, same matching",
+    "f_noshift": "sqrt-weighted explained share with H shift 0 only",
+    "f_top5": "share of the 5 most intense peaks explained, same matching as f_sqrt",
+    "log_nfrag": "log(1 + number of fragments of the candidate)",
+    "pct_base": "within-query rank percentile of base",
+    "pct_fsqrt": "within-query rank percentile of f_sqrt",
+    "aggregation": "spectrum-level features averaged over the molecule's spectra (sorted row order); fragments from data/processed/fragments_v1 (casmi.fragrank.FragmentAsset)"
+  },
+  "model": "pairwise logistic regression without intercept on standardized feature differences (answer minus each other candidate of the same query), L2 penalty, Newton's method; score = w . x; ranking by (-score, |ppm|, hash), top 25, padded as pipeline2.merge",
+  "training_labels": "positive = the candidate whose key is the answer (training: scoring key; COCONUT: fast key equal to one of the answer's standard InChIKey14s). Queries without a positive in the pool are skipped for training only.",
+  "sets": {
+    "common_pool": "exp16b's pool: not in any splits_v5 query set or exp15 population; NP >= 1; mass 157-1159 Da; non-timsTOF test-adduct public-library spectra (|error| <= 20 ppm); additionally not in exp16/exp16b sets (T, G1, E1, E2)",
+    "E3": "evaluation class 2: 300 molecules in COCONUT, family-disjoint (no Tanimoto >= 0.5) from every T, G1, E1, E2 answer; sha1(seed:exp18_e3:key); references P050 and P070 (exp15 rule)",
+    "E4": "evaluation class 1: 300 molecules with spectra in >= 2 libraries, not E3, family-disjoint from T, G1, E1, E2; sha1(seed:exp18_e4:key); one library's spectra are the queries, built as exp16b G1",
+    "TR2a": "training class 2 at P050: 600 molecules in COCONUT, family-disjoint from E3 and E4; sha1(seed:exp18_tr2a:key)",
+    "TR2b": "training class 2 at P070: 600 further molecules, same constraints; sha1(seed:exp18_tr2b:key)",
+    "TR1": "training class 1: 600 molecules with >= 2 libraries, family-disjoint from E3 and E4; sha1(seed:exp18_tr1:key)",
+    "reused_for_training": "T_P050, E2_P050, E2_P070 (class 2) and G1, E1 (class 1) from exp16/exp16b caches",
+    "query_rows": "as exp16b (up to 16 spectra; class-1 sets: one library by sha1 order)"
+  },
+  "selection": "L2 strength in {0.01, 0.1, 1, 10, 100} by 5-fold cross-validation grouped by molecule key (fold = sha1(seed:exp18_fold:key) mod 5) over all training queries: among strengths whose class-1 CV MRR is at most 0.01 below sub005's on the same CV queries, the one with the highest class-2 CV MRR (key-based, fast-key labels); ties to the larger strength. If none qualifies, the result is null.",
+  "decision_rule": "Adopt for a submission candidate only if, for the final model (trained on all training queries with the selected strength): gain over sub005 on E3/P050 > 2 paired SE; gain over sub005 on E3/P070 >= 0; loss against sub005 <= 0.01 on E4, np_class1 and e180_class1. Evaluation ranks use the official key for same-composition top-25 candidates. Leaderboard not used.",
+  "limitation_stated_in_advance": "Training and fresh evaluation use public-library (non-timsTOF) spectra; np_class1 / e180_class1 (timsTOF) are guards only.",
+  "seed": 20261116
+}
