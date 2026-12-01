@@ -1,0 +1,895 @@
+{
+ "computed_at": "2026-11-26",
+ "note": "every sha256 under 'items' was freshly computed in this archival task",
+ "items": [
+  {
+   "path": "submissions/sub006_exp18/PROVENANCE.md",
+   "exists": true,
+   "bytes": 1697,
+   "sha256": "a69208c70166f4dcfccd7e6280705b5a35254182b1c0b3c872da462ea78735de",
+   "role": "primary: PROVENANCE.md",
+   "need": "historical record"
+  },
+  {
+   "path": "submissions/sub006_exp18/assets_manifest.json",
+   "exists": true,
+   "bytes": 1350,
+   "sha256": "35821a1103f4fcbdcf7e59eb0a487782b4d7269619bad680c4d6cce5a2f14c50",
+   "role": "primary: assets_manifest.json",
+   "need": "historical record"
+  },
+  {
+   "path": "submissions/sub006_exp18/kaggle_run_v1.log",
+   "exists": true,
+   "bytes": 3864,
+   "sha256": "a5f91b126748967e2edbaca38876275f4491f527858f92b5d1d11e4213fd1e32",
+   "role": "primary: kaggle_run_v1.log",
+   "need": "historical record"
+  },
+  {
+   "path": "submissions/sub006_exp18/kaggle_simulation.json",
+   "exists": true,
+   "bytes": 1564,
+   "sha256": "49a5b5a86d5920ca38bb4d45e343b7a215c8594bb9d39ad390dd6461fb80ce15",
+   "role": "primary: kaggle_simulation.json",
+   "need": "historical record"
+  },
+  {
+   "path": "submissions/sub006_exp18/manifest.json",
+   "exists": true,
+   "bytes": 3629,
+   "sha256": "10e9223cc93f7872994c4a622bf278f46795c637a76ad06b735034e7a9209828",
+   "role": "primary: manifest.json",
+   "need": "historical record"
+  },
+  {
+   "path": "submissions/sub006_exp18/submission.csv",
+   "exists": true,
+   "bytes": 423500,
+   "sha256": "8cc705e2c96865dbe0001b7d7953e2e5abdde8c8e5cd743ed392664901d42362",
+   "role": "primary: submission.csv",
+   "need": "final output"
+  },
+  {
+   "path": "submissions/sub005_exp16b/PROVENANCE.md",
+   "exists": true,
+   "bytes": 1900,
+   "sha256": "e3b975442f986d9781aa0a732bb7156f2cac6a627e5fcdc68dab02e5c549427f",
+   "role": "backup: PROVENANCE.md",
+   "need": "historical record"
+  },
+  {
+   "path": "submissions/sub005_exp16b/assets_manifest.json",
+   "exists": true,
+   "bytes": 1220,
+   "sha256": "fb93c156161e4573dd184b5e696d63bf142a59c828a0d08d2206b56b14fc25e3",
+   "role": "backup: assets_manifest.json",
+   "need": "historical record"
+  },
+  {
+   "path": "submissions/sub005_exp16b/kaggle_run_v1.log",
+   "exists": true,
+   "bytes": 3872,
+   "sha256": "a95210ce9a631b81c70a32421a172a489a63eab1b4520a7d14d74881c83f9698",
+   "role": "backup: kaggle_run_v1.log",
+   "need": "historical record"
+  },
+  {
+   "path": "submissions/sub005_exp16b/kaggle_simulation.json",
+   "exists": true,
+   "bytes": 1576,
+   "sha256": "a20436edcce7a6a54009e67a27a09d686381717d64411d9c8a92da36decd64b0",
+   "role": "backup: kaggle_simulation.json",
+   "need": "historical record"
+  },
+  {
+   "path": "submissions/sub005_exp16b/manifest.json",
+   "exists": true,
+   "bytes": 3362,
+   "sha256": "d4af41e59a7654290d8a769b58275dc591090b3a590ad83683c4d00bb9010383",
+   "role": "backup: manifest.json",
+   "need": "historical record"
+  },
+  {
+   "path": "submissions/sub005_exp16b/submission.csv",
+   "exists": true,
+   "bytes": 435703,
+   "sha256": "b4b14ef8c5d6ac9b87e138d2c115d8417eff6dce16c8a614bf35e7800c65266b",
+   "role": "backup: submission.csv",
+   "need": "final output"
+  },
+  {
+   "path": "submissions/sub002_exp05/manifest.json",
+   "exists": true,
+   "bytes": 1903,
+   "sha256": "05eea20b1e7567e8ed321e4202a57beec41b42e30b43cf380341d99e7abdb9a8",
+   "role": "baseline (reference): manifest.json",
+   "need": "historical record"
+  },
+  {
+   "path": "submissions/sub002_exp05/submission.csv",
+   "exists": true,
+   "bytes": 452626,
+   "sha256": "6731a5e844264171affb51a5048cf7b3651d7e2fef0a8ff91b3a9c049e89331e",
+   "role": "baseline (reference): submission.csv",
+   "need": "final output"
+  },
+  {
+   "path": "data/processed/submission_bundle_v6/assets_manifest.json",
+   "exists": true,
+   "bytes": 1350,
+   "sha256": "35821a1103f4fcbdcf7e59eb0a487782b4d7269619bad680c4d6cce5a2f14c50",
+   "role": "sub006 bundle: assets_manifest.json",
+   "need": "inference"
+  },
+  {
+   "path": "data/processed/submission_bundle_v6/coconut.parquet",
+   "exists": true,
+   "bytes": 40502679,
+   "sha256": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+   "role": "sub006 bundle: coconut.parquet",
+   "need": "inference"
+  },
+  {
+   "path": "data/processed/submission_bundle_v6/frag_index.parquet",
+   "exists": true,
+   "bytes": 15597449,
+   "sha256": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+   "role": "sub006 bundle: frag_index.parquet",
+   "need": "inference"
+  },
+  {
+   "path": "data/processed/submission_bundle_v6/frag_manifest.json",
+   "exists": true,
+   "bytes": 1146,
+   "sha256": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+   "role": "sub006 bundle: frag_manifest.json",
+   "need": "inference"
+  },
+  {
+   "path": "data/processed/submission_bundle_v6/frag_masses.parquet",
+   "exists": true,
+   "bytes": 180234743,
+   "sha256": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+   "role": "sub006 bundle: frag_masses.parquet",
+   "need": "inference"
+  },
+  {
+   "path": "data/processed/submission_bundle_v6/rerank_model.json",
+   "exists": true,
+   "bytes": 1109,
+   "sha256": "a388e9ab05bbc2f1ff415c57a8cc2f568e2b28889c343f86c63d31f498b4feac",
+   "role": "sub006 bundle: rerank_model.json",
+   "need": "inference"
+  },
+  {
+   "path": "data/processed/submission_bundle_v6/structure_map.parquet",
+   "exists": true,
+   "bytes": 25639119,
+   "sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+   "role": "sub006 bundle: structure_map.parquet",
+   "need": "inference"
+  },
+  {
+   "path": "data/processed/submission_bundle_v6/sub006_settings.json",
+   "exists": true,
+   "bytes": 229,
+   "sha256": "bcfa8d9cf70f4b44a57bc7905d533cd898542ea9b20d774995cb45f440afcbf6",
+   "role": "sub006 bundle: sub006_settings.json",
+   "need": "inference"
+  },
+  {
+   "path": "data/processed/submission_bundle_v5/assets_manifest.json",
+   "exists": true,
+   "bytes": 1220,
+   "sha256": "fb93c156161e4573dd184b5e696d63bf142a59c828a0d08d2206b56b14fc25e3",
+   "role": "sub005 bundle: assets_manifest.json",
+   "need": "inference"
+  },
+  {
+   "path": "data/processed/submission_bundle_v5/coconut.parquet",
+   "exists": true,
+   "bytes": 40502679,
+   "sha256": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+   "role": "sub005 bundle: coconut.parquet",
+   "need": "inference"
+  },
+  {
+   "path": "data/processed/submission_bundle_v5/frag_index.parquet",
+   "exists": true,
+   "bytes": 15597449,
+   "sha256": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+   "role": "sub005 bundle: frag_index.parquet",
+   "need": "inference"
+  },
+  {
+   "path": "data/processed/submission_bundle_v5/frag_manifest.json",
+   "exists": true,
+   "bytes": 1146,
+   "sha256": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+   "role": "sub005 bundle: frag_manifest.json",
+   "need": "inference"
+  },
+  {
+   "path": "data/processed/submission_bundle_v5/frag_masses.parquet",
+   "exists": true,
+   "bytes": 180234743,
+   "sha256": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+   "role": "sub005 bundle: frag_masses.parquet",
+   "need": "inference"
+  },
+  {
+   "path": "data/processed/submission_bundle_v5/structure_map.parquet",
+   "exists": true,
+   "bytes": 25639119,
+   "sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+   "role": "sub005 bundle: structure_map.parquet",
+   "need": "inference"
+  },
+  {
+   "path": "data/processed/submission_bundle_v5/sub005_settings.json",
+   "exists": true,
+   "bytes": 241,
+   "sha256": "60a7938867d8c3aa8bda287405119fe8f871a96211ece94393a17f40653ecbb4",
+   "role": "sub005 bundle: sub005_settings.json",
+   "need": "inference"
+  },
+  {
+   "path": "data/processed/fragments_v1/frag_index.parquet",
+   "exists": true,
+   "bytes": 15597449,
+   "sha256": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+   "role": "fragment asset (exp17)",
+   "need": "inference (copied into bundles) / reproduction"
+  },
+  {
+   "path": "data/processed/fragments_v1/frag_masses.parquet",
+   "exists": true,
+   "bytes": 180234743,
+   "sha256": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+   "role": "fragment asset (exp17)",
+   "need": "inference (copied into bundles) / reproduction"
+  },
+  {
+   "path": "data/processed/fragments_v1/frag_manifest.json",
+   "exists": true,
+   "bytes": 1146,
+   "sha256": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+   "role": "fragment asset (exp17)",
+   "need": "inference (copied into bundles) / reproduction"
+  },
+  {
+   "path": "experiments/exp18/model.json",
+   "exists": true,
+   "bytes": 1109,
+   "sha256": "a388e9ab05bbc2f1ff415c57a8cc2f568e2b28889c343f86c63d31f498b4feac",
+   "role": "exp18 selected model coefficients",
+   "need": "inference (copied into bundle v6)"
+  },
+  {
+   "path": "src/casmi/__init__.py",
+   "exists": true,
+   "bytes": 58,
+   "sha256": "3c44bd8df81e37c66f0f6a803f048267abc35522a8509650f992d4f772815c49",
+   "role": "source module",
+   "need": "inference"
+  },
+  {
+   "path": "src/casmi/adducts.py",
+   "exists": true,
+   "bytes": 1580,
+   "sha256": "21798f8035f9e47a0b9b16c3e77d03c9603b1032a3a27f8c11ea24b1803f2bb0",
+   "role": "source module",
+   "need": "inference"
+  },
+  {
+   "path": "src/casmi/spectra.py",
+   "exists": true,
+   "bytes": 4299,
+   "sha256": "1b460dcf88c602736ddb93a69d026f75a77351f297d834f6c4d562c1923f455d",
+   "role": "source module",
+   "need": "inference"
+  },
+  {
+   "path": "src/casmi/fragindex.py",
+   "exists": true,
+   "bytes": 2741,
+   "sha256": "f74604c9833123805ac13a3ac337c95f2f57bb5a512e40de1d2516285aa3f031",
+   "role": "source module",
+   "need": "inference"
+  },
+  {
+   "path": "src/casmi/pipeline2.py",
+   "exists": true,
+   "bytes": 18894,
+   "sha256": "0a4b823b92399565c70f2312574b0529ed1bec247fa3d227eaeea41a2efbd919",
+   "role": "source module",
+   "need": "inference"
+  },
+  {
+   "path": "src/casmi/fragments.py",
+   "exists": true,
+   "bytes": 3923,
+   "sha256": "c8709f58f29c2c819397ff8329d62dd06fd48ef7fb19bb6a6884c8edf2d1fb07",
+   "role": "source module",
+   "need": "inference"
+  },
+  {
+   "path": "src/casmi/fragrank.py",
+   "exists": true,
+   "bytes": 4098,
+   "sha256": "7c0f0e698976efde3815a9c637c4b005c5111a4769ecc08837acea4e947a1e6e",
+   "role": "source module",
+   "need": "inference"
+  },
+  {
+   "path": "src/casmi/rerank_features.py",
+   "exists": true,
+   "bytes": 4555,
+   "sha256": "de9f446612e2b34e16ac557c60c0f43d49611506008247296ea4ba82ca3f2b87",
+   "role": "source module",
+   "need": "inference"
+  },
+  {
+   "path": "src/casmi/learnrank.py",
+   "exists": true,
+   "bytes": 1675,
+   "sha256": "390f9001ed3afe724fb705d943f8166ba98652df71ff25cafb2825758ca6f75a",
+   "role": "source module",
+   "need": "inference"
+  },
+  {
+   "path": "src/casmi/identity.py",
+   "exists": true,
+   "bytes": 2996,
+   "sha256": "d76e9e421b4aad9ad7e3ef5af0aeaabf6ddb978402e25145d8ed7d49600641ce",
+   "role": "source module",
+   "need": "reproduction / evaluation"
+  },
+  {
+   "path": "src/casmi/metric.py",
+   "exists": true,
+   "bytes": 5403,
+   "sha256": "e7be8a25162a84bb69f55e2f0fa3932eef303a07a44a3a8e4b477d80c625a1eb",
+   "role": "source module",
+   "need": "reproduction / evaluation"
+  },
+  {
+   "path": "src/casmi/evaluation.py",
+   "exists": true,
+   "bytes": 3361,
+   "sha256": "19aac78c80b8b82b10639faaea7aa82dc42e15e8539a9fa8c62ef5c4bdfcc820",
+   "role": "source module",
+   "need": "reproduction / evaluation"
+  },
+  {
+   "path": "src/casmi/splits.py",
+   "exists": true,
+   "bytes": 2945,
+   "sha256": "87fe533738e94644e84965a88a2c75ef61eba90433cf9be311c641a7553d65fc",
+   "role": "source module",
+   "need": "reproduction / evaluation"
+  },
+  {
+   "path": "src/casmi/generate.py",
+   "exists": true,
+   "bytes": 4212,
+   "sha256": "3c96156232f52bf6e3800b5567db154094e68a7b612a3fb1b13f6ece3b39ec2f",
+   "role": "source module",
+   "need": "reproduction / evaluation"
+  },
+  {
+   "path": "src/casmi/generated.py",
+   "exists": true,
+   "bytes": 4649,
+   "sha256": "2b087d4c1a492f09b477d71278e0bdcb4ec400af4cf0d9dc5cd53d1417333324",
+   "role": "source module",
+   "need": "reproduction / evaluation"
+  },
+  {
+   "path": "kaggle/casmi_submission_v5.py",
+   "exists": true,
+   "bytes": 3213,
+   "sha256": "a61ec204d6213a1c1023a810591ea79252eb57c8d1cbea6a617f7fb380fc8c51",
+   "role": "Kaggle notebook source v5",
+   "need": "inference"
+  },
+  {
+   "path": "data/processed/kaggle_upload_v5/notebook/casmi-submission.ipynb",
+   "exists": true,
+   "bytes": 4767,
+   "sha256": "4ba94a3316c94016ed74fdd07c3fb909910131ba7e3e2b9c18609c0eab213448",
+   "role": "uploaded notebook v5",
+   "need": "historical record"
+  },
+  {
+   "path": "data/processed/kaggle_upload_v5/notebook/kernel-metadata.json",
+   "exists": true,
+   "bytes": 494,
+   "sha256": "08bba014bb79162b4082a7e249bbad7f95674e84abdf0e7ba0eddb38966b867d",
+   "role": "uploaded notebook v5",
+   "need": "historical record"
+  },
+  {
+   "path": "data/processed/kaggle_upload_v5/kaggle_output_v1/submission.csv",
+   "exists": true,
+   "bytes": 435703,
+   "sha256": "b4b14ef8c5d6ac9b87e138d2c115d8417eff6dce16c8a614bf35e7800c65266b",
+   "role": "Kaggle-produced output v5",
+   "need": "historical record"
+  },
+  {
+   "path": "kaggle/casmi_submission_v6.py",
+   "exists": true,
+   "bytes": 3303,
+   "sha256": "9aab461c2495ee86546fd581087047791f253682264072c6330babb3a9d722d6",
+   "role": "Kaggle notebook source v6",
+   "need": "inference"
+  },
+  {
+   "path": "data/processed/kaggle_upload_v6/notebook/casmi-submission.ipynb",
+   "exists": true,
+   "bytes": 4866,
+   "sha256": "bb8c86fdded8921a035053feeb54ac1c1c4ad114a15ddbf879c0fb0c42787a68",
+   "role": "uploaded notebook v6",
+   "need": "historical record"
+  },
+  {
+   "path": "data/processed/kaggle_upload_v6/notebook/kernel-metadata.json",
+   "exists": true,
+   "bytes": 492,
+   "sha256": "7b5754dee26cb8aaf628d236d1c8acb03662252f987b2f2a3d1cf41a8e7cf60a",
+   "role": "uploaded notebook v6",
+   "need": "historical record"
+  },
+  {
+   "path": "data/processed/kaggle_upload_v6/kaggle_output_v1/submission.csv",
+   "exists": true,
+   "bytes": 423500,
+   "sha256": "8cc705e2c96865dbe0001b7d7953e2e5abdde8c8e5cd743ed392664901d42362",
+   "role": "Kaggle-produced output v6",
+   "need": "historical record"
+  },
+  {
+   "path": "data/raw/train.parquet",
+   "exists": true,
+   "bytes": 3033286496,
+   "sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+   "role": "input data",
+   "need": "reproduction"
+  },
+  {
+   "path": "data/raw/test.parquet",
+   "exists": true,
+   "bytes": 4848729,
+   "sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+   "role": "input data",
+   "need": "reproduction"
+  },
+  {
+   "path": "data/raw/sample_submission.csv",
+   "exists": true,
+   "bytes": 43619,
+   "sha256": "34c45718efeb03b9d130c7f1ed5a1a72f92c8818479a49d5feef08b5a9f18e04",
+   "role": "input data",
+   "need": "reproduction"
+  },
+  {
+   "path": "data/external/coconut/coconut_csv_lite-11-2026.zip",
+   "exists": true,
+   "bytes": 199108039,
+   "sha256": "81f3edc1731f01da289fe6b84d162667863e331d52041a781565e1af2eb79939",
+   "role": "input data",
+   "need": "reproduction"
+  },
+  {
+   "path": "experiments/exp16b/config.json",
+   "exists": true,
+   "bytes": 2651,
+   "sha256": "fe71e0ce6e34205e8aa659c130b9a3bd7d559dbb22f990aafea5c7c91db361a2",
+   "role": "evidence / configuration",
+   "need": "historical record"
+  },
+  {
+   "path": "experiments/exp16b/results.json",
+   "exists": true,
+   "bytes": 13211,
+   "sha256": "03b5b0a2a393ce2ac29c51c24f264e62530363f1374940b05a617e8936bcd6b0",
+   "role": "evidence / configuration",
+   "need": "historical record"
+  },
+  {
+   "path": "experiments/exp18/config.json",
+   "exists": true,
+   "bytes": 4015,
+   "sha256": "3d17b635245a966eaabd69fa8f4ae64f0033c73c924d560d7bf3bda6ddeb9ef9",
+   "role": "evidence / configuration",
+   "need": "historical record"
+  },
+  {
+   "path": "experiments/exp18/results.json",
+   "exists": true,
+   "bytes": 4452,
+   "sha256": "c3bdc47b99f2dedd19a16bb9ab7ca0fddc931e8548ff50569a2dd163d4319d90",
+   "role": "evidence / configuration",
+   "need": "historical record"
+  },
+  {
+   "path": "experiments/exp17/equivalence.json",
+   "exists": true,
+   "bytes": 4347,
+   "sha256": "03856593c76b1ee08e03884b1b9b6a797d1b562e13e4a1f21ce272e58bbe3e2a",
+   "role": "evidence / configuration",
+   "need": "historical record"
+  },
+  {
+   "path": "experiments/exp19/equivalence.json",
+   "exists": true,
+   "bytes": 1534,
+   "sha256": "09df9d60e147fd3ed99bff389fa7ff75ae298d3935c7412eaa65ea73ddccf9d0",
+   "role": "evidence / configuration",
+   "need": "historical record"
+  },
+  {
+   "path": "reports/FINAL_MODEL_SELECTION.md",
+   "exists": true,
+   "bytes": 9065,
+   "sha256": "befc5414faf2ace9d2a631d17895ad82bf4fe9539e2bcd43997fb26dcad5e4a6",
+   "role": "evidence / configuration",
+   "need": "historical record"
+  },
+  {
+   "path": "requirements.txt",
+   "exists": true,
+   "bytes": 125,
+   "sha256": "6d5adfdaf7629cb79851f0f98e54c56383857da2cad79fc7a7acfc4484396682",
+   "role": "evidence / configuration",
+   "need": "historical record"
+  }
+ ],
+ "manifest_comparisons": [
+  {
+   "manifest": "submissions/sub005_exp16b/manifest.json:submission_sha256",
+   "path": "submissions/sub005_exp16b/submission.csv",
+   "recorded": "b4b14ef8c5d6ac9b87e138d2c115d8417eff6dce16c8a614bf35e7800c65266b",
+   "actual": "b4b14ef8c5d6ac9b87e138d2c115d8417eff6dce16c8a614bf35e7800c65266b",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/manifest.json:inputs.test_sha256",
+   "path": "data/raw/test.parquet",
+   "recorded": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+   "actual": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/manifest.json:inputs.assets",
+   "path": "data/processed/submission_bundle_v5/coconut.parquet",
+   "recorded": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+   "actual": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/manifest.json:inputs.assets",
+   "path": "data/processed/submission_bundle_v5/frag_index.parquet",
+   "recorded": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+   "actual": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/manifest.json:inputs.assets",
+   "path": "data/processed/submission_bundle_v5/frag_manifest.json",
+   "recorded": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+   "actual": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/manifest.json:inputs.assets",
+   "path": "data/processed/submission_bundle_v5/frag_masses.parquet",
+   "recorded": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+   "actual": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/manifest.json:inputs.assets",
+   "path": "data/processed/submission_bundle_v5/structure_map.parquet",
+   "recorded": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+   "actual": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/manifest.json:inputs.assets",
+   "path": "data/processed/submission_bundle_v5/sub005_settings.json",
+   "recorded": "60a7938867d8c3aa8bda287405119fe8f871a96211ece94393a17f40653ecbb4",
+   "actual": "60a7938867d8c3aa8bda287405119fe8f871a96211ece94393a17f40653ecbb4",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/assets_manifest.json",
+   "path": "data/processed/submission_bundle_v5/coconut.parquet",
+   "recorded": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+   "actual": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/assets_manifest.json (vs Kaggle upload folder)",
+   "path": "data/processed/kaggle_upload_v5/dataset/coconut.parquet",
+   "recorded": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+   "actual": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/assets_manifest.json",
+   "path": "data/processed/submission_bundle_v5/frag_index.parquet",
+   "recorded": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+   "actual": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/assets_manifest.json (vs Kaggle upload folder)",
+   "path": "data/processed/kaggle_upload_v5/dataset/frag_index.parquet",
+   "recorded": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+   "actual": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/assets_manifest.json",
+   "path": "data/processed/submission_bundle_v5/frag_manifest.json",
+   "recorded": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+   "actual": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/assets_manifest.json (vs Kaggle upload folder)",
+   "path": "data/processed/kaggle_upload_v5/dataset/frag_manifest.json",
+   "recorded": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+   "actual": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/assets_manifest.json",
+   "path": "data/processed/submission_bundle_v5/frag_masses.parquet",
+   "recorded": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+   "actual": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/assets_manifest.json (vs Kaggle upload folder)",
+   "path": "data/processed/kaggle_upload_v5/dataset/frag_masses.parquet",
+   "recorded": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+   "actual": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/assets_manifest.json",
+   "path": "data/processed/submission_bundle_v5/structure_map.parquet",
+   "recorded": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+   "actual": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/assets_manifest.json (vs Kaggle upload folder)",
+   "path": "data/processed/kaggle_upload_v5/dataset/structure_map.parquet",
+   "recorded": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+   "actual": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/assets_manifest.json",
+   "path": "data/processed/submission_bundle_v5/sub005_settings.json",
+   "recorded": "60a7938867d8c3aa8bda287405119fe8f871a96211ece94393a17f40653ecbb4",
+   "actual": "60a7938867d8c3aa8bda287405119fe8f871a96211ece94393a17f40653ecbb4",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub005_exp16b/assets_manifest.json (vs Kaggle upload folder)",
+   "path": "data/processed/kaggle_upload_v5/dataset/sub005_settings.json",
+   "recorded": "60a7938867d8c3aa8bda287405119fe8f871a96211ece94393a17f40653ecbb4",
+   "actual": "60a7938867d8c3aa8bda287405119fe8f871a96211ece94393a17f40653ecbb4",
+   "match": true
+  },
+  {
+   "manifest": "Kaggle output vs submissions/sub005_exp16b/manifest.json",
+   "path": "data/processed/kaggle_upload_v5/kaggle_output_v1/submission.csv",
+   "recorded": "b4b14ef8c5d6ac9b87e138d2c115d8417eff6dce16c8a614bf35e7800c65266b",
+   "actual": "b4b14ef8c5d6ac9b87e138d2c115d8417eff6dce16c8a614bf35e7800c65266b",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/manifest.json:submission_sha256",
+   "path": "submissions/sub006_exp18/submission.csv",
+   "recorded": "8cc705e2c96865dbe0001b7d7953e2e5abdde8c8e5cd743ed392664901d42362",
+   "actual": "8cc705e2c96865dbe0001b7d7953e2e5abdde8c8e5cd743ed392664901d42362",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/manifest.json:inputs.test_sha256",
+   "path": "data/raw/test.parquet",
+   "recorded": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+   "actual": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/manifest.json:inputs.assets",
+   "path": "data/processed/submission_bundle_v6/coconut.parquet",
+   "recorded": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+   "actual": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/manifest.json:inputs.assets",
+   "path": "data/processed/submission_bundle_v6/frag_index.parquet",
+   "recorded": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+   "actual": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/manifest.json:inputs.assets",
+   "path": "data/processed/submission_bundle_v6/frag_manifest.json",
+   "recorded": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+   "actual": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/manifest.json:inputs.assets",
+   "path": "data/processed/submission_bundle_v6/frag_masses.parquet",
+   "recorded": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+   "actual": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/manifest.json:inputs.assets",
+   "path": "data/processed/submission_bundle_v6/rerank_model.json",
+   "recorded": "a388e9ab05bbc2f1ff415c57a8cc2f568e2b28889c343f86c63d31f498b4feac",
+   "actual": "a388e9ab05bbc2f1ff415c57a8cc2f568e2b28889c343f86c63d31f498b4feac",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/manifest.json:inputs.assets",
+   "path": "data/processed/submission_bundle_v6/structure_map.parquet",
+   "recorded": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+   "actual": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/manifest.json:inputs.assets",
+   "path": "data/processed/submission_bundle_v6/sub006_settings.json",
+   "recorded": "bcfa8d9cf70f4b44a57bc7905d533cd898542ea9b20d774995cb45f440afcbf6",
+   "actual": "bcfa8d9cf70f4b44a57bc7905d533cd898542ea9b20d774995cb45f440afcbf6",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/assets_manifest.json",
+   "path": "data/processed/submission_bundle_v6/coconut.parquet",
+   "recorded": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+   "actual": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/assets_manifest.json (vs Kaggle upload folder)",
+   "path": "data/processed/kaggle_upload_v6/dataset/coconut.parquet",
+   "recorded": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+   "actual": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/assets_manifest.json",
+   "path": "data/processed/submission_bundle_v6/frag_index.parquet",
+   "recorded": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+   "actual": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/assets_manifest.json (vs Kaggle upload folder)",
+   "path": "data/processed/kaggle_upload_v6/dataset/frag_index.parquet",
+   "recorded": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+   "actual": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/assets_manifest.json",
+   "path": "data/processed/submission_bundle_v6/frag_manifest.json",
+   "recorded": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+   "actual": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/assets_manifest.json (vs Kaggle upload folder)",
+   "path": "data/processed/kaggle_upload_v6/dataset/frag_manifest.json",
+   "recorded": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+   "actual": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/assets_manifest.json",
+   "path": "data/processed/submission_bundle_v6/frag_masses.parquet",
+   "recorded": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+   "actual": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/assets_manifest.json (vs Kaggle upload folder)",
+   "path": "data/processed/kaggle_upload_v6/dataset/frag_masses.parquet",
+   "recorded": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+   "actual": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/assets_manifest.json",
+   "path": "data/processed/submission_bundle_v6/rerank_model.json",
+   "recorded": "a388e9ab05bbc2f1ff415c57a8cc2f568e2b28889c343f86c63d31f498b4feac",
+   "actual": "a388e9ab05bbc2f1ff415c57a8cc2f568e2b28889c343f86c63d31f498b4feac",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/assets_manifest.json (vs Kaggle upload folder)",
+   "path": "data/processed/kaggle_upload_v6/dataset/rerank_model.json",
+   "recorded": "a388e9ab05bbc2f1ff415c57a8cc2f568e2b28889c343f86c63d31f498b4feac",
+   "actual": "a388e9ab05bbc2f1ff415c57a8cc2f568e2b28889c343f86c63d31f498b4feac",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/assets_manifest.json",
+   "path": "data/processed/submission_bundle_v6/structure_map.parquet",
+   "recorded": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+   "actual": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/assets_manifest.json (vs Kaggle upload folder)",
+   "path": "data/processed/kaggle_upload_v6/dataset/structure_map.parquet",
+   "recorded": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+   "actual": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/assets_manifest.json",
+   "path": "data/processed/submission_bundle_v6/sub006_settings.json",
+   "recorded": "bcfa8d9cf70f4b44a57bc7905d533cd898542ea9b20d774995cb45f440afcbf6",
+   "actual": "bcfa8d9cf70f4b44a57bc7905d533cd898542ea9b20d774995cb45f440afcbf6",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub006_exp18/assets_manifest.json (vs Kaggle upload folder)",
+   "path": "data/processed/kaggle_upload_v6/dataset/sub006_settings.json",
+   "recorded": "bcfa8d9cf70f4b44a57bc7905d533cd898542ea9b20d774995cb45f440afcbf6",
+   "actual": "bcfa8d9cf70f4b44a57bc7905d533cd898542ea9b20d774995cb45f440afcbf6",
+   "match": true
+  },
+  {
+   "manifest": "Kaggle output vs submissions/sub006_exp18/manifest.json",
+   "path": "data/processed/kaggle_upload_v6/kaggle_output_v1/submission.csv",
+   "recorded": "8cc705e2c96865dbe0001b7d7953e2e5abdde8c8e5cd743ed392664901d42362",
+   "actual": "8cc705e2c96865dbe0001b7d7953e2e5abdde8c8e5cd743ed392664901d42362",
+   "match": true
+  },
+  {
+   "manifest": "data/processed/fragments_v1/frag_manifest.json",
+   "path": "data/processed/fragments_v1/frag_index.parquet",
+   "recorded": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+   "actual": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+   "match": true
+  },
+  {
+   "manifest": "data/processed/fragments_v1/frag_manifest.json",
+   "path": "data/processed/fragments_v1/frag_masses.parquet",
+   "recorded": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+   "actual": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+   "match": true
+  },
+  {
+   "manifest": "data/interim/coconut_manifest.json:input.sha256",
+   "path": "data/external/coconut/coconut_csv_lite-11-2026.zip",
+   "recorded": "81f3edc1731f01da289fe6b84d162667863e331d52041a781565e1af2eb79939",
+   "actual": "81f3edc1731f01da289fe6b84d162667863e331d52041a781565e1af2eb79939",
+   "match": true
+  },
+  {
+   "manifest": "submissions/sub002_exp05/manifest.json:submission_sha256",
+   "path": "submissions/sub002_exp05/submission.csv",
+   "recorded": "6731a5e844264171affb51a5048cf7b3651d7e2fef0a8ff91b3a9c049e89331e",
+   "actual": "6731a5e844264171affb51a5048cf7b3651d7e2fef0a8ff91b3a9c049e89331e",
+   "match": true
+  }
+ ]
+}
