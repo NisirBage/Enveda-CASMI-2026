@@ -22,17 +22,29 @@ from casmi.pipeline2 import MAX_GUESSES, _h
 
 
 class FragmentAsset:
-    def __init__(self, directory: str):
-        idx = pq.read_table(os.path.join(directory, "frag_index.parquet"))
+    def __init__(self, directory: str, prefix: str = "frag", only: set | None = None):
+        """prefix: file names {prefix}_index.parquet / {prefix}_masses.parquet. only: keep just these SMILES (others raise KeyError),
+        to bound memory for a large asset (sub007's PubChem fragments); masses are identical either way."""
+        idx = pq.read_table(os.path.join(directory, f"{prefix}_index.parquet"))
         for c in idx.column_names:
             if idx[c].null_count:
-                raise ValueError(f"frag_index.parquet: nulls in {c!r}")
-        self.row = {s: i for i, s in enumerate(idx["smiles"].to_pylist())}
-        self.start = idx["start"].to_numpy()
-        self.n = idx["n"].to_numpy()
-        self.masses_e5 = pq.read_table(os.path.join(directory, "frag_masses.parquet"))["mass_e5"].to_numpy()
-        if len(self.start) and int(self.start[-1] + self.n[-1]) != len(self.masses_e5):
+                raise ValueError(f"{prefix}_index.parquet: nulls in {c!r}")
+        masses = pq.read_table(os.path.join(directory, f"{prefix}_masses.parquet"))["mass_e5"].to_numpy()
+        start, n = idx["start"].to_numpy(), idx["n"].to_numpy()
+        if len(start) and int(start[-1] + n[-1]) != len(masses):
             raise ValueError("fragment index does not match the mass table")
+        smiles = idx["smiles"].to_pylist()
+        del idx
+        if only is None:
+            self.row = {s: i for i, s in enumerate(smiles)}
+            self.start, self.n, self.masses_e5 = start, n, masses
+            return
+        keep = [i for i, s in enumerate(smiles) if s in only]
+        self.row = {smiles[i]: j for j, i in enumerate(keep)}
+        self.n = n[keep] if keep else np.zeros(0, n.dtype)
+        self.start = (np.concatenate([[0], np.cumsum(self.n)[:-1]]) if keep else np.zeros(0)).astype(np.int64)
+        self.masses_e5 = (np.concatenate([masses[int(start[i]):int(start[i]) + int(n[i])] for i in keep]) if keep
+                          else np.zeros(0, masses.dtype))
 
     def masses(self, smiles: str) -> np.ndarray:
         i = self.row[smiles]  # KeyError if absent

@@ -70,8 +70,9 @@ def candidate_features(d: dict, spectra: list, masses_of, lam: float):
 
 
 class PairwiseLogistic:
-    def __init__(self, l2: float):
+    def __init__(self, l2: float, features: list | None = None):
         self.l2 = l2
+        self.features = list(features) if features is not None else FEATURES
         self.mu = None
         self.sd = None
         self.w = None
@@ -100,10 +101,40 @@ class PairwiseLogistic:
         return ((X - self.mu) / self.sd) @ self.w
 
     def to_dict(self):
-        return {"l2": self.l2, "mu": self.mu.tolist(), "sd": self.sd.tolist(), "w": self.w.tolist(), "features": FEATURES}
+        return {"l2": self.l2, "mu": self.mu.tolist(), "sd": self.sd.tolist(), "w": self.w.tolist(), "features": self.features}
 
     @classmethod
     def from_dict(cls, d):
-        m = cls(d["l2"])
+        m = cls(d["l2"], d.get("features"))
         m.mu, m.sd, m.w = np.array(d["mu"]), np.array(d["sd"]), np.array(d["w"])
         return m
+
+
+# ---- exp20: PubChem candidates (12 features) ------------------------------------------------------------------------------
+FEATURES_PC = FEATURES + ["is_pubchem"]
+
+
+def pubchem_rows(external: list, spectra: list, masses_of, lam: float):
+    """items [(base, ppm, 'pubchem', fast, smiles)] and an (n, 9) matrix of the per-candidate exp18 columns (base .. log_nfrag) for
+    PubChem candidates from pipeline2.score_external [(fast, smiles, s2, ppm, np_score)]; computed exactly as candidate_features."""
+    items, rows = [], []
+    for f, smi, s2, ppm, _ in external:
+        base = lam * s2
+        fr = masses_of(smi)
+        sf = [spectrum_features(mz, it, fr, md) for mz, it, md in spectra]
+        fv = [float(np.mean([s[j] for s in sf])) for j in range(5)] if sf else [0.0] * 5
+        items.append((base, ppm, "pubchem", f, smi))
+        rows.append([base, 0.0, abs(ppm), *fv, math.log1p(fr.size)])
+    return items, np.array(rows, dtype=float).reshape(len(rows), 9)
+
+
+def combine_pc(items_b: list, X11: np.ndarray, items_p: list, R: np.ndarray):
+    """Training + COCONUT items with their candidate_features matrix, plus PubChem items with pubchem_rows' matrix -> all items and
+    an (n, 12) matrix in FEATURES_PC order; rank percentiles recomputed over all candidates of the query."""
+    items = list(items_b) + list(items_p)
+    if not items:
+        return items, np.zeros((0, len(FEATURES_PC)))
+    B = np.vstack([np.asarray(X11, float).reshape(len(items_b), len(FEATURES))[:, :9], R.reshape(len(items_p), 9)])
+    isp = np.array([0.0] * len(items_b) + [1.0] * len(items_p))
+    X = np.column_stack([B, _pct(B[:, 0].tolist()), _pct(B[:, 3].tolist()), isp])
+    return items, X

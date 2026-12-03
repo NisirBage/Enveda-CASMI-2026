@@ -1,0 +1,161 @@
+{
+  "name": "sub007_exp20_probe",
+  "system": "exp20 probe: sub002 candidates + PubChem NP>=1, re-ranked by a pairwise logistic model on 12 RDKit-free features (precomputed fragments); exp20 rule NOT met - exploratory leaderboard probe",
+  "git_commit": "83ec01d2ca8db97aa2cec75da5f7dff1cbee0fbf",
+  "git_code_dirty": true,
+  "settings": {
+    "lambda": 1.5,
+    "model": "rerank_model_pc.json",
+    "pubchem": "pubchem_np1.parquet",
+    "pubchem_fragments_prefix": "pcfrag",
+    "source": {
+      "lambda": "submission_bundle_v2/sub002_settings.json (exp05)",
+      "model": "experiments/exp20/model.json (sha256 7687f50fa6a6; rule NOT met; probe)",
+      "pubchem": "data/processed/exp20/pubchem_np1.parquet (sha256 1cfa61d18fbe; sub003 asset rows with NP >= 1)",
+      "protocol": "experiments/exp20/PROBE_PROTOCOL.md (sha256 3ed449bc34a1)"
+    }
+  },
+  "config": {
+    "ppm_window": 10.0,
+    "ref_max_abs_ppm": 20.0,
+    "max_ref_per_candidate_mode": 16,
+    "nb_ref_per_molecule_mode": 2,
+    "nb_query_peaks": 50,
+    "nb_ref_peaks": 20,
+    "k_neighbours": 10,
+    "min_rel_intensity": 0.01,
+    "max_peaks": 50,
+    "precursor_margin": 1.6,
+    "fragment_tol": 0.01,
+    "lam": 1.0,
+    "seed": 20261116
+  },
+  "n_molecules": 400,
+  "n_guesses": 10000,
+  "guesses_by_source": {
+    "train": 7334,
+    "coconut": 2215,
+    "pubchem": 451
+  },
+  "rows_without_candidates_fallback_C": 0,
+  "rows_with_fewer_than_25": 0,
+  "duplicate_scoring_keys_within_rows": 8,
+  "runtime_seconds_local": 732.2,
+  "timings": {
+    "score_candidates": 566.2,
+    "pubchem_candidates": 5.5,
+    "load_fragments": 32.4,
+    "fragment_rerank": 128.0,
+    "merge_and_write": 0.0
+  },
+  "peak_memory_mb": 2213.8,
+  "inputs": {
+    "test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+    "assets": {
+      "coconut.parquet": {
+        "sha256": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+        "bytes": 40502679
+      },
+      "frag_index.parquet": {
+        "sha256": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+        "bytes": 15597449
+      },
+      "frag_manifest.json": {
+        "sha256": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+        "bytes": 1146
+      },
+      "frag_masses.parquet": {
+        "sha256": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+        "bytes": 180234743
+      },
+      "pcfrag_index.parquet": {
+        "sha256": "5bf9b27e0641807d53057325f88c3e411f075690647bcdb2fdcf0486386144e2",
+        "bytes": 44196790
+      },
+      "pcfrag_manifest.json": {
+        "sha256": "e3958b6688c5bf1182f3ee0eb947e90ad3e44dc7815c3503f718885ddccc32ba",
+        "bytes": 1070
+      },
+      "pcfrag_masses.parquet": {
+        "sha256": "ea63f636a8db4f8caa94fcab6e53abeeeb6370288181ce3a9684cb7a45ae7ae4",
+        "bytes": 454696063
+      },
+      "pubchem_np1.parquet": {
+        "sha256": "1cfa61d18fbed7fd446df714b8d060bed5d806bfa4b1f7ec41b4aa41b55e4908",
+        "bytes": 323686236
+      },
+      "rerank_model_pc.json": {
+        "sha256": "7687f50fa6a673b3e03d26df409eeccea731804d285a86859c833668eeb3630c",
+        "bytes": 1204
+      },
+      "structure_map.parquet": {
+        "sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+        "bytes": 25639119
+      },
+      "sub007_settings.json": {
+        "sha256": "f2fa35fa44478bd3a915456f6fe9f894c738602a26263396ae4b00038bf38366",
+        "bytes": 504
+      }
+    }
+  },
+  "submission_sha256": "65fd71071423be2f893729f98c5238ef56aa2fef67e0c4a3fbfee8c18456fcf5",
+  "validation": {
+    "exp20_selected_l2": "1000.0",
+    "decision": {
+      "E5_P050_gain": 0.2489,
+      "E5_P050_se": 0.0223,
+      "c1_E5_P050_gain_gt_2se": true,
+      "losses_coconut_c2": {
+        "E6_P050": 0.0103,
+        "E6_P070": 0.0068
+      },
+      "losses_class1": {
+        "E7": 0.0033,
+        "np_class1": 0.0011,
+        "e180_class1": 0.0006
+      },
+      "c2_E6_losses_le_0.01": false,
+      "c3_class1_losses_le_0.01": true,
+      "rule_met": false
+    },
+    "E5_P050": {
+      "sub006": 0.0111,
+      "model": 0.26,
+      "gain": 0.2489,
+      "se": 0.0223,
+      "better": 155,
+      "worse": 2,
+      "rank1_sub006": 3,
+      "rank1_model": 57,
+      "answer_in_pool": 296,
+      "mean_pubchem_in_top25": 8.04
+    },
+    "E6_P050": {
+      "sub006": 0.3028,
+      "model": 0.2925,
+      "gain": -0.0103,
+      "se": 0.0097,
+      "better": 55,
+      "worse": 84,
+      "rank1_sub006": 53,
+      "rank1_model": 53,
+      "answer_in_pool": 284,
+      "mean_pubchem_in_top25": 4.15
+    },
+    "E7": {
+      "sub006": 0.886,
+      "model": 0.8828,
+      "gain": -0.0033,
+      "se": 0.0041,
+      "better": 4,
+      "worse": 9,
+      "rank1_sub006": 261,
+      "rank1_model": 260,
+      "answer_in_pool": 295,
+      "mean_pubchem_in_top25": 3.8
+    }
+  },
+  "probe_protocol": "experiments/exp20/PROBE_PROTOCOL.md",
+  "note": "local test.parquet consists of training examples; this file checks format/runtime only",
+  "leaderboard": null
+}

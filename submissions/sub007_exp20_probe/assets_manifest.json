@@ -1,0 +1,61 @@
+{
+  "script": "scripts/build_sub007_bundle.py",
+  "settings": {
+    "lambda": 1.5,
+    "model": "rerank_model_pc.json",
+    "pubchem": "pubchem_np1.parquet",
+    "pubchem_fragments_prefix": "pcfrag",
+    "source": {
+      "lambda": "submission_bundle_v2/sub002_settings.json (exp05)",
+      "model": "experiments/exp20/model.json (sha256 7687f50fa6a6; rule NOT met; probe)",
+      "pubchem": "data/processed/exp20/pubchem_np1.parquet (sha256 1cfa61d18fbe; sub003 asset rows with NP >= 1)",
+      "protocol": "experiments/exp20/PROBE_PROTOCOL.md (sha256 3ed449bc34a1)"
+    }
+  },
+  "outputs": {
+    "coconut.parquet": {
+      "sha256": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+      "bytes": 40502679
+    },
+    "frag_index.parquet": {
+      "sha256": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+      "bytes": 15597449
+    },
+    "frag_manifest.json": {
+      "sha256": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+      "bytes": 1146
+    },
+    "frag_masses.parquet": {
+      "sha256": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+      "bytes": 180234743
+    },
+    "pcfrag_index.parquet": {
+      "sha256": "5bf9b27e0641807d53057325f88c3e411f075690647bcdb2fdcf0486386144e2",
+      "bytes": 44196790
+    },
+    "pcfrag_manifest.json": {
+      "sha256": "e3958b6688c5bf1182f3ee0eb947e90ad3e44dc7815c3503f718885ddccc32ba",
+      "bytes": 1070
+    },
+    "pcfrag_masses.parquet": {
+      "sha256": "ea63f636a8db4f8caa94fcab6e53abeeeb6370288181ce3a9684cb7a45ae7ae4",
+      "bytes": 454696063
+    },
+    "pubchem_np1.parquet": {
+      "sha256": "1cfa61d18fbed7fd446df714b8d060bed5d806bfa4b1f7ec41b4aa41b55e4908",
+      "bytes": 323686236
+    },
+    "rerank_model_pc.json": {
+      "sha256": "7687f50fa6a673b3e03d26df409eeccea731804d285a86859c833668eeb3630c",
+      "bytes": 1204
+    },
+    "structure_map.parquet": {
+      "sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+      "bytes": 25639119
+    },
+    "sub007_settings.json": {
+      "sha256": "f2fa35fa44478bd3a915456f6fe9f894c738602a26263396ae4b00038bf38366",
+      "bytes": 504
+    }
+  }
+}

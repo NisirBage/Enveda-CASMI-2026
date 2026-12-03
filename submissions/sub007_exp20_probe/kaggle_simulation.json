@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "wall_seconds": 481.4,
+  "peak_working_set_mb": 1860.4,
+  "peak_commit_mb": 4573.1,
+  "rdkit_loaded": false,
+  "exit_code": 0,
+  "process_wall_seconds": 482.5,
+  "working_dir_bytes": 429789,
+  "temp_dir_bytes": 0,
+  "input_dir_bytes": 4122739309,
+  "input_unchanged_bytes": true,
+  "stdout_tail": "C:\\Users\\BIT\\AppData\\Local\\Temp\\claude_kaggle_sim7\\input\\enveda-casmi26\\train.parquet\nC:\\Users\\BIT\\AppData\\Local\\Temp\\claude_kaggle_sim7\\input\\enveda-casmi26\\test.parquet\nC:\\Users\\BIT\\AppData\\Local\\Temp\\claude_kaggle_sim7\\input\\casmi26-bundle-v7\nC:\\Users\\BIT\\AppData\\Local\\Temp\\claude_kaggle_sim7\\input\\casmi26-bundle-v7\n{'lambda': 1.5, 'model': 'rerank_model_pc.json', 'pubchem': 'pubchem_np1.parquet', 'pubchem_fragments_prefix': 'pcfrag', 'source': {'lambda': 'submission_bundle_v2/sub002_settings.json (exp05)', 'model': 'experiments/exp20/model.json (sha256 7687f50fa6a6; rule NOT met; probe)', 'pubchem': 'data/processed/exp20/pubchem_np1.parquet (sha256 1cfa61d18fbe; sub003 asset rows with NP >= 1)', 'protocol': 'experiments/exp20/PROBE_PROTOCOL.md (sha256 3ed449bc34a1)'}}\n[    2.8s] train metadata: 2,539,608 spectra; candidate pool 274,195 structures\n[   41.4s] reference spectra: 204,202 class-1, 707,001 neighbour-index (835,473 distinct)\n[  229.0s] loaded peaks (204,202 class-1, 707,001 index)\n[  238.6s] neighbour index: 497,367 positive / 209,634 negative spectra\n[  346.9s] scored 400 molecules\nscored training + COCONUT in 349s\nPubChem candidates in 353s\nwrote 400 rows in 480s\nsubmission.csv passes format checks; guesses by source: {'train': 7334, 'coconut': 2215, 'pubchem': 451}\nSIMRESULT {\"status\": \"ok\", \"wall_seconds\": 481.4, \"peak_working_set_mb\": 1860.4, \"peak_commit_mb\": 4573.1, \"rdkit_loaded\": false}\n",
+  "stderr_tail": ""
+}

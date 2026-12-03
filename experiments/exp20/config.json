@@ -1,0 +1,37 @@
+{
+  "experiment": "exp20",
+  "parents": ["exp10", "exp18", "exp19"],
+  "title": "PubChem candidates (NP >= 1) added to the exp18 learned reranker; judged against sub006 on fresh family-disjoint PubChem-only and COCONUT sets",
+  "baseline": "sub006 = training + COCONUT candidates ranked by the exp18 model (experiments/exp18/model.json, unchanged); PubChem candidates absent",
+  "hypothesis": "With fragment-explanation features and a PubChem indicator, a retrained pairwise reranker can place PubChem-only class-2 answers (0 for sub006 by construction) without the crowding-out cost that sank sub003 (exp10: -0.019 COCONUT class 2, -0.021 np_class1; exp15: cost grows to -0.031 at P050). Null: either no PubChem-only gain beyond 2 SE, or a cost > 0.01 on COCONUT class 2 or class 1.",
+  "candidates": {
+    "training_and_coconut": "as sub006 (casmi.pipeline2 score_candidates, lambda 1.5)",
+    "pubchem": "submission_bundle_v3/pubchem.parquet rows with np_score >= 1.0 (2,319,979 structures; fixed, not tuned: deployability of a fragment asset and the NP-like test domain), within 10 ppm of the estimated neutral mass, skipping fast keys already present as training or COCONUT candidates (pipeline2.score_external, unchanged); base = lambda * s2 against the same masked neighbours"
+  },
+  "features": "the 11 exp18 features (casmi.rerank_features definitions; pct_base and pct_fsqrt computed over all candidates of the query including PubChem) plus is_pubchem (1 for PubChem candidates). is_coconut stays 1 only for COCONUT candidates. Fragments: casmi.fragments.fragment_masses (unchanged) - training/COCONUT from data/processed/fragments_v1; PubChem computed with the same function for window candidates and cached by SMILES",
+  "model": "PairwiseLogistic (exp18 code, unchanged) on 12 standardized features; ranking by (-score, |ppm|, hash), top 25, padded as pipeline2.merge",
+  "training_labels": "positive = training: scoring key; COCONUT or PubChem: fast key equal to one of the answer's standard InChIKey14s. Queries without a positive are skipped for training only.",
+  "sets": {
+    "pool": "exp18's rules: non-timsTOF test-adduct public-library spectra (|error| <= 20 ppm, no enveda library); molecule NP >= 1; mass 157-1159 Da; not in any splits_v5 query set, exp15 population or any exp16/exp16b/exp18 set (T, G1, E1, E2, E3, E4, TR2a, TR2b, TR1)",
+    "family_block": "evaluation sets E5, E6, E7 are family-disjoint (no Tanimoto >= 0.5, exp18 relatives()) from every answer of T, G1, E1, E2, E3, E4, TR2a, TR2b, TR1 and from each other's training sets; new training sets are family-disjoint from E5, E6, E7",
+    "pubchem_only": "no standard InChIKey14 of the molecule in COCONUT (fast key) and at least one in the PubChem NP >= 1 asset",
+    "E5": "evaluation, PubChem-only class 2: 300 molecules, sha1(seed:exp20_e5:key); masks P050 (primary) and P070",
+    "E6": "evaluation, COCONUT class 2: 300 molecules in COCONUT, sha1(seed:exp20_e6:key); masks P050 and P070",
+    "E7": "evaluation, class 1: 300 molecules with spectra in >= 2 libraries, built as exp18 E4, sha1(seed:exp20_e7:key)",
+    "TRPa": "training, PubChem-only class 2 at P050: 600 molecules, sha1(seed:exp20_trpa:key)",
+    "TRPb": "training, PubChem-only class 2 at P070: 600 further molecules, sha1(seed:exp20_trpb:key)",
+    "reused_for_training": "all exp18 training queries (TR2a_P050, TR2b_P070, T_P050, E2_P050, E2_P070, TR1, G1, E1) plus exp18's evaluation sets E3_P050, E3_P070, E4 (their exp18 role is finished; E5-E7 are family-disjoint from them); each rescored with PubChem candidates added",
+    "query_rows": "as exp18 (up to 16 spectra per molecule; class-1 sets: one library by sha1 order)",
+    "guards": "np_class1 and e180_class1 (timsTOF), as in exp18, with PubChem candidates added"
+  },
+  "selection": "L2 in {1, 10, 100, 1000} by 5-fold CV grouped by molecule (fold = sha1(seed:exp20_fold:key) mod 5) over all training queries. Qualify: class-1 CV MRR and COCONUT-class-2 CV MRR each at most 0.01 below sub006 (exp18 model, no PubChem) on the same CV queries. Select the qualifying strength with the highest CV MRR over all class-2 training queries (COCONUT and PubChem-only pooled); ties to the larger strength. If none qualifies, null result.",
+  "decision_rule": "Adopt for a submission candidate only if, for the final model (all training queries, selected strength), versus sub006: (1) E5 P050 gain > 2 paired SE; (2) loss <= 0.01 on E6 P050 and on E6 P070; (3) loss <= 0.01 on E7, np_class1 and e180_class1. Official-key matching for same-composition top-25 candidates (training, COCONUT and PubChem). Leaderboard not used.",
+  "reported_not_decisive": "E5 P070; answer-in-pool coverage; mean PubChem entries in the top 25 per set; a mixture estimate using the exp15 post-hoc shares (descriptive only)",
+  "limitations_stated_in_advance": [
+    "Fresh sets are public-library (non-timsTOF) spectra; np_class1 and e180_class1 are reused timsTOF guards only.",
+    "The leaderboard benefit depends on the hidden PubChem-only share, which sub003's result (0.225 vs 0.237) suggests is small or hard to reach; the guards bound the cost, not the gain.",
+    "PubChem is restricted to NP >= 1; drug-like PubChem-only molecules (exp15 population B) are out of scope."
+  ],
+  "deployment_if_met": "fragment asset for the 2,319,979 PubChem NP >= 1 structures (same function, RDKit offline), PubChem NP >= 1 table subset, model JSON; RDKit-free inference; equivalence with this run on E5/E6/E7 and guards; offline simulation; one pre-specified submission with approval",
+  "seed": 20261116
+}

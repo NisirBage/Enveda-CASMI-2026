@@ -1,0 +1,43 @@
+[    0.0s] config sha256 1003f44c7671a955cb7b25c438391c2d777c33a28273cc38a8b66e2973d0aba4  (peak 64 MB)
+[    7.4s] pubchem NP>=1: 2,319,979 rows, 2,319,979 distinct fast keys  (peak 1984 MB)
+[   16.0s] base pool 11,273; COCONUT 6,283; PubChem-only 2,435  (peak 1984 MB)
+[   19.1s] blocked by previous families (T, G1, E1, E2, E3, E4, TR2a, TR2b, TR1): 23,794 keys  (peak 1984 MB)
+[   19.8s] sets {"E5": {"molecules": 300, "queries": 978}, "E6": {"molecules": 300, "queries": 2537}, "E7": {"molecules": 300, "queries": 1716}, "TRPa": {"molecules": 600, "queries": 2982}, "TRPb": {"molecules": 600, "queries": 2686}} pools {"pubchem_only_unblocked_B0": 432, "pubchem_only_for_training_after_B1": 1834} disjoint {"E5_E6_E7_vs_prev_families": true, "TRP_vs_E5_E6_E7_families": true, "new_sets_pairwise_disjoint": true, "E5_TRP_all_pubchem_only": true, "E6_all_in_coconut": true, "blocked_keys_B0": 23794, "blocked_keys_B1": 4713}  (peak 1984 MB)
+    TRPa_P050 [    3.5s] train metadata: 2,539,608 spectra; candidate pool 260,304 structures
+    TRPa_P050 [   36.4s] reference spectra: 20,406 class-1, 681,547 neighbour-index (695,193 distinct)
+    TRPa_P050 [  178.5s] loaded peaks (20,406 class-1, 681,547 index)
+    TRPa_P050 [  190.3s] neighbour index: 482,828 positive / 198,719 negative spectra
+    TRPa_P050 [  269.3s] scored 600 molecules
+[  641.3s] scored TRPa_P050: 600 molecules; leakage {"excluded_keys": 13891, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}  (peak 1984 MB)
+    TRPb_P070 [    3.7s] train metadata: 2,539,608 spectra; candidate pool 265,772 structures
+    TRPb_P070 [   41.4s] reference spectra: 19,158 class-1, 691,690 neighbour-index (704,349 distinct)
+    TRPb_P070 [  181.7s] loaded peaks (19,158 class-1, 691,690 index)
+    TRPb_P070 [  194.7s] neighbour index: 489,578 positive / 202,112 negative spectra
+    TRPb_P070 [  267.9s] scored 600 molecules
+[ 1268.9s] scored TRPb_P070: 600 molecules; leakage {"excluded_keys": 8423, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}  (peak 2179 MB)
+    E5_P050 [    4.2s] train metadata: 2,539,608 spectra; candidate pool 271,114 structures
+    E5_P050 [   42.4s] reference spectra: 34,716 class-1, 701,932 neighbour-index (725,033 distinct)
+    E5_P050 [  192.7s] loaded peaks (34,716 class-1, 701,932 index)
+    E5_P050 [  204.8s] neighbour index: 493,153 positive / 208,779 negative spectra
+    E5_P050 [  258.1s] scored 300 molecules
+[ 1544.0s] scored E5_P050: 300 molecules; leakage {"excluded_keys": 3081, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}  (peak 2179 MB)
+    E5_P070 [    4.1s] train metadata: 2,539,608 spectra; candidate pool 273,250 structures
+    E5_P070 [   45.3s] reference spectra: 34,979 class-1, 705,611 neighbour-index (728,891 distinct)
+    E5_P070 [  191.5s] loaded peaks (34,979 class-1, 705,611 index)
+    E5_P070 [  205.6s] neighbour index: 496,234 positive / 209,377 negative spectra
+    E5_P070 [  265.8s] scored 300 molecules
+[ 1831.1s] scored E5_P070: 300 molecules; leakage {"excluded_keys": 945, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}  (peak 2179 MB)
+    E6_P050 [    4.3s] train metadata: 2,539,608 spectra; candidate pool 273,315 structures
+    E6_P050 [   43.0s] reference spectra: 47,041 class-1, 704,994 neighbour-index (736,235 distinct)
+    E6_P050 [  194.9s] loaded peaks (47,041 class-1, 704,994 index)
+    E6_P050 [  210.8s] neighbour index: 496,037 positive / 208,957 negative spectra
+    E6_P050 [  335.7s] scored 300 molecules
+[ 2183.9s] scored E6_P050: 300 molecules; leakage {"excluded_keys": 880, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}  (peak 2179 MB)
+    E6_P070 [    4.3s] train metadata: 2,539,608 spectra; candidate pool 273,803 structures
+    E6_P070 [   44.5s] reference spectra: 47,502 class-1, 706,085 neighbour-index (737,678 distinct)
+    E6_P070 [  196.9s] loaded peaks (47,502 class-1, 706,085 index)
+    E6_P070 [  217.9s] neighbour index: 496,732 positive / 209,353 negative spectra
+    E6_P070 [  343.3s] scored 300 molecules
+[ 2546.2s] scored E6_P070: 300 molecules; leakage {"excluded_keys": 392, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}  (peak 2179 MB)
+    E7 [    4.4s] train metadata: 2,539,608 spectra; candidate pool 274,195 structures
+    E7 [   48.3s] reference spectra: 51,704 class-1, 706,932 neighbour-index (742,117 distinct)

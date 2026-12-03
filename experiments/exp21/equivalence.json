@@ -1,0 +1,83 @@
+{
+  "reference": "exp20 (results.json, per_molecule.csv, data/processed/exp20 caches)",
+  "bundle_settings": {
+    "lambda": 1.5,
+    "model": "rerank_model_pc.json",
+    "pubchem": "pubchem_np1.parquet",
+    "pubchem_fragments_prefix": "pcfrag",
+    "source": {
+      "lambda": "submission_bundle_v2/sub002_settings.json (exp05)",
+      "model": "experiments/exp20/model.json (sha256 7687f50fa6a6; rule NOT met; probe)",
+      "pubchem": "data/processed/exp20/pubchem_np1.parquet (sha256 1cfa61d18fbe; sub003 asset rows with NP >= 1)",
+      "protocol": "experiments/exp20/PROBE_PROTOCOL.md (sha256 3ed449bc34a1)"
+    }
+  },
+  "sets": {
+    "E5_P050": {
+      "queries": 300,
+      "pubchem_candidates_equal": 300,
+      "features_equal": 300,
+      "ranks_equal_committed": 300,
+      "mrr_deploy": 0.2599796494312984,
+      "mrr_exp20": 0.26,
+      "official_mrr_deploy": 0.2599796494312984
+    },
+    "E5_P070": {
+      "queries": 300,
+      "pubchem_candidates_equal": 300,
+      "features_equal": 300,
+      "ranks_equal_committed": 300,
+      "mrr_deploy": 0.26918920055555534,
+      "mrr_exp20": 0.2692,
+      "official_mrr_deploy": 0.26918920055555534
+    },
+    "E6_P050": {
+      "queries": 300,
+      "pubchem_candidates_equal": 300,
+      "features_equal": 300,
+      "ranks_equal_committed": 300,
+      "mrr_deploy": 0.29253339421953634,
+      "mrr_exp20": 0.2925,
+      "official_mrr_deploy": 0.29253339421953634
+    },
+    "E6_P070": {
+      "queries": 300,
+      "pubchem_candidates_equal": 300,
+      "features_equal": 300,
+      "ranks_equal_committed": 300,
+      "mrr_deploy": 0.3200435473325028,
+      "mrr_exp20": 0.32,
+      "official_mrr_deploy": 0.3200435473325028
+    },
+    "E7": {
+      "queries": 300,
+      "pubchem_candidates_equal": 300,
+      "features_equal": 300,
+      "ranks_equal_committed": 300,
+      "mrr_deploy": 0.8827638868412861,
+      "mrr_exp20": 0.8828,
+      "official_mrr_deploy": 0.8827638868412861
+    },
+    "np_class1": {
+      "queries": 250,
+      "pubchem_candidates_equal": 250,
+      "features_equal": 250,
+      "ranks_equal_committed": 250,
+      "mrr_deploy": 0.8542262187485716,
+      "mrr_exp20": 0.8542,
+      "official_mrr_deploy": 0.8542262187485716
+    },
+    "e180_class1": {
+      "queries": 500,
+      "pubchem_candidates_equal": 500,
+      "features_equal": 500,
+      "ranks_equal_committed": 500,
+      "mrr_deploy": 0.9068746031746032,
+      "mrr_exp20": 0.9069,
+      "official_mrr_deploy": 0.9068746031746032
+    }
+  },
+  "all_identical": true,
+  "runtime_seconds": 3727.1,
+  "peak_memory_mb": 2375.6
+}

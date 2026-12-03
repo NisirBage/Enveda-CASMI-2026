@@ -1,0 +1,31 @@
+[{"stream_name":"stderr","time":8.484332226,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.484384357,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.48439257,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.484397916,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.230438744,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.230505553,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.230512708,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.230516176,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.917793875,"data":"/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet\n"}
+,{"stream_name":"stdout","time":11.917843293,"data":"/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/test.parquet\n"}
+,{"stream_name":"stdout","time":11.917848207,"data":"/kaggle/input/datasets/nisirsanangbage/casmi26-bundle-v7\n"}
+,{"stream_name":"stdout","time":11.917852442000001,"data":"/kaggle/input/datasets/nisirsanangbage/casmi26-bundle-v7\n"}
+,{"stream_name":"stdout","time":13.614342694,"data":"{'lambda': 1.5, 'model': 'rerank_model_pc.json', 'pubchem': 'pubchem_np1.parquet', 'pubchem_fragments_prefix': 'pcfrag', 'source': {'lambda': 'submission_bundle_v2/sub002_settings.json (exp05)', 'model': 'experiments/exp20/model.json (sha256 7687f50fa6a6; rule NOT met; probe)', 'pubchem': 'data/processed/exp20/pubchem_np1.parquet (sha256 1cfa61d18fbe; sub003 asset rows with NP \u003e= 1)', 'protocol': 'experiments/exp20/PROBE_PROTOCOL.md (sha256 3ed449bc34a1)'}}\n"}
+,{"stream_name":"stdout","time":24.416310188,"data":"[    3.5s] train metadata: 2,539,608 spectra; candidate pool 274,195 structures\n"}
+,{"stream_name":"stdout","time":40.356094915,"data":"[   25.3s] reference spectra: 204,202 class-1, 707,001 neighbour-index (835,473 distinct)\n"}
+,{"stream_name":"stdout","time":376.344714095,"data":"[  361.1s] loaded peaks (204,202 class-1, 707,001 index)\n"}
+,{"stream_name":"stdout","time":381.876589544,"data":"[  366.9s] neighbour index: 497,367 positive / 209,634 negative spectra\n"}
+,{"stream_name":"stdout","time":496.436273338,"data":"[  481.1s] scored 400 molecules\n"}
+,{"stream_name":"stdout","time":496.436324473,"data":"scored training + COCONUT in 483s\n"}
+,{"stream_name":"stdout","time":1054.675991076,"data":"PubChem candidates in 1041s\n"}
+,{"stream_name":"stdout","time":1177.762165586,"data":"wrote 400 rows in 1164s\n"}
+,{"stream_name":"stdout","time":1177.800362625,"data":"submission.csv passes format checks; guesses by source: {'train': 7334, 'coconut': 2215, 'pubchem': 451}\n"}
+,{"stream_name":"stderr","time":1181.862950976,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1181.862990322,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1182.065683317,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1182.065707464,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1183.063829002,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1183.152814689,"data":"[NbConvertApp] Writing 9226 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1186.493589494,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1187.147411926,"data":"[NbConvertApp] Writing 295320 bytes to __results__.html\n"}
+]
