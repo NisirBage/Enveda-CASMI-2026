@@ -1,0 +1,192 @@
+{
+  "config_sha256": "af282e1702c71e885b5a9d2c28dbf41ad89bc817e8ce9937a10ccf59a8f1863d",
+  "leakage": {
+    "E8_P050": {
+      "excluded_keys": 1095,
+      "excluded_in_neighbours": 0,
+      "excluded_in_training_candidates": 0
+    },
+    "E8_P070": {
+      "excluded_keys": 554,
+      "excluded_in_neighbours": 0,
+      "excluded_in_training_candidates": 0
+    }
+  },
+  "fp_model_sha256": "fbab34481fe3a4e7d7b3169d91e23516684c1606ba25397d735986aca7ab82d2",
+  "candidate_fingerprints_missing": {
+    "train": 0,
+    "coconut": 0
+  },
+  "queries_without_spectra": {
+    "E8_P050": 2,
+    "E8_P070": 2,
+    "E9": 1,
+    "T_P050": 0,
+    "E2_P050": 0,
+    "E2_P070": 0,
+    "G1": 0,
+    "E1": 1,
+    "TR2a_P050": 0,
+    "TR2b_P070": 0,
+    "E3_P050": 1,
+    "E3_P070": 1,
+    "TR1": 0,
+    "E4": 0,
+    "E6_P050": 1,
+    "E6_P070": 1,
+    "E7": 0,
+    "np_class1": 0,
+    "e180_class1": 0
+  },
+  "training_queries": {
+    "total": 5100,
+    "with_positive": 4902,
+    "by_class": {
+      "c1": 1800,
+      "c2": 3300
+    }
+  },
+  "cv": {
+    "1.0": {
+      "cv_c1_mrr": 0.8573482874978962,
+      "sub006_c1_mrr": 0.8605555905076372,
+      "cv_c2_mrr": 0.34445773426865645,
+      "sub006_c2_mrr": 0.34075263969099456
+    },
+    "10.0": {
+      "cv_c1_mrr": 0.8577186578682664,
+      "sub006_c1_mrr": 0.8605555905076372,
+      "cv_c2_mrr": 0.34419863954923274,
+      "sub006_c2_mrr": 0.34075263969099456
+    },
+    "100.0": {
+      "cv_c1_mrr": 0.8575858099648516,
+      "sub006_c1_mrr": 0.8605555905076372,
+      "cv_c2_mrr": 0.34473988853007287,
+      "sub006_c2_mrr": 0.34075263969099456
+    },
+    "1000.0": {
+      "cv_c1_mrr": 0.8573943875885137,
+      "sub006_c1_mrr": 0.8605555905076372,
+      "cv_c2_mrr": 0.3462091244088531,
+      "sub006_c2_mrr": 0.34075263969099456
+    }
+  },
+  "qualifying_l2": [
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "selected_l2": 1000.0,
+  "model": {
+    "l2": 1000.0,
+    "weights": {
+      "base": 0.8548,
+      "is_coconut": -0.2072,
+      "abs_ppm": -1.104,
+      "f_sqrt": 0.2114,
+      "f_count": -0.2314,
+      "f_int": 0.4573,
+      "f_noshift": 0.2791,
+      "f_top5": 0.291,
+      "log_nfrag": -0.8742,
+      "pct_base": 0.2917,
+      "pct_fsqrt": 0.4368,
+      "fp_tani": 0.1468,
+      "fp_ll": -0.185,
+      "pct_fptani": -0.085
+    }
+  },
+  "sub006_equals_deployed_rerank_model": {
+    "E8_P050": true,
+    "E8_P070": true,
+    "E9": true,
+    "np_class1": true,
+    "e180_class1": true
+  },
+  "results": {
+    "E8_P050": {
+      "sub006": 0.2703,
+      "model": 0.2775,
+      "gain": 0.0073,
+      "se": 0.0037,
+      "better": 74,
+      "worse": 48,
+      "rank1_sub006": 73,
+      "rank1_model": 77,
+      "answer_in_pool": 424,
+      "answer_fp_tani_rank_median": 22.0
+    },
+    "E8_P070": {
+      "sub006": 0.2804,
+      "model": 0.2903,
+      "gain": 0.0099,
+      "se": 0.0038,
+      "better": 82,
+      "worse": 44,
+      "rank1_sub006": 77,
+      "rank1_model": 82,
+      "answer_in_pool": 424,
+      "answer_fp_tani_rank_median": 22.0
+    },
+    "E9": {
+      "sub006": 0.8478,
+      "model": 0.8466,
+      "gain": -0.0011,
+      "se": 0.005,
+      "better": 4,
+      "worse": 17,
+      "rank1_sub006": 244,
+      "rank1_model": 245,
+      "answer_in_pool": 298,
+      "answer_fp_tani_rank_median": 11.0
+    },
+    "np_class1": {
+      "sub006": 0.8553,
+      "model": 0.8565,
+      "gain": 0.0012,
+      "se": 0.0066,
+      "better": 9,
+      "worse": 18,
+      "rank1_sub006": 195,
+      "rank1_model": 197,
+      "answer_in_pool": 250,
+      "answer_fp_tani_rank_median": 5.0
+    },
+    "e180_class1": {
+      "sub006": 0.9074,
+      "model": 0.9065,
+      "gain": -0.0009,
+      "se": 0.0032,
+      "better": 8,
+      "worse": 11,
+      "rank1_sub006": 426,
+      "rank1_model": 425,
+      "answer_in_pool": 500,
+      "answer_fp_tani_rank_median": 2.0
+    }
+  },
+  "decision": {
+    "E8_P050_gain": 0.0073,
+    "E8_P050_se": 0.0037,
+    "c1_E8_P050_gain_gt_2se": false,
+    "loss_E8_P070": -0.0099,
+    "losses_class1": {
+      "E9": 0.0011,
+      "np_class1": -0.0012,
+      "e180_class1": 0.0009
+    },
+    "c2_E8_P070_loss_le_0.01": true,
+    "c3_class1_losses_le_0.01": true,
+    "rule_met": false
+  },
+  "mixture_descriptive": 0.002,
+  "peak_memory_mb": 2201.0,
+  "versions": {
+    "python": "3.13.7",
+    "rdkit": "2026.03.3",
+    "pyarrow": "26.0.1",
+    "numpy": "2.5.4"
+  }
+}

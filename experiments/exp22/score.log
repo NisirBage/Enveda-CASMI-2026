@@ -1,0 +1,19 @@
+[    0.0s] config sha256 af282e1702c71e885b5a9d2c28dbf41ad89bc817e8ce9937a10ccf59a8f1863d  (peak 63 MB)
+    E8_P050 [    5.0s] train metadata: 2,539,608 spectra; candidate pool 273,100 structures
+    E8_P050 [   37.5s] reference spectra: 70,756 class-1, 704,710 neighbour-index (752,175 distinct)
+    E8_P050 [  238.3s] loaded peaks (70,756 class-1, 704,710 index)
+    E8_P050 [  250.7s] neighbour index: 495,706 positive / 209,004 negative spectra
+    E8_P050 [  407.2s] scored 451 molecules
+[  431.1s] scored E8_P050: 451 molecules; leakage {"excluded_keys": 1095, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}  (peak 2114 MB)
+    E8_P070 [    4.3s] train metadata: 2,539,608 spectra; candidate pool 273,641 structures
+    E8_P070 [   44.3s] reference spectra: 71,446 class-1, 705,917 neighbour-index (753,911 distinct)
+    E8_P070 [  228.1s] loaded peaks (71,446 class-1, 705,917 index)
+    E8_P070 [  241.3s] neighbour index: 496,553 positive / 209,364 negative spectra
+    E8_P070 [  401.5s] scored 451 molecules
+[  851.2s] scored E8_P070: 451 molecules; leakage {"excluded_keys": 554, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}  (peak 2114 MB)
+    E9 [    4.3s] train metadata: 2,539,608 spectra; candidate pool 274,195 structures
+    E9 [   43.1s] reference spectra: 42,727 class-1, 706,947 neighbour-index (736,676 distinct)
+    E9 [  215.5s] loaded peaks (42,727 class-1, 706,947 index)
+    E9 [  227.3s] neighbour index: 497,347 positive / 209,600 negative spectra
+    E9 [  312.3s] scored 300 molecules
+[ 1183.7s] scored {"E8_P050": 451, "E8_P070": 451, "E9": 300, "T_P050": 300, "E2_P050": 300, "E2_P070": 300, "G1": 300, "E1": 300, "TR2a_P050": 600, "TR2b_P070": 600, "E3_P050": 300, "E3_P070": 300, "TR1": 600, "E4": 300, "E6_P050": 300, "E6_P070": 300, "E7": 300, "np_class1": 250, "e180_class1": 500}  (peak 2114 MB)

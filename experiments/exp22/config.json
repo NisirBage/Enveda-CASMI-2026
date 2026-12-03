@@ -1,0 +1,41 @@
+{
+  "experiment": "exp22",
+  "parents": ["exp18", "exp19", "exp20"],
+  "written": "2026-12-03, before any fingerprint model was trained or any exp22 set was scored",
+  "title": "Spectrum-to-fingerprint model (numpy MLP) as new reranker features; judged against sub006 on fresh family-disjoint COCONUT and class-1 sets",
+  "baseline": "sub006 = training + COCONUT candidates ranked by the exp18 model (experiments/exp18/model.json, unchanged). sub007 (exp20, PubChem) is not the baseline: its probe estimated a PubChem-only share of about 0.01.",
+  "hypothesis": "A model that learns peak-substructure associations from all training spectra adds information that analog transfer and fragment explanation lack when the answer has no close relative in the reference (P050). Null: no E8 P050 gain beyond 2 paired SE over sub006, or a loss > 0.01 on any guard.",
+  "fingerprint_model": {
+    "target": "Morgan radius 2, 2048 bits (casmi.fingerprints; the structure_map fp column) of the spectrum's normalized_smiles",
+    "input": "per spectrum, cleaned exactly as pipeline2 (casmi.spectra.clean_spectrum with Config min_rel_intensity 0.01, max_peaks 50, precursor_margin 1.6); w = sqrt(relative intensity). Dense vector: (a) 1200 bins of floor(m/z) in [0, 1200) holding the sum of w; (b) 1200 bins holding the sum of w * (m/z - floor(m/z)); (c) 500 bins of floor(precursor_mz - m/z) in [0, 500) holding the sum of w; (d) ionization mode positive (0/1); one-hot adduct over the 10 test adducts + [2M+Na]+, [2M+H]+, [2M-H]- + other (14); precursor_mz / 1000; peak count / 50. 2,918 dimensions",
+    "architecture": "MLP 2918 -> 1024 ReLU -> 1024 ReLU -> 2048 sigmoid; dropout 0.2 after each hidden layer (training only); He initialisation from numpy default_rng(20261116); float32",
+    "loss": "mean binary cross-entropy over the 2048 bits",
+    "optimiser": "Adam (beta 0.9/0.999, eps 1e-8), batch 512, learning rate 1e-3 for epochs 1-6 and 3e-4 for epochs 7-8; 8 epochs; shuffling by default_rng(20261116 + epoch)",
+    "training_spectra": "all train.parquet rows with a non-empty cleaned spectrum and a fingerprint, at most 32 per molecule (sha1(seed:exp22_cap:row_id) order), excluding the leakage block below",
+    "monitor_and_epoch_selection": "2% of the remaining molecules (sha1(seed:exp22_val:key) mod 50 == 0) are held out as a monitor set; the epoch with the lowest monitor BCE is kept. The monitor set is never used for anything else.",
+    "leakage_block": "(1) answers of every class-2 set used for reranker training or evaluation (T, E2, E3, TR2a, TR2b, E6, E8) and all their relatives at Tanimoto >= 0.5 (exp18 relatives()): all their spectra excluded; (2) the query rows of every class-1 set used for reranker training or evaluation (TR1, G1, E1, E4, E7, E9, np_class1, e180_class1) excluded, the molecules' other spectra kept (as in deployment, where class-1 answers have reference spectra). PubChem-only sets of exp20 (E5, TRPa, TRPb) are not used here and are not blocked.",
+    "query_prediction": "p = mean of the sigmoid outputs over the query's spectra (the same rows as the scored query)"
+  },
+  "features": "the 11 exp18 features (unchanged) plus fp_tani = sum(p*c) / (sum(p) + sum(c) - sum(p*c)); fp_ll = mean over the 2048 bits of c*log(p) + (1-c)*log(1-p) with p clipped to [1e-4, 1-1e-4]; pct_fptani = rank percentile of fp_tani within the query (as pct_base). c = candidate fingerprint (training: structure_map; COCONUT: coconut.parquet fp). 14 features.",
+  "candidates": "as sub006 (casmi.pipeline2 score_candidates, lambda 1.5, training + COCONUT); no PubChem",
+  "model": "PairwiseLogistic (exp18 code, unchanged) on 14 standardized features; ranking by (-score, |ppm|, hash), top 25, padded as pipeline2.merge",
+  "sets": {
+    "pool": "exp20's base rules (non-timsTOF test-adduct public-library spectra, |error| <= 20 ppm, no enveda library; NP >= 1; mass 157-1159 Da; not in any splits_v5 query set or exp15 population) and not an answer of any exp16/16b/18/20 set (T, G1, E1, E2, E3, E4, TR2a, TR2b, TR1, E5, E6, E7, TRPa, TRPb)",
+    "E8": "evaluation, COCONUT class 2: every pool molecule in COCONUT (fast key) with no Tanimoto >= 0.5 relative among the answers of all previous sets (451 by the feasibility count); query rows as exp20 E6 (up to 16, sha1(seed:exp22_e8_rows:row)); masks P050 (primary) and P070",
+    "E9": "evaluation, class 1: 300 pool molecules with spectra in >= 2 libraries, not in E8 and not a Tanimoto >= 0.5 relative of an E8 answer, sha1(seed:exp22_e9:key); one library by sha1 order, up to 16 rows (exp18 E4 construction); query rows masked",
+    "reranker_training": "TR2a_P050, TR2b_P070, T_P050, E2_P050, E2_P070, E3_P050, E3_P070, E6_P050, E6_P070 (class 2) and TR1, G1, E1, E4, E7 (class 1), reusing the cached exp16/16b/18/20 scoring",
+    "guards": "np_class1 and e180_class1 (timsTOF; reused), E9"
+  },
+  "selection": "L2 in {1, 10, 100, 1000} by 5-fold CV grouped by molecule (fold = sha1(seed:exp22_fold:key) mod 5) over all reranker training queries. Qualify: class-1 CV MRR and class-2 CV MRR each at most 0.01 below sub006 on the same queries. Select the qualifying strength with the highest class-2 CV MRR; ties to the larger strength. If none qualifies: null result.",
+  "decision_rule": "Build a submission candidate (sub008) only if, for the final model (all training queries, selected strength) versus sub006: (1) E8 P050 gain > 2 paired SE; (2) loss <= 0.01 on E8 P070; (3) loss <= 0.01 on E9, np_class1 and e180_class1. Official-key matching for same-composition top-25 candidates. Leaderboard not used.",
+  "reported_not_decisive": "E8 P070 gain and SE; fingerprint monitor BCE and bitwise Tanimoto of thresholded predictions per epoch; mean fp_tani rank of the answer; per-set rank-1 counts; mixture estimate with exp15 post-hoc shares (class 1 0.16, COCONUT class 2 0.25)",
+  "limitations_stated_in_advance": [
+    "E8 and E9 are public-library (non-timsTOF) spectra; np_class1 and e180_class1 are reused timsTOF guards.",
+    "E8 has at most 451 molecules (the fresh pool is nearly exhausted), so its SE is about 0.012-0.015.",
+    "Hyperparameters of the fingerprint model are fixed in advance, not tuned; a better-tuned model could do better.",
+    "In deployment the fingerprint model has seen class-1 answers' other spectra, as in the class-1 sets here; for class 2 it has seen relatives at all proximities, whereas P050 sets exclude relatives >= 0.5 (conservative).",
+    "Deadline about 14 Dec 2026: if the run cannot finish in time, the result is reported as incomplete, not shortened silently."
+  ],
+  "deployment_if_met": "fingerprint model weights (npz, numpy forward pass only), candidate fingerprints already in structure_map/coconut parquet; RDKit-free inference; equivalence with this run on E8, E9 and guards; offline simulation; one pre-specified submission with approval",
+  "seed": 20261116
+}

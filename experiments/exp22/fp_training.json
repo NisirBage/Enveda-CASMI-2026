@@ -1,0 +1,80 @@
+{
+  "config_sha256": "af282e1702c71e885b5a9d2c28dbf41ad89bc817e8ce9937a10ccf59a8f1863d",
+  "eligible_spectra": 2021612,
+  "molecules": 251867,
+  "train_spectra": 1805456,
+  "monitor_spectra": 36868,
+  "blocked_keys": 22299,
+  "blocked_rows": 16377,
+  "history": [
+    {
+      "epoch": 1,
+      "lr": 0.001,
+      "train_bce": 0.07470552332600014,
+      "monitor_bce": 0.07106725460354284,
+      "monitor_tanimoto_thresholded": 0.2372504472732544,
+      "seconds": 1555.3
+    },
+    {
+      "epoch": 2,
+      "lr": 0.001,
+      "train_bce": 0.06932061084664709,
+      "monitor_bce": 0.06941103086795415,
+      "monitor_tanimoto_thresholded": 0.24716731905937195,
+      "seconds": 2644.5
+    },
+    {
+      "epoch": 3,
+      "lr": 0.001,
+      "train_bce": 0.06767680444222589,
+      "monitor_bce": 0.06865992010798917,
+      "monitor_tanimoto_thresholded": 0.25303295254707336,
+      "seconds": 3764.1
+    },
+    {
+      "epoch": 4,
+      "lr": 0.001,
+      "train_bce": 0.06662583017580767,
+      "monitor_bce": 0.0683405640660048,
+      "monitor_tanimoto_thresholded": 0.2578893303871155,
+      "seconds": 4865.3
+    },
+    {
+      "epoch": 5,
+      "lr": 0.001,
+      "train_bce": 0.06598141474048849,
+      "monitor_bce": 0.06805954150531392,
+      "monitor_tanimoto_thresholded": 0.25982150435447693,
+      "seconds": 5982.8
+    },
+    {
+      "epoch": 6,
+      "lr": 0.001,
+      "train_bce": 0.06551484141297066,
+      "monitor_bce": 0.06801049321488935,
+      "monitor_tanimoto_thresholded": 0.2613283395767212,
+      "seconds": 7082.4
+    },
+    {
+      "epoch": 7,
+      "lr": 0.0003,
+      "train_bce": 0.06454632387435534,
+      "monitor_bce": 0.06754384512376589,
+      "monitor_tanimoto_thresholded": 0.2648497521877289,
+      "seconds": 8202.1
+    },
+    {
+      "epoch": 8,
+      "lr": 0.0003,
+      "train_bce": 0.06424283343365958,
+      "monitor_bce": 0.06744099870361318,
+      "monitor_tanimoto_thresholded": 0.2649446129798889,
+      "seconds": 9321.4
+    }
+  ],
+  "selected_epoch": 8,
+  "fp_model_sha256": "fbab34481fe3a4e7d7b3169d91e23516684c1606ba25397d735986aca7ab82d2",
+  "runtime_seconds": 9321.8,
+  "peak_memory_mb": 713.5,
+  "numpy": "2.5.4"
+}
