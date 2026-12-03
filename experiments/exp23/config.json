@@ -1,0 +1,25 @@
+{
+  "experiment": "exp23",
+  "parents": ["exp22"],
+  "written": "2026-12-03, after exp22's result (committed f0c0415) and before any exp23 training or scoring",
+  "title": "Longer-trained spectrum-to-fingerprint model (exp22 continued to 20 epochs) as reranker features; second look at E8 with a stricter bar",
+  "baseline": "sub006 (unchanged), as exp22",
+  "motivation": "exp22 met criteria 2 and 3 but missed criterion 1 narrowly (E8 P050 +0.00727 +- 0.00366, z 1.98). Its fingerprint model's monitor BCE was still decreasing at epoch 8 (0.06754 -> 0.06744 over epochs 7-8).",
+  "hypothesis": "A better-converged fingerprint model strengthens the class-2 gain. Null: E8 P050 gain not > 2.5 paired SE over sub006, or a loss > 0.01 on any guard.",
+  "fingerprint_model": {
+    "everything_as_exp22_except": "training continues from exp22 epoch 8 (weights and Adam state, data/processed/exp22/fp_epoch8.npz, step counter and history from its .json) for epochs 9-20: learning rate 3e-4 for epochs 9-16 and 1e-4 for epochs 17-20; shuffling and dropout seeds as exp22 (default_rng(20261116 + epoch), default_rng(20261116 + 1000 + epoch)); same training spectra, same leakage block, same monitor set",
+    "epoch_selection": "lowest monitor BCE over epochs 1-20 (epochs 1-8 from exp22); ties to the earlier epoch"
+  },
+  "features_candidates_model_selection": "identical to exp22 (same code: 14 features, PairwiseLogistic, L2 in {1, 10, 100, 1000} by the exp22 5-fold CV with the same qualification and choice rule, same reranker training sets and cached scoring)",
+  "evaluation_sets": "identical to exp22 (E8 P050 primary, E8 P070, E9, np_class1, e180_class1; the exp22 scored caches are reused, not re-scored)",
+  "second_look": "E8 was used for exp22's decision; this is a second test on the same 451 molecules with a model that differs only by more training. To account for the two looks, the bar on criterion 1 is raised from 2 to 2.5 paired SE, and gain and SE are compared unrounded.",
+  "decision_rule": "Build a submission candidate (sub008) only if, for the final model versus sub006: (1) E8 P050 gain > 2.5 paired SE (unrounded); (2) loss <= 0.01 on E8 P070; (3) loss <= 0.01 on E9, np_class1 and e180_class1. Official-key matching. Leaderboard not used. If the rule is not met, no further fingerprint iteration is evaluated on E8.",
+  "reported_not_decisive": "per-epoch monitor BCE and thresholded Tanimoto; comparison with exp22 per set; mixture estimate as exp22",
+  "limitations_stated_in_advance": [
+    "Second look at E8: the stricter bar reduces, but does not remove, the selection effect of choosing to continue after a near-miss.",
+    "Hyperparameters other than the epoch count and learning-rate tail are unchanged and untuned.",
+    "Deadline about 14 Dec 2026: if the run cannot finish in time, the result is reported as incomplete."
+  ],
+  "deployment_if_met": "as exp22: numpy fingerprint weights, RDKit-free inference, equivalence on E8, E9 and guards, offline simulation, one pre-specified submission with approval",
+  "seed": 20261116
+}
