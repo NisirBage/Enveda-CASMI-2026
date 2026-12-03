@@ -92,3 +92,7 @@ and is applied here as written.
   non-PubChem fresh set. Confirm on the competition's rules page that the final score is the better of the two selected submissions.
 - Per the protocol, no further probe or variant follows from this result without a new pre-registered experiment.
 
+## Closure (2026-12-04)
+
+exp22 and exp23 (fingerprint-model features) did not meet their pre-registered rules, so no sub008 was built. Development is
+closed. **Final selection: sub006 (primary) + sub007 (second)**; see `reports/final_archive_2026/ADDENDUM_2026-12-04.md`.

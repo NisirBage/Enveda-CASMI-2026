@@ -1,5 +1,7 @@
 # Final decision record
 
+> **Updated 2026-12-04:** the second selection is now **sub007**, replacing sub005; sub006 stays primary. See `ADDENDUM_2026-12-04.md`.
+
 - **Primary submission: sub006** (`submissions/sub006_exp18/`) — sub002's candidates re-ranked by exp18's learned pairwise model.
 - **Backup submission: sub005** (`submissions/sub005_exp16b/`) — sub002's candidates re-ranked by sub002 score + 0.5 × fragment-explanation score (exp16b).
 - **Experimental development is frozen.**
