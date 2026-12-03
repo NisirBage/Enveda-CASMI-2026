@@ -13,7 +13,7 @@ The notebook dry run on simulated `/kaggle/input` gave a byte-identical file (sh
 | sub004_exp12 | exp12 via precomputed single-edit asset (`casmi.generated`, 3.64M products of 277,566 training structures), λ = 1.5, μ_g = 1.0 | (this commit; see PROVENANCE.md) | 0.813 | 0.881 (e180) | **0.235** | Submitted by the user from the notebook page (2026-11-19); public LB 0.235. Kaggle notebook `nisirsanangbage/casmi26-exp12-generated` v1 ran in ~1,006 s with output byte-identical to the local file. Validation: np_class3 0.113 (sub002 0), np_class2 0.431 (0.448), rare_np_class2 0.356 (0.399). Identical to exp12 at every stage (exp13). Offline simulation byte-identical (9411ad12…), 279 s, 2.89 GB |
 | sub005_exp16b | exp16b: sub002 candidates re-ranked by sub002 score + 0.5 x fragment-explanation score (`casmi.fragrank`, 753,506 structures precomputed) | (this commit; see PROVENANCE.md) | 0.823 | 0.904 (e180) | **0.284** | Submitted by the user from the notebook page (2026-11-24). Kaggle notebook `nisirsanangbage/casmi26-exp16b-fragments` v1 ran in ~435 s with output byte-identical to the local file. Fresh validation: E2 P050 0.305 (sub002 0.245), E1 0.828 (0.826). Identical to exp16b at every stage (exp17). Offline simulation byte-identical (b4b14ef8...), 418 s, 2.97 GB |
 | sub006_exp18 | exp18: sub002 candidates re-ranked by a pairwise logistic model on 11 RDKit-free features (`casmi.learnrank`) | (this commit; see PROVENANCE.md) | 0.855 | 0.907 (e180) | **0.285** | Submitted by the user from the notebook page (2026-11-24). Kaggle notebook `nisirsanangbage/casmi26-exp18-learnrank` v1 ran in ~364 s with output byte-identical to the local file. Fresh validation vs sub005: E3 P050 0.347 (0.310), E4 0.909 (0.904). Identical to exp18 at every stage (exp19). Offline simulation byte-identical (8cc705e2...), 582 s, 2.2 GB |
-| sub007_exp20_probe | exp20 (rule NOT met; exploratory probe): sub002 candidates + PubChem NP ≥ 1, re-ranked by a pairwise logistic model on 12 RDKit-free features (`casmi.pcrank`) | (this commit; see PROVENANCE.md) | 0.854 | 0.907 (e180) | — | Kaggle notebook `nisirsanangbage/casmi26-exp20-pubchem-probe` v1 ran in ~1,188 s with output byte-identical to the local file; not yet submitted. Reading fixed in advance by experiments/exp20/PROBE_PROTOCOL.md. Fresh validation vs sub006: E5 P050 +0.249, E6 P050 −0.010, E7 −0.003. Identical to exp20 at every stage (exp21). Offline simulation byte-identical (65fd7107...), 481 s, 1.86 GB |
+| sub007_exp20_probe | exp20 (rule NOT met; exploratory probe): sub002 candidates + PubChem NP ≥ 1, re-ranked by a pairwise logistic model on 12 RDKit-free features (`casmi.pcrank`) | (this commit; see PROVENANCE.md) | 0.854 | 0.907 (e180) | **0.284** | Submitted by the user from the notebook page (2026-12-03); public LB 0.284 (Δ vs sub006 −0.001: middle row of the probe protocol). Kaggle notebook `nisirsanangbage/casmi26-exp20-pubchem-probe` v1 ran in ~1,188 s with output byte-identical to the local file. Reading fixed in advance by experiments/exp20/PROBE_PROTOCOL.md. Fresh validation vs sub006: E5 P050 +0.249, E6 P050 −0.010, E7 −0.003. Identical to exp20 at every stage (exp21). Offline simulation byte-identical (65fd7107...), 481 s, 1.86 GB |
 
 ## Reading sub001 (public LB 0.144)
 
@@ -77,3 +77,18 @@ sub006 = sub002 candidates re-ranked by exp18's learned model, submitted as a si
   confirms nor rules out exp18's smaller validation step (E3 P050 +0.037 +- 0.014). The public split cannot resolve effects this size.
 - **Final selection:** sub006 and sub005 are statistically tied on the leaderboard. sub006 has the stronger validation (fresh E3 +0.037
   over sub005, timsTOF np_class1 +0.032, no class-1 loss), so it is the primary; sub005 (simpler, one fewer learned component) is the second.
+
+## Reading sub007 (public LB 0.284, −0.001 vs sub006) — exp20 leaderboard probe
+
+sub007 = sub006's candidates plus PubChem NP ≥ 1 candidates, re-ranked by exp20's 12-feature model. exp20's pre-registered rule was
+**not met**; sub007 was submitted as a single exploratory probe. Its reading was fixed beforehand in `experiments/exp20/PROBE_PROTOCOL.md`
+and is applied here as written.
+- **Δ = 0.284 − 0.285 = −0.001**, inside (−0.030, +0.030): **not distinguishable from sub006**.
+- Implied hidden PubChem-only share: ŝ = (Δ + 0.003) / 0.249 ≈ 0.01, with an SE of about 0.06–0.08. This is consistent with no share
+  at all, and it rules out (at roughly 2 SE) a share of 15% or more if E5's effect transferred. It cannot separate "no PubChem-only
+  molecules" from "PubChem-only molecules whose spectra rank differently from E5's".
+- **Final selection (per protocol): sub006 + sub007.** sub007 replaces sub005 as the second selection. sub005 and sub006 are near
+  duplicates on the leaderboard. sub007 differs from sub006 only by the PubChem candidates, with a measured cost of at most 0.01 on every
+  non-PubChem fresh set. Confirm on the competition's rules page that the final score is the better of the two selected submissions.
+- Per the protocol, no further probe or variant follows from this result without a new pre-registered experiment.
+

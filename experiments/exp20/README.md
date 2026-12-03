@@ -84,3 +84,9 @@ better PubChem-only ranking.
    evaluated on **new** fresh sets — E5/E6/E7 have now been seen and cannot serve as fresh evidence for a revised model.
 3. Use one spare submission slot as an explicitly exploratory *probe* of the hidden PubChem-only share (not adopted, not a final-selection
    candidate unless the leaderboard and a pre-specified threshold say so). This changes the protocol and is the user's call.
+
+## Outcome of the probe (option 3, chosen by the user)
+The probe was deployed as sub007 (experiments/exp21) and submitted once. **Public LB 0.284 against sub006's 0.285 (Δ −0.001).** Under
+`PROBE_PROTOCOL.md` this is the middle row: not distinguishable from sub006, so the final selection is sub006 + sub007. The implied
+PubChem-only share is ≈ 0.01 ± 0.07. This does not change the verdict above: the decision rule was not met.
+

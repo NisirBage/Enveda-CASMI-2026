@@ -1,4 +1,4 @@
-# sub007_exp20_probe — provenance (local only; not uploaded, not submitted)
+# sub007_exp20_probe — provenance
 
 - **`submission.csv`** (sha256 `65fd71071423be2f893729f98c5238ef56aa2fef67e0c4a3fbfee8c18456fcf5`):
   - 400 rows and 10,000 guesses: 7,334 training, 2,215 COCONUT, 451 PubChem.
@@ -22,7 +22,7 @@
   - E7 −0.003, np_class1 −0.001, e180 −0.001.
 - **Expected public Δ vs sub006:** ≈ −0.003 + 0.249·s, where s is the hidden PubChem-only share. The probe resolves s only to about
   ±0.07.
-- **Leaderboard:** none yet.
+- **Leaderboard:** public **0.284** (submitted by the user on 2026-12-03; sub006 0.285; Δ −0.001). Under the probe protocol: not distinguishable from sub006, so the final selection is sub006 + sub007. `manifest.json` was not edited.
 
 ## Kaggle (2026-12-03; upload approved by the user)
 
@@ -37,5 +37,5 @@
   - Loading the 324 MB PubChem table took about 9 min on Kaggle (6 s locally). It is the slowest step, and the total (~20 min) is the longest of sub001–007. Check the competition's run-time limit before relying on it.
 - **Output:** `submission.csv` sha256 65fd7107…, **byte-identical** to the local file (7,334 training, 2,215 COCONUT, 451 PubChem
   guesses).
-- **Not submitted to the competition.** Submission is done from the notebook page, by the user. The score is read only as
+- Submitted by the user from the notebook page (version 1). The score is read only as
   `experiments/exp20/PROBE_PROTOCOL.md` specifies.
