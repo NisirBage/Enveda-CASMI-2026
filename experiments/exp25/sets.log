@@ -1,0 +1,7 @@
+[    0.0s] config sha256 053e15d542e7d6ca6a961346a3a1e7e5a1095c99c70475f84d628c0acda6679f  (peak 63 MB)
+[   70.1s]   block: 2000/6451  (peak 1369 MB)
+[  136.7s]   block: 4000/6451  (peak 1369 MB)
+[  193.5s]   block: 6000/6451  (peak 1369 MB)
+[  209.5s] previous answers 6451; blocked 28132; proximity computed for 300 new keys  (peak 1369 MB)
+[ 1601.7s]   block: 2000/2000  (peak 1369 MB)
+[ 1605.7s] sets {"pool_np0_coconut_fresh": 11118, "candidates_after_block": 2879, "E10": {"molecules": 2000, "queries": 16773, "np05_molecules": 690}, "E10_family_disjoint_from_previous": true, "E10_not_previous": true, "E10_all_in_coconut": true, "fp_block": {"exp22_keys": 22299, "E10_family_keys": 12571, "keys": 31956, "class1_rows": 16377}}  (peak 1369 MB)

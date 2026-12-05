@@ -1,0 +1,138 @@
+{
+  "name": "sub008_exp23_probe",
+  "system": "exp23 (probe, rule NOT met): sub002 candidates re-ranked by a pairwise logistic model on 11 fragment + 3 fingerprint-model features",
+  "git_commit": "8696ac2453b92e87f0464972bf2489ef1b6506d4",
+  "git_code_dirty": true,
+  "settings": {
+    "lambda": 1.5,
+    "model": "rerank_model_fp.json",
+    "fp_model": "fp_model.npz",
+    "source": {
+      "lambda": "submission_bundle_v2/sub002_settings.json (exp05)",
+      "model": "experiments/exp23/model.json (sha256 d1182a25a66d; rule NOT met; probe)",
+      "fp_model": "data/processed/exp23/fp_model.npz (sha256 a108eded5bcd; exp23 epoch 19)",
+      "protocol": "experiments/exp24/PROBE_PROTOCOL.md (sha256 88c0a705b295)"
+    }
+  },
+  "config": {
+    "ppm_window": 10.0,
+    "ref_max_abs_ppm": 20.0,
+    "max_ref_per_candidate_mode": 16,
+    "nb_ref_per_molecule_mode": 2,
+    "nb_query_peaks": 50,
+    "nb_ref_peaks": 20,
+    "k_neighbours": 10,
+    "min_rel_intensity": 0.01,
+    "max_peaks": 50,
+    "precursor_margin": 1.6,
+    "fragment_tol": 0.01,
+    "lam": 1.0,
+    "seed": 20261116
+  },
+  "n_molecules": 400,
+  "n_guesses": 10000,
+  "guesses_by_source": {
+    "train": 7590,
+    "coconut": 2410,
+    "external": 0
+  },
+  "rows_without_candidates_fallback_C": 0,
+  "rows_with_fewer_than_25": 0,
+  "duplicate_scoring_keys_within_rows": 9,
+  "runtime_seconds_local": 383.3,
+  "timings": {
+    "score_candidates": 328.2,
+    "fp_predict": 3.1,
+    "load_fragments": 4.2,
+    "fragment_rerank": 47.7,
+    "merge_and_write": 0.0
+  },
+  "peak_memory_mb": 2149.6,
+  "inputs": {
+    "test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+    "assets": {
+      "coconut.parquet": {
+        "sha256": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+        "bytes": 40502679
+      },
+      "fp_model.npz": {
+        "sha256": "a108eded5bcd6d90fa3033dcdd9adb93093f82cfa3b452db0ea9420a1aaeb9bd",
+        "bytes": 24548766
+      },
+      "frag_index.parquet": {
+        "sha256": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+        "bytes": 15597449
+      },
+      "frag_manifest.json": {
+        "sha256": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+        "bytes": 1146
+      },
+      "frag_masses.parquet": {
+        "sha256": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+        "bytes": 180234743
+      },
+      "rerank_model_fp.json": {
+        "sha256": "d1182a25a66db67d659764058b30fdda12fbe19f1acec74c08a81a8c7de41f08",
+        "bytes": 1395
+      },
+      "structure_map.parquet": {
+        "sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+        "bytes": 25639119
+      },
+      "sub008_settings.json": {
+        "sha256": "3b41f666c21770b93bebe8e467737c9f616796d85854466c950392c986d15d32",
+        "bytes": 435
+      }
+    }
+  },
+  "submission_sha256": "2fa6dce86ea38612b76d1a9e9effc2797dfcbcd7c6f296b0a0bd9e761c973ccc",
+  "validation": {
+    "exp23_selected_l2": "1000.0",
+    "decision": {
+      "E8_P050_gain": 0.0051,
+      "E8_P050_se": 0.004,
+      "E8_P050_z_exact": 1.2931731089339935,
+      "c1_E8_P050_gain_gt_2.5se": false,
+      "loss_E8_P070": -0.0098,
+      "losses_class1": {
+        "E9": 0.0008,
+        "np_class1": -0.0032,
+        "e180_class1": -0.0002
+      },
+      "c2_E8_P070_loss_le_0.01": true,
+      "c3_class1_losses_le_0.01": true,
+      "rule_met": false
+    },
+    "E8_P050": {
+      "sub006": 0.2703,
+      "model": 0.2754,
+      "gain": 0.0051,
+      "se": 0.004,
+      "gain_exact": 0.005143589667659959,
+      "se_exact": 0.003977495071715491,
+      "better": 75,
+      "worse": 50,
+      "rank1_sub006": 73,
+      "rank1_model": 75,
+      "answer_in_pool": 424,
+      "answer_fp_tani_rank_median": 23.0
+    },
+    "E9": {
+      "sub006": 0.8478,
+      "model": 0.8469,
+      "gain": -0.0008,
+      "se": 0.005,
+      "gain_exact": -0.0008386243386243386,
+      "se_exact": 0.00495122903942248,
+      "better": 4,
+      "worse": 17,
+      "rank1_sub006": 244,
+      "rank1_model": 245,
+      "answer_in_pool": 298,
+      "answer_fp_tani_rank_median": 11.0
+    }
+  },
+  "protocol": "experiments/exp24/PROBE_PROTOCOL.md",
+  "note": "local test.parquet consists of training examples; this file checks format/runtime only",
+  "leaderboard": null
+}

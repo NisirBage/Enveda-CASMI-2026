@@ -1,0 +1,18 @@
+[    0.0s] exp26 config sha256 1b3396856208cf11b271d6703843f90b6b70885f6ac4f6dbaa8c576eb199a179
+[   13.3s] A V1_small l2=1: {"cv_c1_mrr": 0.8563, "sub006_c1_mrr": 0.8606, "cv_c2_mrr": 0.3473, "sub006_c2_mrr": 0.3408, "cv_mixture_gap": 0.001}
+[   24.8s] A V1_small l2=10: {"cv_c1_mrr": 0.8563, "sub006_c1_mrr": 0.8606, "cv_c2_mrr": 0.3472, "sub006_c2_mrr": 0.3408, "cv_mixture_gap": 0.0009}
+[   36.2s] A V1_small l2=100: {"cv_c1_mrr": 0.8565, "sub006_c1_mrr": 0.8606, "cv_c2_mrr": 0.3476, "sub006_c2_mrr": 0.3408, "cv_mixture_gap": 0.0011}
+[   47.2s] A V1_small l2=1000: {"cv_c1_mrr": 0.8562, "sub006_c1_mrr": 0.8606, "cv_c2_mrr": 0.3492, "sub006_c2_mrr": 0.3408, "cv_mixture_gap": 0.0014}
+[   59.8s] A V2_wide l2=1: {"cv_c1_mrr": 0.8585, "sub006_c1_mrr": 0.8606, "cv_c2_mrr": 0.3475, "sub006_c2_mrr": 0.3408, "cv_mixture_gap": 0.0014}
+[   71.7s] A V2_wide l2=10: {"cv_c1_mrr": 0.8585, "sub006_c1_mrr": 0.8606, "cv_c2_mrr": 0.3474, "sub006_c2_mrr": 0.3408, "cv_mixture_gap": 0.0013}
+[   82.9s] A V2_wide l2=100: {"cv_c1_mrr": 0.8581, "sub006_c1_mrr": 0.8606, "cv_c2_mrr": 0.3479, "sub006_c2_mrr": 0.3408, "cv_mixture_gap": 0.0014}
+[   94.1s] A V2_wide l2=1000: {"cv_c1_mrr": 0.8575, "sub006_c1_mrr": 0.8606, "cv_c2_mrr": 0.3488, "sub006_c2_mrr": 0.3408, "cv_mixture_gap": 0.0015}
+[  107.0s] A V3_deep l2=1: {"cv_c1_mrr": 0.858, "sub006_c1_mrr": 0.8606, "cv_c2_mrr": 0.3484, "sub006_c2_mrr": 0.3408, "cv_mixture_gap": 0.0015}
+[  118.2s] A V3_deep l2=10: {"cv_c1_mrr": 0.858, "sub006_c1_mrr": 0.8606, "cv_c2_mrr": 0.3484, "sub006_c2_mrr": 0.3408, "cv_mixture_gap": 0.0015}
+[  129.5s] A V3_deep l2=100: {"cv_c1_mrr": 0.858, "sub006_c1_mrr": 0.8606, "cv_c2_mrr": 0.3481, "sub006_c2_mrr": 0.3408, "cv_mixture_gap": 0.0014}
+[  140.1s] A V3_deep l2=1000: {"cv_c1_mrr": 0.858, "sub006_c1_mrr": 0.8606, "cv_c2_mrr": 0.3495, "sub006_c2_mrr": 0.3408, "cv_mixture_gap": 0.0018}
+[  155.2s] B V3_deep l2=1: {"cv_c1_mrr": 0.8465, "sub006_c1_mrr": 0.8606, "cv_c2_mrr": 0.3422, "sub006_c2_mrr": 0.3266, "cv_mixture_gap": 0.0017}
+[  168.8s] B V3_deep l2=10: {"cv_c1_mrr": 0.8462, "sub006_c1_mrr": 0.8606, "cv_c2_mrr": 0.3421, "sub006_c2_mrr": 0.3266, "cv_mixture_gap": 0.0016}
+[  182.3s] B V3_deep l2=100: {"cv_c1_mrr": 0.8459, "sub006_c1_mrr": 0.8606, "cv_c2_mrr": 0.3423, "sub006_c2_mrr": 0.3266, "cv_mixture_gap": 0.0016}
+[  196.1s] B V3_deep l2=1000: {"cv_c1_mrr": 0.8454, "sub006_c1_mrr": 0.8606, "cv_c2_mrr": 0.3417, "sub006_c2_mrr": 0.3266, "cv_mixture_gap": 0.0013}
+[  196.1s] A chosen {"variant": "V3_deep", "l2": 1000.0}; B chosen {"variant": "V3_deep", "l2": 1.0}

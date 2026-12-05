@@ -1,0 +1,8 @@
+[    0.0s] exp26 config sha256 1b3396856208cf11b271d6703843f90b6b70885f6ac4f6dbaa8c576eb199a179
+[    7.9s] scored E10_P050: 2000 molecules; leakage {"excluded_keys": 12571, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    8.2s] scored E10_P070: 2000 molecules; leakage {"excluded_keys": 3647, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    8.3s] scored E8_P050: 451 molecules; leakage {"excluded_keys": 1095, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    8.4s] scored E8_P070: 451 molecules; leakage {"excluded_keys": 554, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[   15.2s] A_noE8: V3_deep l2=1000 weights {"base": 0.8448, "is_coconut": -0.152, "abs_ppm": -1.0645, "f_sqrt": 0.2166, "f_count": -0.2299, "f_int": 0.447, "f_noshift": 0.2923, "f_top5": 0.2957, "log_nfrag": -0.851, "pct_base": 0.2169, "pct_fsqrt": 0.4242, "fp_tani": 0.3995, "fp_ll": 0.0214, "pct_fptani": -0.0605}
+[   19.9s] B_withE8: V3_deep l2=1 weights {"base": 0.918, "is_coconut": 0.0399, "abs_ppm": -1.1976, "f_sqrt": -0.0377, "f_count": -0.0581, "f_int": 0.5805, "f_noshift": 0.211, "f_top5": 0.0531, "log_nfrag": -0.7241, "pct_base": 0.1169, "pct_fsqrt": 0.4587, "fp_tani": 0.4876, "fp_ll": -0.2195, "pct_fptani": -0.0888}
+[  765.2s] sub006 == deployed: {"E10_P050": true, "E10_P070": true, "E9": true, "np_class1": true, "e180_class1": true}

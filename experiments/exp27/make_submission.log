@@ -1,0 +1,45 @@
+[    2.4s] train metadata: 2,539,608 spectra; candidate pool 274,195 structures
+[   37.8s] reference spectra: 204,202 class-1, 707,001 neighbour-index (835,473 distinct)
+[  210.1s] loaded peaks (204,202 class-1, 707,001 index)
+[  218.5s] neighbour index: 497,367 positive / 209,634 negative spectra
+[  312.0s] scored 400 molecules
+{
+  "name": "sub009_exp26_v3fp",
+  "system": "exp26 arm A (rule met): sub002 candidates re-ranked by a pairwise logistic model on 11 fragment + 3 fingerprint-model features (exp25 V3_deep, GPU-trained)",
+  "git_commit": "8696ac2453b92e87f0464972bf2489ef1b6506d4",
+  "git_code_dirty": true,
+  "settings": {
+    "lambda": 1.5,
+    "model": "rerank_model_fp.json",
+    "fp_model": "fp_model.npz",
+    "source": {
+      "lambda": "submission_bundle_v2/sub002_settings.json (exp05)",
+      "model": "experiments/exp26/model_A_noE8.json (sha256 392f5c19ab22; exp26 arm A, L2 1000.0; rule met)",
+      "fp_model": "data/processed/exp25/V3_deep/fp_model.npz (sha256 dc3719b13aec; exp25 V3_deep [4096x3], Rachel L40, epoch 28)",
+      "pre_registration": "experiments/exp26/config.json (sha256 1b3396856208)"
+    }
+  },
+  "n_molecules": 400,
+  "n_guesses": 10000,
+  "guesses_by_source": {
+    "train": 7773,
+    "coconut": 2227,
+    "external": 0
+  },
+  "rows_without_candidates_fallback_C": 0,
+  "rows_with_fewer_than_25": 0,
+  "duplicate_scoring_keys_within_rows": 5,
+  "runtime_seconds_local": 387.9,
+  "timings": {
+    "score_candidates": 313.3,
+    "fp_predict": 23.9,
+    "load_fragments": 3.8,
+    "fragment_rerank": 46.9,
+    "merge_and_write": 0.0
+  },
+  "peak_memory_mb": 2160.3,
+  "submission_sha256": "51c7fc1d48053ce4eead729c1b4f978d56b0df18dc3e952a3ee8f6b1b7243319",
+  "pre_registration": "experiments/exp26/config.json",
+  "note": "local test.parquet consists of training examples; this file checks format/runtime only",
+  "leaderboard": null
+}

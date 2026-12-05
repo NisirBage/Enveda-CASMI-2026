@@ -1,0 +1,167 @@
+<#
+casmi26 <-> Rachel automation through WinSCP's command-line tool (WinSCP.com) and a login saved in WinSCP.
+No password is stored or typed by this script: WinSCP uses the site you saved (and its password, if you chose to save it).
+
+One-time setup:
+  1. In WinSCP: New Site -> SFTP, Rachel's host name, your user name (tick "Save password" if you want unattended runs)
+     -> Save, with the site name e.g. "rachel". Log in once in the WinSCP window to accept the host key.
+  2. powershell -ExecutionPolicy Bypass -File hpc\rachel.ps1 setup -Site rachel      (checks that the saved login works)
+Then:
+  ... hpc\rachel.ps1 all        upload + verify + unpack, acceptance (must PASS), submit V1/V2/V3, wait, fetch results
+  ... hpc\rachel.ps1 status     queue + progress of each run
+  ... hpc\rachel.ps1 fetch      copy finished runs' fp_model.npz / training.json / history.json into data\processed\exp25\<variant>\
+Steps can also be run one by one: upload | accept | train | wait
+Settings: hpc\rachel.local.json (git-ignored); job ids: hpc\rachel_state.json; log: hpc\rachel.log
+#>
+param(
+    [Parameter(Position = 0)][ValidateSet("setup", "upload", "accept", "train", "wait", "fetch", "status", "all")][string]$Action = "status",
+    [string]$Site
+)
+$ErrorActionPreference = "Stop"
+$Root = Split-Path -Parent $PSScriptRoot
+Set-Location $Root
+$CfgPath = "hpc\rachel.local.json"
+$StatePath = "hpc\rachel_state.json"
+$LogPath = "hpc\rachel.log"
+$Tgz = "data\processed\casmi26_hpc_fp.tgz"
+$Variants = @("V1_small", "V2_wide", "V3_deep")
+$WinScp = "${env:ProgramFiles(x86)}\WinSCP\WinSCP.com"
+if (-not (Test-Path $WinScp)) { $WinScp = "$env:ProgramFiles\WinSCP\WinSCP.com" }
+
+function Log($m) { $l = "[{0}] {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $m; Write-Host $l; Add-Content -Path $LogPath -Value $l -Encoding utf8 }
+
+function W([string[]]$lines, [string]$SiteName) {
+    # run WinSCP.com commands against the saved site; returns its console output lines
+    $f = [System.IO.Path]::GetTempFileName()
+    @("option batch abort", "option confirm off", "open `"$SiteName`"") + $lines + @("exit") | Set-Content $f -Encoding ascii
+    $out = & $WinScp /script="$f" 2>&1
+    $rc = $LASTEXITCODE
+    Remove-Item $f -Force
+    if ($rc -ne 0) { $out | Select-Object -Last 15 | ForEach-Object { Write-Host "  winscp | $_" }; throw "WinSCP failed (exit $rc)" }
+    return $out
+}
+
+if ($Action -eq "setup") {
+    if (-not $Site) { throw "setup needs -Site <name of the site saved in WinSCP>" }
+    if (-not (Test-Path $WinScp)) { throw "WinSCP.com not found" }
+    @{ site = $Site } | ConvertTo-Json | Set-Content $CfgPath -Encoding utf8
+    $o = W @("call echo LOGIN_''OK; hostname; which qsub") $Site
+    $o | Select-Object -Last 4 | ForEach-Object { Write-Host "  $_" }
+    if (($o -join "`n") -match "LOGIN_OK") { Write-Host "Saved WinSCP login works." } else { throw "could not run a command on Rachel through WinSCP" }
+    exit 0
+}
+
+if (-not (Test-Path $CfgPath)) { throw "run setup first: hpc\rachel.ps1 setup -Site <saved WinSCP site>" }
+$Cfg = Get-Content $CfgPath -Raw | ConvertFrom-Json
+$SiteName = $Cfg.site
+$State = if (Test-Path $StatePath) { Get-Content $StatePath -Raw | ConvertFrom-Json } else { [pscustomobject]@{} }
+function SaveState { $State | ConvertTo-Json -Depth 5 | Set-Content $StatePath -Encoding utf8 }
+function Invoke-Rachel([string]$cmd) {
+    # run a command on the Rachel login node in a login shell (PBS tools on PATH); returns its stdout lines
+    $q = $cmd.Replace("'", "'\''")
+    $o = W @("call echo __B''EGIN__; bash -lc '$q'; echo __E''ND__") $SiteName
+    $t = @($o | ForEach-Object { "$_".Trim() })
+    $i = [array]::IndexOf($t, "__BEGIN__"); $j = [array]::LastIndexOf($t, "__END__")
+    if ($i -lt 0 -or $j -lt $i) { throw "unexpected WinSCP output for: $cmd" }
+    if ($j -eq $i + 1) { return @() }
+    return $t[($i + 1)..($j - 1)]
+}
+function Queued([string]$id) { if (-not $id) { return $false }; $q = Invoke-Rachel "qstat $id 2>/dev/null | tail -n +3"; return [bool]($q -join "").Trim() }
+
+function Upload {
+    $local = (Get-FileHash $Tgz -Algorithm SHA256).Hash.ToLower()
+    $remote = (Invoke-Rachel "sha256sum ~/casmi26_hpc_fp.tgz 2>/dev/null | cut -c1-64") -join ""
+    if ($remote -ne $local) {
+        Log "uploading $Tgz ($([int]((Get-Item $Tgz).Length/1MB)) MB)"
+        W @("put -transfer=binary `"$((Resolve-Path $Tgz).Path)`" ./casmi26_hpc_fp.tgz") $SiteName | Out-Null
+        $remote = (Invoke-Rachel "sha256sum ~/casmi26_hpc_fp.tgz | cut -c1-64") -join ""
+        if ($remote -ne $local) { throw "uploaded file hash differs: $remote" }
+    } else { Log "tarball already on Rachel (sha256 $($local.Substring(0,16)))" }
+    Invoke-Rachel "mkdir -p ~/casmi26 && tar -xzf ~/casmi26_hpc_fp.tgz -C ~/casmi26 && ls ~/casmi26/hpc_payload_fp/MANIFEST.json" | Out-Null
+    $venv = (Invoke-Rachel "test -f ~/envs/exp02/bin/activate && echo yes || echo no") -join ""
+    Log "unpacked to ~/casmi26/hpc_payload_fp; venv ~/envs/exp02 present: $venv"
+    if ($venv -ne "yes") { Log "WARNING: ~/envs/exp02 missing - jobs fall back to the conda env 'deeplearning' only" }
+}
+
+function Accept {
+    if ($State.PSObject.Properties["accepted"] -and $State.accepted) { Log "acceptance already passed"; return }
+    $id = (Invoke-Rachel "cd ~/casmi26/hpc_payload_fp/code && qsub hpc/rachel_acceptance.sh") -join ""
+    Log "acceptance submitted: $id"
+    $State | Add-Member -Force accept_job $id; SaveState
+    while (Queued $id) { Start-Sleep 60 }
+    $num = ($id -split "\.")[0]
+    $logtxt = Invoke-Rachel "cat ~/casmi26/hpc_payload_fp/code/c26_accept.o$num 2>/dev/null || cat ~/c26_accept.o$num"
+    $logtxt | Set-Content "hpc\rachel_acceptance_$num.log" -Encoding utf8
+    $logtxt | Select-Object -Last 25 | ForEach-Object { Log "  | $_" }
+    if (($logtxt -join "`n") -match "ACCEPTANCE PASS") {
+        $State | Add-Member -Force accepted $true; SaveState
+        Log "ACCEPTANCE PASS"
+    } else { throw "acceptance did not pass - see hpc\rachel_acceptance_$num.log (no training submitted)" }
+}
+
+function Train {
+    if (-not ($State.PSObject.Properties["accepted"] -and $State.accepted)) { throw "acceptance has not passed" }
+    if (-not $State.PSObject.Properties["jobs"]) { $State | Add-Member -Force jobs ([pscustomobject]@{}) }
+    foreach ($v in $Variants) {
+        $done = (Invoke-Rachel "test -f ~/casmi26/runs/exp25_$v/fp_model.npz && echo yes || echo no") -join ""
+        $prev = if ($State.jobs.PSObject.Properties[$v]) { $State.jobs.$v } else { $null }
+        if ($done -eq "yes") { Log "$v already finished"; continue }
+        if ($prev -and (Queued $prev)) { Log "$v already queued/running ($prev)"; continue }
+        $id = (Invoke-Rachel "cd ~/casmi26/hpc_payload_fp/code && qsub -v CFG=hpc/configs/exp25_$v.json hpc/rachel_train_fp.sh") -join ""
+        $State.jobs | Add-Member -Force $v $id; SaveState
+        Log "$v submitted: $id"
+    }
+}
+
+function Status {
+    Invoke-Rachel "qstat -u `$USER 2>/dev/null" | ForEach-Object { Log "  qstat | $_" }
+    foreach ($v in $Variants) {
+        $tmpl = 'd=~/casmi26/runs/exp25_VARIANT; if [ -f $d/fp_model.npz ]; then echo DONE; else echo epochs_done $(ls $d/fp_epoch*.npz 2>/dev/null | wc -l); fi'
+        $s = Invoke-Rachel ($tmpl.Replace("VARIANT", $v))
+        Log "$v : $($s -join ' ')"
+    }
+}
+
+function Fetch {
+    $n = 0
+    foreach ($v in $Variants) {
+        $done = (Invoke-Rachel "test -f ~/casmi26/runs/exp25_$v/fp_model.npz && echo yes || echo no") -join ""
+        if ($done -ne "yes") { continue }
+        $dst = "data\processed\exp25\$v"
+        New-Item -ItemType Directory -Force $dst | Out-Null
+        $abs = (Resolve-Path $dst).Path
+        W @("get -transfer=binary ./casmi26/runs/exp25_$v/fp_model.npz `"$abs\`"", "get -transfer=binary ./casmi26/runs/exp25_$v/training.json `"$abs\`"",
+            "get -transfer=binary ./casmi26/runs/exp25_$v/history.json `"$abs\`"") $SiteName | Out-Null
+        $want = (Get-Content "$dst\training.json" -Raw | ConvertFrom-Json).fp_model_sha256
+        $got = (Get-FileHash "$dst\fp_model.npz" -Algorithm SHA256).Hash.ToLower()
+        if ($want -ne $got) { throw "$v fp_model.npz hash mismatch after copy" }
+        Log "$v fetched to $dst (sha256 $($got.Substring(0,12)))"; $n++
+    }
+    return $n
+}
+
+function WaitAll {
+    while ($true) {
+        $pending = @()
+        foreach ($v in $Variants) {
+            $done = (Invoke-Rachel "test -f ~/casmi26/runs/exp25_$v/fp_model.npz && echo yes || echo no") -join ""
+            if ($done -eq "yes") { continue }
+            $q = (Invoke-Rachel "qstat -u `$USER 2>/dev/null | grep -c c26_fp || true") -join ""
+            $pending += $v
+            if ([int]$q -eq 0) { Log "$v not finished and no c26_fp job queued - check: hpc\rachel.ps1 status"; return }
+        }
+        if (-not $pending) { Log "all variants finished"; return }
+        Log ("waiting for: " + ($pending -join ", "))
+        Start-Sleep 900
+    }
+}
+
+switch ($Action) {
+    "upload" { Upload }
+    "accept" { Accept }
+    "train" { Train }
+    "wait" { WaitAll }
+    "fetch" { Fetch | Out-Null }
+    "status" { Status }
+    "all" { Upload; Accept; Train; Status; WaitAll; Fetch | Out-Null; Status; Log "ALL DONE" }
+}

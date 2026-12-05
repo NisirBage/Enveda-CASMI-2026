@@ -1,0 +1,30 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet
+/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/test.parquet
+/kaggle/input/datasets/nisirsanangbage/casmi26-bundle-v8
+/kaggle/input/datasets/nisirsanangbage/casmi26-bundle-v8
+{'lambda': 1.5, 'model': 'rerank_model_fp.json', 'fp_model': 'fp_model.npz', 'source': {'lambda': 'submission_bundle_v2/sub002_settings.json (exp05)', 'model': 'experiments/exp23/model.json (sha256 d1182a25a66d; rule NOT met; probe)', 'fp_model': 'data/processed/exp23/fp_model.npz (sha256 a108eded5bcd; exp23 epoch 19)', 'protocol': 'experiments/exp24/PROBE_PROTOCOL.md (sha256 88c0a705b295)'}}
+[    3.5s] train metadata: 2,539,608 spectra; candidate pool 274,195 structures
+[   23.4s] reference spectra: 204,202 class-1, 707,001 neighbour-index (835,473 distinct)
+[  318.7s] loaded peaks (204,202 class-1, 707,001 index)
+[  324.2s] neighbour index: 497,367 positive / 209,634 negative spectra
+[  382.3s] scored 400 molecules
+scored training + COCONUT in 384s
+fingerprint predictions for 400 molecules in 387s
+wrote 400 rows in 424s
+submission.csv passes format checks; guesses by source: {'train': 7590, 'coconut': 2410, 'external': 0}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 9212 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 295805 bytes to __results__.html

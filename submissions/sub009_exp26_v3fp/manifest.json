@@ -1,0 +1,142 @@
+{
+  "name": "sub009_exp26_v3fp",
+  "system": "exp26 arm A (rule met): sub002 candidates re-ranked by a pairwise logistic model on 11 fragment + 3 fingerprint-model features (exp25 V3_deep, GPU-trained)",
+  "git_commit": "8696ac2453b92e87f0464972bf2489ef1b6506d4",
+  "git_code_dirty": true,
+  "settings": {
+    "lambda": 1.5,
+    "model": "rerank_model_fp.json",
+    "fp_model": "fp_model.npz",
+    "source": {
+      "lambda": "submission_bundle_v2/sub002_settings.json (exp05)",
+      "model": "experiments/exp26/model_A_noE8.json (sha256 392f5c19ab22; exp26 arm A, L2 1000.0; rule met)",
+      "fp_model": "data/processed/exp25/V3_deep/fp_model.npz (sha256 dc3719b13aec; exp25 V3_deep [4096x3], Rachel L40, epoch 28)",
+      "pre_registration": "experiments/exp26/config.json (sha256 1b3396856208)"
+    }
+  },
+  "config": {
+    "ppm_window": 10.0,
+    "ref_max_abs_ppm": 20.0,
+    "max_ref_per_candidate_mode": 16,
+    "nb_ref_per_molecule_mode": 2,
+    "nb_query_peaks": 50,
+    "nb_ref_peaks": 20,
+    "k_neighbours": 10,
+    "min_rel_intensity": 0.01,
+    "max_peaks": 50,
+    "precursor_margin": 1.6,
+    "fragment_tol": 0.01,
+    "lam": 1.0,
+    "seed": 20261116
+  },
+  "n_molecules": 400,
+  "n_guesses": 10000,
+  "guesses_by_source": {
+    "train": 7773,
+    "coconut": 2227,
+    "external": 0
+  },
+  "rows_without_candidates_fallback_C": 0,
+  "rows_with_fewer_than_25": 0,
+  "duplicate_scoring_keys_within_rows": 5,
+  "runtime_seconds_local": 387.9,
+  "timings": {
+    "score_candidates": 313.3,
+    "fp_predict": 23.9,
+    "load_fragments": 3.8,
+    "fragment_rerank": 46.9,
+    "merge_and_write": 0.0
+  },
+  "peak_memory_mb": 2160.3,
+  "inputs": {
+    "test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+    "assets": {
+      "coconut.parquet": {
+        "sha256": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+        "bytes": 40502679
+      },
+      "fp_model.npz": {
+        "sha256": "dc3719b13aec1febbe23de5c54ef938332fc4fbfc4be4c7da8860bc7389e5ec8",
+        "bytes": 215623542
+      },
+      "frag_index.parquet": {
+        "sha256": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+        "bytes": 15597449
+      },
+      "frag_manifest.json": {
+        "sha256": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+        "bytes": 1146
+      },
+      "frag_masses.parquet": {
+        "sha256": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+        "bytes": 180234743
+      },
+      "rerank_model_fp.json": {
+        "sha256": "392f5c19ab22e61345581fe1af9f55a21333ceb5d576314fcf6ccf6c98adb262",
+        "bytes": 1396
+      },
+      "structure_map.parquet": {
+        "sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+        "bytes": 25639119
+      },
+      "sub009_settings.json": {
+        "sha256": "1305cfe08f72599b700428b046bc3e93b4847eb25d6e8a9671a0a7f0b98712af",
+        "bytes": 495
+      }
+    }
+  },
+  "submission_sha256": "51c7fc1d48053ce4eead729c1b4f978d56b0df18dc3e952a3ee8f6b1b7243319",
+  "validation": {
+    "exp26_decision": {
+      "A": {
+        "c1_E10_P050_gt_2.24se": true,
+        "c2_E10_P070_loss_le_0.01": true,
+        "c3_class1_each_loss_le_0.01": true,
+        "met": true
+      },
+      "B": {
+        "c1_mixture_gt_2.24se": true,
+        "c2_E10_P070_loss_le_0.01": true,
+        "c3_class1_pooled_loss_le_0.03": true,
+        "met": true
+      },
+      "B_minus_A_mixture": {
+        "gain": -0.0012814936849237625,
+        "se": 0.0008133427198178729
+      },
+      "chosen": "A_noE8"
+    },
+    "E10_P050": {
+      "n": 2000,
+      "sub006": 0.49391967292053823,
+      "A_noE8": 0.5159489807997151,
+      "gain": 0.022029307879176806,
+      "se": 0.0030649342967779916,
+      "z": 7.187530219598863,
+      "better": 464,
+      "worse": 156
+    },
+    "class1_pooled": {
+      "n": 1050,
+      "sub006": 0.8779841312388857,
+      "A_noE8": 0.881808958639704,
+      "gain": 0.0038248274008182083,
+      "se": 0.0034710179964728013,
+      "z": 1.101932460363197,
+      "better": 43,
+      "worse": 49
+    },
+    "mixture": {
+      "gain": 0.006119299353925115,
+      "se": 0.0009463307128472209,
+      "z": 6.466343394386944
+    },
+    "equivalence_exp27": {
+      "ranks_identical": true,
+      "features_identical": true
+    }
+  },
+  "pre_registration": "experiments/exp26/config.json",
+  "note": "local test.parquet consists of training examples; this file checks format/runtime only",
+  "leaderboard": null
+}

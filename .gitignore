@@ -19,3 +19,11 @@ experiments/**/artifacts/
 # Credentials
 kaggle.json
 .env
+
+# Rachel automation: local settings, state, logs
+hpc/rachel.local.json
+hpc/rachel_state.json
+hpc/rachel.log
+hpc/rachel_acceptance_*.log
+hpc/rachel_all.out
+hpc/rachel_all.err

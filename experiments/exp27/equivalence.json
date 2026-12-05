@@ -1,0 +1,65 @@
+{
+  "reference": "exp26 arm A (results.json, per_molecule.csv) and exp25 V3_deep feature caches",
+  "bundle_settings": {
+    "lambda": 1.5,
+    "model": "rerank_model_fp.json",
+    "fp_model": "fp_model.npz",
+    "source": {
+      "lambda": "submission_bundle_v2/sub002_settings.json (exp05)",
+      "model": "experiments/exp26/model_A_noE8.json (sha256 392f5c19ab22; exp26 arm A, L2 1000.0; rule met)",
+      "fp_model": "data/processed/exp25/V3_deep/fp_model.npz (sha256 dc3719b13aec; exp25 V3_deep [4096x3], Rachel L40, epoch 28)",
+      "pre_registration": "experiments/exp26/config.json (sha256 1b3396856208)"
+    }
+  },
+  "sets": {
+    "E10_P050": {
+      "queries": 2000,
+      "features_equal": 2000,
+      "features_max_abs_diff": 0.0,
+      "rr_equal_exp26": 2000,
+      "fp_predict_seconds": 120.3,
+      "mrr_deploy": 0.5159489807997151,
+      "mrr_exp26": 0.5159489807997151
+    },
+    "E10_P070": {
+      "queries": 2000,
+      "features_equal": 2000,
+      "features_max_abs_diff": 0.0,
+      "rr_equal_exp26": 2000,
+      "fp_predict_seconds": 74.2,
+      "mrr_deploy": 0.5252137752881233,
+      "mrr_exp26": 0.5252137752881233
+    },
+    "E9": {
+      "queries": 300,
+      "features_equal": 300,
+      "features_max_abs_diff": 0.0,
+      "rr_equal_exp26": 300,
+      "fp_predict_seconds": 11.7,
+      "mrr_deploy": 0.8415631835957923,
+      "mrr_exp26": 0.8415631835957923
+    },
+    "np_class1": {
+      "queries": 250,
+      "features_equal": 250,
+      "features_max_abs_diff": 0.0,
+      "rr_equal_exp26": 250,
+      "fp_predict_seconds": 9.3,
+      "mrr_deploy": 0.8460288766788767,
+      "mrr_exp26": 0.8460288766788767
+    },
+    "e180_class1": {
+      "queries": 500,
+      "features_equal": 500,
+      "features_max_abs_diff": 0.0,
+      "rr_equal_exp26": 500,
+      "fp_predict_seconds": 17.0,
+      "mrr_deploy": 0.9238464646464646,
+      "mrr_exp26": 0.9238464646464646
+    }
+  },
+  "ranks_identical": true,
+  "features_identical": true,
+  "runtime_seconds": 1621.0,
+  "peak_memory_mb": 2244.5
+}

@@ -88,10 +88,13 @@ class FPModel:
                         "W3": (rng.standard_normal((hidden, NBITS)) * np.sqrt(1.0 / hidden)).astype(np.float32), "b3": np.zeros(NBITS)})
 
     def logits(self, X):
+        """ReLU MLP over layers W1/b1 ... Wn/bn (n = 3 for exp22/exp23; any depth for HPC-trained weights)."""
         p = self.p
-        h1 = np.maximum(X @ p["W1"] + p["b1"], 0)
-        h2 = np.maximum(h1 @ p["W2"] + p["b2"], 0)
-        return h2 @ p["W3"] + p["b3"]
+        n = sum(1 for k in p if k.startswith("W"))
+        h = X
+        for i in range(1, n):
+            h = np.maximum(h @ p[f"W{i}"] + p[f"b{i}"], 0)
+        return h @ p[f"W{n}"] + p[f"b{n}"]
 
     def predict(self, X) -> np.ndarray:
         return (1.0 / (1.0 + np.exp(-self.logits(X).astype(np.float64)))).astype(np.float64)

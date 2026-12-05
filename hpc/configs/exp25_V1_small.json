@@ -1,0 +1,28 @@
+{
+  "name": "exp25_V1_small",
+  "experiment": "exp25",
+  "rows_dir": "exp25_rows",
+  "hidden": [
+    1024,
+    1024
+  ],
+  "dropout": 0.2,
+  "epochs": 20,
+  "lr_schedule": [
+    [
+      6,
+      0.001
+    ],
+    [
+      16,
+      0.0003
+    ],
+    [
+      20,
+      0.0001
+    ]
+  ],
+  "batch": 512,
+  "weight_decay": 0.0,
+  "seed": 20261116
+}

@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "wall_seconds": 400.5,
+  "peak_working_set_mb": 2203.0,
+  "peak_commit_mb": 2768.1,
+  "rdkit_loaded": false,
+  "exit_code": 0,
+  "process_wall_seconds": 401.5,
+  "working_dir_bytes": 424620,
+  "temp_dir_bytes": 0,
+  "input_dir_bytes": 3515790202,
+  "input_unchanged_bytes": true,
+  "stdout_tail": "C:\\Users\\BIT\\AppData\\Local\\Temp\\claude_kaggle_sim9\\input\\enveda-casmi26\\train.parquet\nC:\\Users\\BIT\\AppData\\Local\\Temp\\claude_kaggle_sim9\\input\\enveda-casmi26\\test.parquet\nC:\\Users\\BIT\\AppData\\Local\\Temp\\claude_kaggle_sim9\\input\\casmi26-bundle-v9\nC:\\Users\\BIT\\AppData\\Local\\Temp\\claude_kaggle_sim9\\input\\casmi26-bundle-v9\n{'lambda': 1.5, 'model': 'rerank_model_fp.json', 'fp_model': 'fp_model.npz', 'source': {'lambda': 'submission_bundle_v2/sub002_settings.json (exp05)', 'model': 'experiments/exp26/model_A_noE8.json (sha256 392f5c19ab22; exp26 arm A, L2 1000.0; rule met)', 'fp_model': 'data/processed/exp25/V3_deep/fp_model.npz (sha256 dc3719b13aec; exp25 V3_deep [4096x3], Rachel L40, epoch 28)', 'pre_registration': 'experiments/exp26/config.json (sha256 1b3396856208)'}}\n[    2.5s] train metadata: 2,539,608 spectra; candidate pool 274,195 structures\n[   37.8s] reference spectra: 204,202 class-1, 707,001 neighbour-index (835,473 distinct)\n[  216.8s] loaded peaks (204,202 class-1, 707,001 index)\n[  225.5s] neighbour index: 497,367 positive / 209,634 negative spectra\n[  317.8s] scored 400 molecules\nscored training + COCONUT in 319s\nfingerprint predictions for 400 molecules in 350s\nwrote 400 rows in 399s\nsubmission.csv passes format checks; guesses by source: {'train': 7773, 'coconut': 2227, 'external': 0}\nSIMRESULT {\"status\": \"ok\", \"wall_seconds\": 400.5, \"peak_working_set_mb\": 2203.0, \"peak_commit_mb\": 2768.1, \"rdkit_loaded\": false}\n",
+  "stderr_tail": ""
+}

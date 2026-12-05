@@ -1,0 +1,113 @@
+{
+  "experiment": "exp25",
+  "parents": [
+    "exp22",
+    "exp23",
+    "exp24"
+  ],
+  "written": "2026-12-04, before any exp25 set was built, any model was trained or any exp25 set was scored. Feasibility counts only (pool sizes, no outcomes).",
+  "title": "GPU-trained (HPC) spectrum-to-fingerprint models, small and large, as reranker features; judged against sub006 on a new, large, fresh COCONUT class-2 set with a relaxed NP filter",
+  "baseline": "sub006 (training + COCONUT candidates, exp18 model, unchanged)",
+  "why_a_new_set": "The NP >= 1 family-disjoint COCONUT pool is used up (E8 took the last 451 molecules; the fingerprint line on E8 is closed by exp23). Relaxing the NP filter to NP >= 0 leaves 2,911 fresh COCONUT molecules with public spectra (feasibility count, 2026-12-04), enough for an SE of about 0.002 at n = 2,000 (exp22/23: +0.005 to +0.010 effects).",
+  "hypothesis": "A larger fingerprint model, trained to convergence on a GPU, gives a class-2 gain that a fresh set of 2,000 molecules can resolve. Null: E10 P050 gain not > 2 paired SE over sub006, or a loss > 0.01 on any guard.",
+  "sets": {
+    "pool": "exp22's rules (non-timsTOF test-adduct public-library spectra, |error| <= 20 ppm, no enveda library; mass 157-1159 Da; not in any splits_v5 query set or exp15 population) but molecule NP >= 0 (instead of >= 1); in COCONUT (fast key); not an answer of any previous set (T, G1, E1, E2, E3, E4, TR2a, TR2b, TR1, E5, E6, E7, TRPa, TRPb, E8, E9) and no Tanimoto >= 0.5 relative of one (proximity computed for all previous answers, including E9's 300 which lack a cache)",
+    "E10": "evaluation, COCONUT class 2: 2,000 pool molecules by sha1(seed:exp25_e10:key) (all if fewer); query rows as exp22 E8 (up to 16 per molecule, sha1(seed:exp25_e10_rows:row)); masks P050 (primary) and P070",
+    "E10_np05": "descriptive subset of E10 with NP >= 0.5 (closer to the NP-like test domain)",
+    "guards": "E9 (class 1, reused from exp22), np_class1 and e180_class1 (timsTOF, reused)",
+    "descriptive_only": "none: E8 is reranker training data here and is not evaluated"
+  },
+  "fingerprint_models": {
+    "where": "Rachel GPU cluster (hpc/train_fp_torch.py), after hpc/rachel_acceptance.sh passes. Same inputs, encoding, targets, loss, Adam (0.9/0.999/1e-8), batch 512 and seeds as exp22; shuffling default_rng(20261116 + epoch); He init from default_rng(20261116).",
+    "training_rows": "exp22's selection (cap 32 per molecule, same 2% monitor molecules) with the leakage block extended by E10's answers and all their relatives at Tanimoto >= 0.5. Class-1 query rows of E9, np_class1, e180_class1 and all earlier class-1 sets stay blocked.",
+    "variants": {
+      "V1_small": {
+        "hidden": [
+          1024,
+          1024
+        ],
+        "dropout": 0.2,
+        "epochs": 20,
+        "lr_schedule": [
+          [
+            6,
+            0.001
+          ],
+          [
+            16,
+            0.0003
+          ],
+          [
+            20,
+            0.0001
+          ]
+        ]
+      },
+      "V2_wide": {
+        "hidden": [
+          4096,
+          4096
+        ],
+        "dropout": 0.3,
+        "epochs": 30,
+        "lr_schedule": [
+          [
+            10,
+            0.001
+          ],
+          [
+            24,
+            0.0003
+          ],
+          [
+            30,
+            0.0001
+          ]
+        ]
+      },
+      "V3_deep": {
+        "hidden": [
+          4096,
+          4096,
+          4096
+        ],
+        "dropout": 0.3,
+        "epochs": 30,
+        "lr_schedule": [
+          [
+            10,
+            0.001
+          ],
+          [
+            24,
+            0.0003
+          ],
+          [
+            30,
+            0.0001
+          ]
+        ]
+      }
+    },
+    "epoch_selection": "per variant, lowest monitor BCE (ties to the earlier epoch)",
+    "if_a_variant_fails": "a variant that does not finish within 3 resubmissions (18 h) is dropped and reported; at least V1 must finish or the experiment is reported incomplete"
+  },
+  "features": "the 11 exp18 features + fp_tani, fp_ll, pct_fptani from the variant's predictions (exp22 definitions, unchanged): 14 features",
+  "reranker_training": "exp22's 14 sets (TR2a_P050, TR2b_P070, T_P050, E2_P050, E2_P070, E3_P050, E3_P070, E6_P050, E6_P070; TR1, G1, E1, E4, E7) plus E8_P050 and E8_P070 (class 2), from cached scoring. E9 stays a guard and is not used for training.",
+  "selection": "For each variant: L2 in {1, 10, 100, 1000} by 5-fold CV grouped by molecule (sha1(seed:exp25_fold:key) mod 5) with exp22's qualification (class-1 and class-2 CV MRR each at most 0.01 below sub006 on the same queries) and choice (highest class-2 CV MRR, ties to larger L2). Across variants: the variant whose selected L2 has the highest class-2 CV MRR; ties to the smaller variant. Only the chosen variant is evaluated on E10. E10 is not used for any choice.",
+  "decision_rule": "Build a submission candidate only if, for the chosen variant's final model (all reranker training queries, selected L2) versus sub006: (1) E10 P050 gain > 2 paired SE (unrounded); (2) loss <= 0.01 on E10 P070; (3) loss <= 0.01 on E9, np_class1 and e180_class1. Official-key matching. The leaderboard is not used for the decision.",
+  "reported_not_decisive": "E10_np05 gain and SE; E10 P070 gain; per-variant monitor BCE, thresholded Tanimoto, CV MRRs; E8 (training data here); mixture estimate with exp15 shares; GPU environment and timings",
+  "limitations_stated_in_advance": [
+    "E10 relaxes NP >= 1 to NP >= 0: its molecules are less NP-like than the hidden test is presumed to be (median NP of the relaxed pool about -0.4 before the >= 0 cut). E10_np05 is reported to show the trend, not to decide.",
+    "E10 is public-library (non-timsTOF) spectra; timsTOF transfer is covered only by the reused class-1 guards.",
+    "The reranker training sets were seen by exp22/exp23's CV; only E10 is new.",
+    "GPU training is not bit-reproducible; the exported weights and their sha256 are the artifact.",
+    "The sub008 leaderboard probe (exp24) result does not inform any choice here.",
+    "Deadline about 14 Dec 2026: if the run cannot finish in time, it is reported as incomplete, not shortened."
+  ],
+  "deployment_if_met": "as exp24: numpy forward pass of the chosen variant's weights (any depth, casmi.fpmodel), RDKit-free; equivalence with this run on E10, E9 and guards; offline simulation; one pre-specified submission with approval",
+  "seed": 20261116,
+  "amendments": [
+    "2026-12-04, before any exp25 set was built or anything trained or scored: the first draft (sha256 bc1a00e3...) listed E9 both as reranker training data and as a guard; E9 is removed from reranker training. E8 removed from descriptive evaluation (it is training data)."
+  ]
+}

@@ -1,0 +1,7 @@
+[   9.1s] assets loaded  (peak 1621 MB)
+[ 206.5s] E8_P050: {"queries": 451, "fp_pred_equal": 451, "fp_pred_max_abs_diff": 0.0, "features_equal": 451, "ranks_equal_committed": 451, "mrr_deploy": 0.27540544525102256, "mrr_exp23": 0.2754}  (peak 2038 MB)
+[ 421.2s] E8_P070: {"queries": 451, "fp_pred_equal": 451, "fp_pred_max_abs_diff": 0.0, "features_equal": 451, "ranks_equal_committed": 451, "mrr_deploy": 0.29025859488513633, "mrr_exp23": 0.2903}  (peak 2038 MB)
+[ 528.8s] E9: {"queries": 300, "fp_pred_equal": 300, "fp_pred_max_abs_diff": 0.0, "features_equal": 300, "ranks_equal_committed": 300, "mrr_deploy": 0.8469346483409951, "mrr_exp23": 0.8469}  (peak 2038 MB)
+[ 583.3s] np_class1: {"queries": 250, "fp_pred_equal": 250, "fp_pred_max_abs_diff": 0.0, "features_equal": 250, "ranks_equal_committed": 250, "mrr_deploy": 0.8584811851831033, "mrr_exp23": 0.8585}  (peak 2038 MB)
+[ 767.4s] e180_class1: {"queries": 500, "fp_pred_equal": 500, "fp_pred_max_abs_diff": 0.0, "features_equal": 500, "ranks_equal_committed": 500, "mrr_deploy": 0.9075992063492063, "mrr_exp23": 0.9076}  (peak 2038 MB)
+[ 767.4s] all identical: True  (peak 2038 MB)

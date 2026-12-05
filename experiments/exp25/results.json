@@ -1,0 +1,140 @@
+{
+  "config_sha256": "053e15d542e7d6ca6a961346a3a1e7e5a1095c99c70475f84d628c0acda6679f",
+  "leakage": {
+    "E10_P050": {
+      "excluded_keys": 12571,
+      "excluded_in_neighbours": 0,
+      "excluded_in_training_candidates": 0
+    },
+    "E10_P070": {
+      "excluded_keys": 3647,
+      "excluded_in_neighbours": 0,
+      "excluded_in_training_candidates": 0
+    },
+    "E8_P050": {
+      "excluded_keys": 1095,
+      "excluded_in_neighbours": 0,
+      "excluded_in_training_candidates": 0
+    },
+    "E8_P070": {
+      "excluded_keys": 554,
+      "excluded_in_neighbours": 0,
+      "excluded_in_training_candidates": 0
+    }
+  },
+  "variants_available": [
+    "V1_small",
+    "V2_wide",
+    "V3_deep"
+  ],
+  "variants_missing": [],
+  "training_queries": {
+    "total": 6002,
+    "by_class": {
+      "c1": 1800,
+      "c2": 4202
+    }
+  },
+  "cv": {
+    "V1_small": {
+      "cv": {
+        "1.0": {
+          "cv_c1_mrr": 0.845674321477705,
+          "sub006_c1_mrr": 0.8605555905076372,
+          "cv_c2_mrr": 0.3414845075092993,
+          "sub006_c2_mrr": 0.32659376016891134
+        },
+        "10.0": {
+          "cv_c1_mrr": 0.845674321477705,
+          "sub006_c1_mrr": 0.8605555905076372,
+          "cv_c2_mrr": 0.34155875522869017,
+          "sub006_c2_mrr": 0.32659376016891134
+        },
+        "100.0": {
+          "cv_c1_mrr": 0.8456400805319659,
+          "sub006_c1_mrr": 0.8605555905076372,
+          "cv_c2_mrr": 0.34107260982065535,
+          "sub006_c2_mrr": 0.32659376016891134
+        },
+        "1000.0": {
+          "cv_c1_mrr": 0.8457754574275252,
+          "sub006_c1_mrr": 0.8605555905076372,
+          "cv_c2_mrr": 0.34246334882303436,
+          "sub006_c2_mrr": 0.32659376016891134
+        }
+      },
+      "qualifying_l2": [],
+      "selected_l2": null,
+      "fp_model_sha256": "2882e47b59b4191549edd6bdff8dd4d56f3e76781a1d4dcc1d0bf686c939fe7f",
+      "selected_cv_c2": null
+    },
+    "V2_wide": {
+      "cv": {
+        "1.0": {
+          "cv_c1_mrr": 0.8458270164276827,
+          "sub006_c1_mrr": 0.8605555905076372,
+          "cv_c2_mrr": 0.3427130416592621,
+          "sub006_c2_mrr": 0.32659376016891134
+        },
+        "10.0": {
+          "cv_c1_mrr": 0.8458537877642367,
+          "sub006_c1_mrr": 0.8605555905076372,
+          "cv_c2_mrr": 0.3427277111354093,
+          "sub006_c2_mrr": 0.32659376016891134
+        },
+        "100.0": {
+          "cv_c1_mrr": 0.8457247811952792,
+          "sub006_c1_mrr": 0.8605555905076372,
+          "cv_c2_mrr": 0.342452755440204,
+          "sub006_c2_mrr": 0.32659376016891134
+        },
+        "1000.0": {
+          "cv_c1_mrr": 0.8462229783361447,
+          "sub006_c1_mrr": 0.8605555905076372,
+          "cv_c2_mrr": 0.3445801615017918,
+          "sub006_c2_mrr": 0.32659376016891134
+        }
+      },
+      "qualifying_l2": [],
+      "selected_l2": null,
+      "fp_model_sha256": "8eb1009a2cf6495576d68cc4a529dfada2c5d19cc75d954234a0d221b26ba9a0",
+      "selected_cv_c2": null
+    },
+    "V3_deep": {
+      "cv": {
+        "1.0": {
+          "cv_c1_mrr": 0.8442978975447409,
+          "sub006_c1_mrr": 0.8605555905076372,
+          "cv_c2_mrr": 0.3427263719789542,
+          "sub006_c2_mrr": 0.32659376016891134
+        },
+        "10.0": {
+          "cv_c1_mrr": 0.8442901814953583,
+          "sub006_c1_mrr": 0.8605555905076372,
+          "cv_c2_mrr": 0.3427804344465492,
+          "sub006_c2_mrr": 0.32659376016891134
+        },
+        "100.0": {
+          "cv_c1_mrr": 0.844281367510095,
+          "sub006_c1_mrr": 0.8605555905076372,
+          "cv_c2_mrr": 0.34247987435133337,
+          "sub006_c2_mrr": 0.32659376016891134
+        },
+        "1000.0": {
+          "cv_c1_mrr": 0.8446854181872196,
+          "sub006_c1_mrr": 0.8605555905076372,
+          "cv_c2_mrr": 0.34274790764682417,
+          "sub006_c2_mrr": 0.32659376016891134
+        }
+      },
+      "qualifying_l2": [],
+      "selected_l2": null,
+      "fp_model_sha256": "dc3719b13aec1febbe23de5c54ef938332fc4fbfc4be4c7da8860bc7389e5ec8",
+      "selected_cv_c2": null
+    }
+  },
+  "decision": {
+    "rule_met": false,
+    "reason": "no variant has a qualifying L2 (null result)"
+  }
+}

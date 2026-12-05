@@ -1,0 +1,11 @@
+{
+  "name": "fp_exp22arch",
+  "purpose": "timing and GPU reproduction of exp22's architecture and schedule (not a new experiment)",
+  "hidden": [1024, 1024],
+  "dropout": 0.2,
+  "batch": 512,
+  "epochs": 8,
+  "lr_schedule": [[6, 0.001], [8, 0.0003]],
+  "weight_decay": 0.0,
+  "seed": 20261116
+}

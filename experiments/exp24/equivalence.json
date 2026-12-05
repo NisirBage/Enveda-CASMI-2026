@@ -1,0 +1,64 @@
+{
+  "reference": "exp23 (results.json, per_molecule.csv, data/processed/exp23 caches)",
+  "bundle_settings": {
+    "lambda": 1.5,
+    "model": "rerank_model_fp.json",
+    "fp_model": "fp_model.npz",
+    "source": {
+      "lambda": "submission_bundle_v2/sub002_settings.json (exp05)",
+      "model": "experiments/exp23/model.json (sha256 d1182a25a66d; rule NOT met; probe)",
+      "fp_model": "data/processed/exp23/fp_model.npz (sha256 a108eded5bcd; exp23 epoch 19)",
+      "protocol": "experiments/exp24/PROBE_PROTOCOL.md (sha256 88c0a705b295)"
+    }
+  },
+  "sets": {
+    "E8_P050": {
+      "queries": 451,
+      "fp_pred_equal": 451,
+      "fp_pred_max_abs_diff": 0.0,
+      "features_equal": 451,
+      "ranks_equal_committed": 451,
+      "mrr_deploy": 0.27540544525102256,
+      "mrr_exp23": 0.2754
+    },
+    "E8_P070": {
+      "queries": 451,
+      "fp_pred_equal": 451,
+      "fp_pred_max_abs_diff": 0.0,
+      "features_equal": 451,
+      "ranks_equal_committed": 451,
+      "mrr_deploy": 0.29025859488513633,
+      "mrr_exp23": 0.2903
+    },
+    "E9": {
+      "queries": 300,
+      "fp_pred_equal": 300,
+      "fp_pred_max_abs_diff": 0.0,
+      "features_equal": 300,
+      "ranks_equal_committed": 300,
+      "mrr_deploy": 0.8469346483409951,
+      "mrr_exp23": 0.8469
+    },
+    "np_class1": {
+      "queries": 250,
+      "fp_pred_equal": 250,
+      "fp_pred_max_abs_diff": 0.0,
+      "features_equal": 250,
+      "ranks_equal_committed": 250,
+      "mrr_deploy": 0.8584811851831033,
+      "mrr_exp23": 0.8585
+    },
+    "e180_class1": {
+      "queries": 500,
+      "fp_pred_equal": 500,
+      "fp_pred_max_abs_diff": 0.0,
+      "features_equal": 500,
+      "ranks_equal_committed": 500,
+      "mrr_deploy": 0.9075992063492063,
+      "mrr_exp23": 0.9076
+    }
+  },
+  "all_identical": true,
+  "runtime_seconds": 767.4,
+  "peak_memory_mb": 2037.5
+}

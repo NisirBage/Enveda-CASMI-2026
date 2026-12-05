@@ -1,0 +1,54 @@
+{
+  "experiment": "exp26",
+  "parents": ["exp22", "exp23", "exp25"],
+  "written": "2026-12-05, after exp25's null and its training-set diagnostic, before any E10 rank, MRR or comparison was computed. exp25 computed E10 candidate features (fingerprint predictions) into its caches but no E10 ranking was produced or looked at.",
+  "title": "exp25's GPU fingerprint models on the fresh E10 set, two pre-specified reranker arms: (A) without E8 in reranker training (keeps the class-1 prior), (B) with E8 (shifted class prior), judged by a stated class mix",
+  "baseline": "sub006 (training + COCONUT candidates, exp18 model, unchanged)",
+  "what_is_known_before": {
+    "exp25_null": "no variant qualified: with E8 in reranker training every variant is 0.014-0.016 below sub006 on class-1 CV",
+    "diagnostic": "experiments/exp25/diag_c1 (training-set CV only). The class-1 drop is caused by adding E8 (a class-prior shift: is_coconut weight -0.21 -> about 0), not by the larger fingerprint models. Without E8 (exp25 folds, L2 1 / 1000) class-1 CV gaps are -0.003 to -0.004 and class-2 gaps +0.0064 to +0.0075 for V1-V3 (V2 highest at L2 1000 by 0.0002; L2 10 and 100 not computed). These CV numbers are disclosed because they were seen before this design.",
+    "expected_size": "From training-set CV with the class shares below, the expected mixture gain over sub006 is about +0.0013 (A) and +0.0016 (B): an effect of about 0.001-0.002 on the leaderboard, below public-leaderboard resolution. A met rule is evidence of a small real improvement, not of a visible leaderboard gain."
+  },
+  "class_shares": {
+    "class1": 0.16,
+    "coconut_class2": 0.25,
+    "source": "exp14 (as used by exp15's leaderboard-consistency check and exp22-25's descriptive mixture); assumptions, not measurements",
+    "break_even_note": "B trades about -0.012 class 1 for +0.009 class 2 relative to A in CV; break-even class-1 share among answerable queries about 43%, the stated shares give 39%"
+  },
+  "sets": {
+    "E10_P050": "primary class-2 evaluation, exp25's E10 (2,000 fresh COCONUT molecules, NP >= 0), mask P050, reused unchanged (data/processed/exp25/scored_E10_P050.pkl)",
+    "E10_P070": "class-2 guard",
+    "E10_np05": "descriptive subset (NP >= 0.5)",
+    "class1": "E9 (300), np_class1 (250), e180_class1 (500), reused; 'class-1 pooled' = all their queries, SE clustered by molecule (scoring_ik14)"
+  },
+  "fingerprint_models": "exp25's V1_small, V2_wide, V3_deep exactly as fetched (sha256 2882e47b59b4..., 8eb1009a2cf6..., dc3719b13aec...); exp25's feature caches are reused only if their sha tag matches. No retraining.",
+  "features": "exp25's 14 features (11 exp18 + fp_tani, fp_ll, pct_fptani)",
+  "folds": "5-fold grouped by molecule, sha1(seed:exp26_fold:key) mod 5",
+  "arms": {
+    "A_noE8": {
+      "reranker_training": "exp22's 14 sets: TR2a_P050, TR2b_P070, T_P050, E2_P050, E2_P070, E3_P050, E3_P070, E6_P050, E6_P070; TR1, G1, E1, E4, E7",
+      "selection": "exp25's rule on this training set: per variant L2 in {1, 10, 100, 1000} with qualification (class-1 and class-2 CV MRR each at most 0.01 below sub006) and choice by highest class-2 CV MRR (ties to larger L2); across variants highest selected class-2 CV MRR (ties to the smaller variant)."
+    },
+    "B_withE8": {
+      "reranker_training": "A's 14 sets + E8_P050, E8_P070",
+      "selection": "A's chosen variant (no separate variant choice). L2 in {1, 10, 100, 1000} maximising the CV mixture gap 0.16 x (class-1 CV gap) + 0.25 x (class-2 CV gap) vs sub006 (ties to larger L2). No class-1 qualification (it is the point of the arm)."
+    },
+    "if_A_has_no_qualifying_variant": "A is null; B uses V3_deep (largest, best monitor BCE)"
+  },
+  "decision_rule": {
+    "threshold": "2.24 SE (one-sided alpha 0.025 split over two arms, Bonferroni); all comparisons unrounded; official-key matching; leaderboard not used",
+    "A_met": "(1) E10_P050 gain over sub006 > 2.24 paired SE; (2) loss <= 0.01 on E10_P070; (3) loss <= 0.01 on each of E9, np_class1, e180_class1",
+    "B_met": "(1) mixture gain M = 0.16 x class-1-pooled gain + 0.25 x E10_P050 gain > 2.24 SE, SE = sqrt(0.16^2 se_c1^2 + 0.25^2 se_E10^2) (sets are molecule-disjoint); (2) loss <= 0.01 on E10_P070; (3) class-1-pooled loss <= 0.03",
+    "choice": "neither met: null, no submission. Only A: A. Only B: B. Both: B only if the paired mixture difference M_B - M_A > 2.24 SE (same formula on B - A per query), else A.",
+    "if_met": "one submission candidate; deployment as exp24 (numpy fingerprint forward pass, any depth, RDKit-free; bundle v9; equivalence with this run on E10, E9 and guards; offline simulation); upload and submission only with the user's approval. Proposed final pair: candidate + sub006 (replacing sub007). If the sub008 probe protocol (exp24) also triggers a switch, the user decides between the two before the deadline."
+  },
+  "reported_not_decisive": "both arms' full tables whatever the choice; E10_np05; per-variant CV; reranker weights; per-molecule ranks; mixture estimates",
+  "limitations_stated_in_advance": [
+    "The design was written after training-set CV results (exp25, its diagnostic) were seen; E10 rankings were not. Variant and L2 choices use only training-set CV.",
+    "The class shares (0.16 / 0.25) are exp14 assumptions; B's advantage over A depends on them.",
+    "E10 relaxes NP >= 1 to NP >= 0 and is public-library (non-timsTOF) spectra; class 1 includes timsTOF guards.",
+    "Expected leaderboard effect about 0.001-0.002: not detectable on the public split.",
+    "Deadline about 14 Dec 2026."
+  ],
+  "seed": 20261116
+}
