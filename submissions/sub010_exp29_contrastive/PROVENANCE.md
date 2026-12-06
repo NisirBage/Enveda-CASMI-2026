@@ -35,4 +35,5 @@
   `kaggle_run_v1.log`.
 - **Kaggle output `submission.csv`:** sha256 `5a45dd1f…`, **byte-identical** to this folder's `submission.csv` and to the offline
   simulation.
-- **Submission:** to be made by the user from the notebook page.
+- **Submission:** made by the user from the notebook page on 2026-12-06. **Public LB 0.287** (sub009 0.305, sub006 0.285). Δ vs sub009
+  is −0.018, about 1 public SD; the expected Δ was about +0.008. The pre-registered final pair sub010 + sub009 is unchanged.
