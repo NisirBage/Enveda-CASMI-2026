@@ -34,4 +34,4 @@
   is `kaggle_run_v1.log`.
 - **Kaggle output `submission.csv`:** sha256 `51c7fc1d…`, **byte-identical** to this folder's `submission.csv` and to the offline
   simulation.
-- **Submission:** to be made by the user from the notebook page.
+- **Submission:** made by the user from the notebook page (2026-12-06). **Public LB 0.305** (sub006 0.285, Δ +0.020).

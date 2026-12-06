@@ -1,0 +1,7 @@
+[    0.0s] exp29 config sha256 a56cd7dde7dcf8e0b13edbf12d221c482c65afd0201f16740c31c2964f75c4fb
+[   13.2s] sub009 CV (14 features, L2 1000): {"c1": 0.858, "c2": 0.3493}
+[   24.0s] exp29 l2=1: {"cv_c1_mrr": 0.8636, "cv_c2_mrr": 0.3604, "sub009_c1_mrr": 0.858, "sub009_c2_mrr": 0.3493}
+[   35.1s] exp29 l2=10: {"cv_c1_mrr": 0.8636, "cv_c2_mrr": 0.3605, "sub009_c1_mrr": 0.858, "sub009_c2_mrr": 0.3493}
+[   46.3s] exp29 l2=100: {"cv_c1_mrr": 0.8635, "cv_c2_mrr": 0.3609, "sub009_c1_mrr": 0.858, "sub009_c2_mrr": 0.3493}
+[   58.3s] exp29 l2=1000: {"cv_c1_mrr": 0.8655, "cv_c2_mrr": 0.3624, "sub009_c1_mrr": 0.858, "sub009_c2_mrr": 0.3493}
+[   58.7s] qualifying [1.0, 10.0, 100.0, 1000.0]; selected 1000.0

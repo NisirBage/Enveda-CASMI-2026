@@ -1,0 +1,39 @@
+{
+  "experiment": "exp29",
+  "parents": ["exp25", "exp26", "exp27"],
+  "written": "2026-12-06, before any exp29 model was trained or any exp29 feature, rank or score computed.",
+  "title": "Contrastive spectrum-molecule joint embedding (JESTR-style) as two extra reranker features on top of sub009; judged once on E10 against sub009",
+  "literature": [
+    "Kalia et al., JESTR: Joint Embedding Space Technique for Ranking Candidate Molecules (arXiv 2411.14464): spectra and molecules embedded in one space, candidates ranked by cosine; reports gains over MIST and fingerprint prediction on MassSpecGym",
+    "Bushuiev et al., MassSpecGym (NeurIPS 2024, arXiv 2410.23326): retrieval benchmark and baselines",
+    "SpecBridge (arXiv 2601.17204) and GLMR (arXiv 2511.06259) describe JESTR-style contrastive models as the current retrieval state of the art; their numbers are the authors' own"
+  ],
+  "baseline": "sub009 = exp26 arm A (V3_deep fingerprint features + 14-feature reranker, experiments/exp26/model_A_noE8.json), verified identical to deployment (exp27)",
+  "hypothesis": "A contrastively trained cosine score between the query spectra and each candidate adds ranking information beyond the predicted-fingerprint features. Null: E10 P050 gain over sub009 not > 3 clustered SE, or a guard loss > 0.01.",
+  "validation_disclosure": "E10 is used for the second time. exp26 used it once to compare arms A and B against sub006; exp29 tests a different hypothesis (contrastive features) and makes no choice on E10. The higher bar (3 SE instead of 2-2.24) partly offsets the second look. The remaining 304 fresh molecules (exp28 feasibility) cannot resolve gains below about +0.012 and are not used.",
+  "contrastive_model": {
+    "where": "Rachel GPU (hpc/train_contrastive_torch.py), payload and rows as exp25 (exp25_rows: exp22 leakage block extended by E10's answers and their Tanimoto >= 0.5 relatives; class-1 query rows of all class-1 sets blocked)",
+    "spectrum_tower": "casmi.fpmodel encoding (2918) -> 4096 -> 4096 -> 4096 (ReLU, dropout 0.1), initialised from exp25 V3_deep's three hidden layers (sha256 dc3719b1...), then a new linear projection 4096 -> 512; L2-normalised",
+    "molecule_tower": "Morgan-2048 bits (the fp already in the assets) -> 2048 ReLU -> 512; L2-normalised",
+    "loss": "symmetric InfoNCE with a learnable temperature (init 0.07, logit scale capped at 100); pairs of the same molecule (store label) other than the diagonal are masked out",
+    "batches": "1024 = 512 mass-local (one spectrum per molecule per round, sorted by precursor m/z, consecutive chunks: hard negatives of similar mass, as JESTR's candidate negatives) + 512 random",
+    "optimisation": "Adam 0.9/0.999/1e-8; 12 epochs; lr 3e-4 (epochs 1-8), 1e-4 (9-12); seed 20261116; shuffling default_rng(seed + epoch)",
+    "epoch_selection": "lowest monitor InfoNCE (exp25 monitor rows, mass-local batches of 1024, deterministic), ties to the earlier epoch",
+    "checks": "numpy forward pass (casmi.cembed) equals torch on 2,048 monitor spectra and molecules (max abs embedding difference < 1e-4), recorded in training.json; otherwise the run is refused"
+  },
+  "features": "sub009's 14 + c_cos (cosine of the query embedding, the renormalised mean of its spectra's embeddings, with the candidate embedding) + pct_ccos (rank percentile within the query): 16 features. Queries without spectra get zeros, as for the fingerprint features.",
+  "reranker": {
+    "training": "exp26 arm A's 14 sets (TR2a_P050, TR2b_P070, T_P050, E2_P050, E2_P070, E3_P050, E3_P070, E6_P050, E6_P070; TR1, G1, E1, E4, E7); no E8",
+    "selection": "L2 in {1, 10, 100, 1000} by 5-fold CV grouped by molecule (sha1(seed:exp29_fold:key) mod 5). Qualification: class-1 and class-2 CV MRR each at most 0.01 below sub009's CV on the same folds (arm A's 14 features at L2 1000). Choice: highest class-2 CV MRR, ties to the larger L2. No qualifying L2: null, E10 is not evaluated."
+  },
+  "decision_rule": "Build a submission candidate only if, for the final model (all training queries, selected L2) versus sub009: (1) E10 P050 gain > 3 SE (paired, clustered by molecule, unrounded); (2) loss <= 0.01 on E10 P070; (3) loss <= 0.01 on each of E9, np_class1, e180_class1. Official-key matching. The leaderboard is not used.",
+  "reported_not_decisive": "E10_np05; mixture 0.16 x class-1 pooled + 0.25 x E10 P050 vs sub009; reranker weights; monitor loss and retrieval accuracy of the embedding; GPU timings",
+  "if_met": "sub010 deployment as exp27 (numpy forward, RDKit-free, bundle v10, equivalence on E10 and guards, offline simulation); upload only with the user's approval. Final pair: sub010 + sub009.",
+  "limitations_stated_in_advance": [
+    "Second use of E10 (see validation_disclosure).",
+    "JESTR uses a graph neural network molecule encoder; here the molecule tower is an MLP on Morgan bits so that inference stays RDKit-free and numpy-only. This is a simplification of the literature method.",
+    "The spectrum tower starts from V3_deep, so the new score is not independent of sub009's fingerprint features; the gain may be small.",
+    "Deadline about 14 Dec 2026: if training or evaluation cannot finish, the experiment is reported incomplete."
+  ],
+  "seed": 20261116
+}

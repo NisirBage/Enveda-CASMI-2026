@@ -1,0 +1,54 @@
+{
+  "script": "scripts/build_sub010_bundle.py",
+  "settings": {
+    "lambda": 1.5,
+    "model": "rerank_model_ce.json",
+    "fp_model": "fp_model.npz",
+    "ce_model": "ce_model.npz",
+    "source": {
+      "lambda": "submission_bundle_v2/sub002_settings.json (exp05)",
+      "model": "experiments/exp29/model.json (sha256 1a06adad64e5; exp29, L2 1000.0; rule met)",
+      "fp_model": "data/processed/exp25/V3_deep/fp_model.npz (sha256 dc3719b13aec; exp25 V3_deep)",
+      "ce_model": "data/processed/exp29/C1/ce_model.npz (sha256 a32cf5a9c8e8; exp29_C1 epoch 1, Rachel L40)",
+      "pre_registration": "experiments/exp29/config.json (sha256 a56cd7dde7dc)"
+    }
+  },
+  "outputs": {
+    "ce_model.npz": {
+      "sha256": "a32cf5a9c8e84314ce190a38631b9225dcbf87ac13a7934389a9a5948010e15b",
+      "bytes": 211434584
+    },
+    "coconut.parquet": {
+      "sha256": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+      "bytes": 40502679
+    },
+    "fp_model.npz": {
+      "sha256": "dc3719b13aec1febbe23de5c54ef938332fc4fbfc4be4c7da8860bc7389e5ec8",
+      "bytes": 215623542
+    },
+    "frag_index.parquet": {
+      "sha256": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+      "bytes": 15597449
+    },
+    "frag_manifest.json": {
+      "sha256": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+      "bytes": 1146
+    },
+    "frag_masses.parquet": {
+      "sha256": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+      "bytes": 180234743
+    },
+    "rerank_model_ce.json": {
+      "sha256": "1a06adad64e5409a632689477c3142f5d9f930f16e9e650ae131790073ad3085",
+      "bytes": 1575
+    },
+    "structure_map.parquet": {
+      "sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+      "bytes": 25639119
+    },
+    "sub010_settings.json": {
+      "sha256": "389f6998524745d06756e43f1c91abf6cfeb4b4ecc80f773bd20ff02ab2061c8",
+      "bytes": 591
+    }
+  }
+}

@@ -16,7 +16,7 @@ notebook `<user>/casmi26-exp10-pubchem` (from kaggle/casmi_submission_v3.py).
 (casmi/{__init__,adducts,spectra,fragindex,pipeline2}.py, structure_map.parquet and coconut.parquet with fingerprints,
 sub002_settings.json) and notebook `<user>/casmi26-exp05-coconut` (from kaggle/casmi_submission_v2.py).
 
-Usage:  python scripts/build_kaggle_bundle.py --user <kaggle-username> [--system v1|v2|v3|v4|v5|v6|v7|v8|v9]
+Usage:  python scripts/build_kaggle_bundle.py --user <kaggle-username> [--system v1|v2|v3|v4|v5|v6|v7|v8|v9|v10]
 """
 
 from __future__ import annotations
@@ -89,6 +89,13 @@ SYSTEMS = {
                        "fp_model.npz", "rerank_model_fp.json", "sub009_settings.json")],
            "notebook": "kaggle/casmi_submission_v9.py", "root": "data/processed/kaggle_upload_v9",
            "dataset": "casmi26-bundle-v9", "kernel": "casmi26-exp26-v3-fingerprint"},
+    "v10": {"modules": ["__init__.py", "adducts.py", "spectra.py", "fragindex.py", "pipeline2.py", "fragments.py", "fragrank.py",
+                        "rerank_features.py", "learnrank.py", "fpmodel.py", "fprank.py", "cembed.py", "cerank.py"],
+            "assets": ["data/processed/submission_bundle_v10/" + f for f in
+                       ("structure_map.parquet", "coconut.parquet", "frag_index.parquet", "frag_masses.parquet", "frag_manifest.json",
+                        "fp_model.npz", "ce_model.npz", "rerank_model_ce.json", "sub010_settings.json")],
+            "notebook": "kaggle/casmi_submission_v10.py", "root": "data/processed/kaggle_upload_v10",
+            "dataset": "casmi26-bundle-v10", "kernel": "casmi26-exp29-contrastive"},
 }
 
 

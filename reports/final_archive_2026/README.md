@@ -1,6 +1,8 @@
 # CASMI 2026 molecular identification — final research archive
 
 > **Addendum 2026-12-04:** exp20–exp23 and sub007 came after this archive. Final selection: sub006 + sub007. See `ADDENDUM_2026-12-04.md`.
+>
+> **Addendum 2026-12-06:** exp24–exp27 and sub009 (public LB 0.305). Final selection: **sub009 + sub006**. See `ADDENDUM_2026-12-06.md`.
 
 Archive written 2026-11-26 at commit `09ebaf4` (branch `m1/scoring-identity`, working tree clean). The experimental phase is **frozen**.
 This folder is documentation only: nothing in it changes any experiment, submission, model or registry.

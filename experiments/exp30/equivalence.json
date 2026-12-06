@@ -1,0 +1,67 @@
+{
+  "reference": "exp29 (results.json, per_molecule.csv, data/processed/exp29 feature caches)",
+  "bundle_settings": {
+    "lambda": 1.5,
+    "model": "rerank_model_ce.json",
+    "fp_model": "fp_model.npz",
+    "ce_model": "ce_model.npz",
+    "source": {
+      "lambda": "submission_bundle_v2/sub002_settings.json (exp05)",
+      "model": "experiments/exp29/model.json (sha256 1a06adad64e5; exp29, L2 1000.0; rule met)",
+      "fp_model": "data/processed/exp25/V3_deep/fp_model.npz (sha256 dc3719b13aec; exp25 V3_deep)",
+      "ce_model": "data/processed/exp29/C1/ce_model.npz (sha256 a32cf5a9c8e8; exp29_C1 epoch 1, Rachel L40)",
+      "pre_registration": "experiments/exp29/config.json (sha256 a56cd7dde7dc)"
+    }
+  },
+  "sets": {
+    "E10_P050": {
+      "queries": 2000,
+      "features_equal": 2000,
+      "features_max_abs_diff": 0.0,
+      "rr_equal_exp29": 2000,
+      "fp_predict_seconds": 348.0,
+      "mrr_deploy": 0.5469390836075539,
+      "mrr_exp29": 0.5469390836075539
+    },
+    "E10_P070": {
+      "queries": 2000,
+      "features_equal": 2000,
+      "features_max_abs_diff": 0.0,
+      "rr_equal_exp29": 2000,
+      "fp_predict_seconds": 232.7,
+      "mrr_deploy": 0.5502564026284958,
+      "mrr_exp29": 0.5502564026284958
+    },
+    "E9": {
+      "queries": 300,
+      "features_equal": 300,
+      "features_max_abs_diff": 0.0,
+      "rr_equal_exp29": 300,
+      "fp_predict_seconds": 29.4,
+      "mrr_deploy": 0.851653583745689,
+      "mrr_exp29": 0.851653583745689
+    },
+    "np_class1": {
+      "queries": 250,
+      "features_equal": 250,
+      "features_max_abs_diff": 0.0,
+      "rr_equal_exp29": 250,
+      "fp_predict_seconds": 15.7,
+      "mrr_deploy": 0.8580594239094239,
+      "mrr_exp29": 0.8580594239094239
+    },
+    "e180_class1": {
+      "queries": 500,
+      "features_equal": 500,
+      "features_max_abs_diff": 0.0,
+      "rr_equal_exp29": 500,
+      "fp_predict_seconds": 51.6,
+      "mrr_deploy": 0.9172990476190476,
+      "mrr_exp29": 0.9172990476190476
+    }
+  },
+  "ranks_identical": true,
+  "features_identical": true,
+  "runtime_seconds": 3286.1,
+  "peak_memory_mb": 2160.1
+}

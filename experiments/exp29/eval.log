@@ -1,0 +1,18 @@
+[    0.0s] exp29 config sha256 a56cd7dde7dcf8e0b13edbf12d221c482c65afd0201f16740c31c2964f75c4fb
+[    7.8s] scored E10_P050: 2000 molecules; leakage {"excluded_keys": 12571, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    8.2s] scored E10_P070: 2000 molecules; leakage {"excluded_keys": 3647, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    8.3s] scored E8_P050: 451 molecules; leakage {"excluded_keys": 1095, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    8.4s] scored E8_P070: 451 molecules; leakage {"excluded_keys": 554, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[   18.1s] model l2=1000 weights {"base": 0.69, "is_coconut": -0.31, "abs_ppm": -0.8013, "f_sqrt": 0.2152, "f_count": -0.2268, "f_int": 0.4245, "f_noshift": 0.234, "f_top5": 0.2724, "log_nfrag": -0.7612, "pct_base": 0.3001, "pct_fsqrt": 0.4382, "fp_tani": -0.1116, "fp_ll": 0.092, "pct_fptani": -0.1321, "c_cos": 1.4751, "pct_ccos": -0.0099}
+[   61.9s] official keys computed for 1,339 new same-composition candidates
+[   62.1s] sub009 == exp26 arm A: {"E10_P050": true, "E10_P070": true, "E10_np05": true, "E9": true, "np_class1": true, "e180_class1": true}
+[   62.1s] E10_P050: {"n": 2000, "sub009": 0.51595, "exp29": 0.54694, "gain": 0.03099, "se": 0.00528, "z": 5.87387, "better": 573, "worse": 309}
+[   62.1s] E10_P070: {"n": 2000, "sub009": 0.52521, "exp29": 0.55026, "gain": 0.02504, "se": 0.00509, "z": 4.92081, "better": 546, "worse": 316}
+[   62.1s] E10_np05: {"n": 690, "sub009": 0.47612, "exp29": 0.51167, "gain": 0.03556, "se": 0.00911, "z": 3.90224, "better": 211, "worse": 120}
+[   62.1s] E9: {"n": 300, "sub009": 0.84156, "exp29": 0.85165, "gain": 0.01009, "se": 0.00719, "z": 1.40276, "better": 23, "worse": 6}
+[   62.1s] np_class1: {"n": 250, "sub009": 0.84603, "exp29": 0.85806, "gain": 0.01203, "se": 0.01004, "z": 1.19836, "better": 26, "worse": 15}
+[   62.1s] e180_class1: {"n": 500, "sub009": 0.92385, "exp29": 0.9173, "gain": -0.00655, "se": 0.00465, "z": -1.4094, "better": 12, "worse": 17}
+[   62.1s] class1_pooled: {"n": 1050, "sub009": 0.88181, "exp29": 0.88444, "gain": 0.00263, "se": 0.00386, "z": 0.68187, "better": 61, "worse": 38}
+[   62.1s] mixture {"gain": 0.00817, "se": 0.00146}
+[   62.1s] decision {"c1_E10_P050_gt_3se": true, "c2_E10_P070_loss_le_0.01": true, "c3_class1_each_loss_le_0.01": true, "rule_met": true}
+[   62.1s] done

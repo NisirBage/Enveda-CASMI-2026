@@ -1,0 +1,25 @@
+[    0.0s] exp29 config sha256 a56cd7dde7dcf8e0b13edbf12d221c482c65afd0201f16740c31c2964f75c4fb
+[   12.4s] scored E10_P050: 2000 molecules; leakage {"excluded_keys": 12571, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[   12.9s] scored E10_P070: 2000 molecules; leakage {"excluded_keys": 3647, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[   13.3s] scored E8_P050: 451 molecules; leakage {"excluded_keys": 1095, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[   13.7s] scored E8_P070: 451 molecules; leakage {"excluded_keys": 554, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[   52.3s] features TR1: 600 queries
+[   65.2s] features G1: 300 queries
+[   82.4s] features E1: 300 queries
+[   99.6s] features E4: 300 queries
+[  115.6s] features E7: 300 queries
+[  150.3s] features TR2a_P050: 600 queries
+[  178.3s] features TR2b_P070: 600 queries
+[  193.4s] features T_P050: 300 queries
+[  207.9s] features E2_P050: 300 queries
+[  226.0s] features E2_P070: 300 queries
+[  242.8s] features E3_P050: 300 queries
+[  258.3s] features E3_P070: 300 queries
+[  274.0s] features E6_P050: 300 queries
+[  289.8s] features E6_P070: 300 queries
+[  379.9s] features E10_P050: 2000 queries
+[  462.9s] features E10_P070: 2000 queries
+[  475.7s] features E9: 300 queries
+[  488.2s] features np_class1: 250 queries
+[  512.3s] features e180_class1: 500 queries
+[  512.3s] features done

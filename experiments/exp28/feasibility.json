@@ -1,0 +1,10 @@
+{
+  "pool_np0": 9118,
+  "previous_answers": 8451,
+  "previous_without_proximity": 0,
+  "fresh_family_disjoint": 304,
+  "np_ge_0.5": 125,
+  "np_ge_1": 0,
+  "in_V3_fp_block": 0,
+  "spectra_rows": 6155
+}

@@ -14,7 +14,7 @@ Steps can also be run one by one: upload | accept | train | wait
 Settings: hpc\rachel.local.json (git-ignored); job ids: hpc\rachel_state.json; log: hpc\rachel.log
 #>
 param(
-    [Parameter(Position = 0)][ValidateSet("setup", "upload", "accept", "train", "wait", "fetch", "status", "all")][string]$Action = "status",
+    [Parameter(Position = 0)][ValidateSet("setup", "upload", "accept", "train", "wait", "fetch", "status", "all", "ce")][string]$Action = "status",
     [string]$Site
 )
 $ErrorActionPreference = "Stop"
@@ -156,6 +156,63 @@ function WaitAll {
     }
 }
 
+function CeAll {
+    $code = "./casmi26/hpc_payload_fp/code"
+    $files = @(@("src\casmi\cembed.py", "casmi/cembed.py"), @("hpc\train_contrastive_torch.py", "hpc/train_contrastive_torch.py"),
+               @("hpc\rachel_train_ce.sh", "hpc/rachel_train_ce.sh"), @("hpc\configs\exp29_C1.json", "hpc/configs/exp29_C1.json"))
+    $cmds = @()
+    foreach ($f in $files) { $cmds += "put -transfer=binary `"$((Resolve-Path $f[0]).Path)`" $code/$($f[1])" }
+    W $cmds $SiteName | Out-Null
+    foreach ($f in $files) {
+        $l = (Get-FileHash $f[0] -Algorithm SHA256).Hash.ToLower()
+        $r = (Invoke-Rachel "sha256sum ~/casmi26/hpc_payload_fp/code/$($f[1]) | cut -c1-64") -join ""
+        if ($r -ne $l) { throw "upload mismatch for $($f[1])" }
+    }
+    Invoke-Rachel "sed -i 's/\r`$//' ~/casmi26/hpc_payload_fp/code/hpc/rachel_train_ce.sh" | Out-Null
+    Log "exp29 code pushed (sha256 verified)"
+    $v3 = (Invoke-Rachel "sha256sum ~/casmi26/runs/exp25_V3_deep/fp_model.npz | cut -c1-64") -join ""
+    if (-not $v3.StartsWith("dc3719b13aec")) { throw "V3_deep weights on Rachel missing or changed: $v3" }
+    if (-not ($State.PSObject.Properties["ce_smoke_ok"] -and $State.ce_smoke_ok)) {
+        $id = (Invoke-Rachel "cd ~/casmi26/hpc_payload_fp/code && qsub -v CFG=hpc/configs/exp29_C1.json,SMOKE=300 hpc/rachel_train_ce.sh") -join ""
+        Log "exp29 smoke submitted: $id"
+        while (Queued $id) { Start-Sleep 60 }
+        $num = ($id -split "\.")[0]
+        $o = Invoke-Rachel "cat ~/casmi26/hpc_payload_fp/code/c26_ce.o$num 2>/dev/null || cat ~/c26_ce.o$num"
+        $o | Set-Content "hpc\rachel_ce_smoke_$num.log" -Encoding utf8
+        $o | Select-Object -Last 12 | ForEach-Object { Log "  | $_" }
+        if (-not (($o -join "`n") -match "smoke monitor loss")) { throw "exp29 smoke test failed - see hpc\rachel_ce_smoke_$num.log" }
+        $State | Add-Member -Force ce_smoke_ok $true; SaveState
+    }
+    $done = (Invoke-Rachel "test -f ~/casmi26/runs/exp29_C1/ce_model.npz && echo yes || echo no") -join ""
+    if ($done -ne "yes") {
+        $prev = if ($State.PSObject.Properties["ce_job"]) { $State.ce_job } else { $null }
+        if (-not ($prev -and (Queued $prev))) {
+            $id = (Invoke-Rachel "cd ~/casmi26/hpc_payload_fp/code && qsub -v CFG=hpc/configs/exp29_C1.json hpc/rachel_train_ce.sh") -join ""
+            $State | Add-Member -Force ce_job $id; SaveState
+            Log "exp29_C1 submitted: $id"
+        }
+        while ($true) {
+            $done = (Invoke-Rachel "test -f ~/casmi26/runs/exp29_C1/ce_model.npz && echo yes || echo no") -join ""
+            if ($done -eq "yes") { break }
+            $q = (Invoke-Rachel "qstat -u `$USER 2>/dev/null | grep -c c26_ce || true") -join ""
+            $ep = (Invoke-Rachel "ls ~/casmi26/runs/exp29_C1/ce_epoch*.npz 2>/dev/null | wc -l") -join ""
+            if ([int]$q -eq 0) { Log "exp29_C1 not finished and no c26_ce job queued (epochs done $ep) - check the job log"; return }
+            Log "exp29_C1 running: epochs done $ep"
+            Start-Sleep 600
+        }
+    }
+    $dst = "data\processed\exp29\C1"
+    New-Item -ItemType Directory -Force $dst | Out-Null
+    $abs = (Resolve-Path $dst).Path
+    W @("get -transfer=binary ./casmi26/runs/exp29_C1/ce_model.npz `"$abs\`"", "get -transfer=binary ./casmi26/runs/exp29_C1/training.json `"$abs\`"",
+        "get -transfer=binary ./casmi26/runs/exp29_C1/history.json `"$abs\`"") $SiteName | Out-Null
+    $want = (Get-Content "$dst\training.json" -Raw | ConvertFrom-Json).ce_model_sha256
+    $got = (Get-FileHash "$dst\ce_model.npz" -Algorithm SHA256).Hash.ToLower()
+    if ($want -ne $got) { throw "exp29 ce_model.npz hash mismatch after copy" }
+    Log "exp29_C1 fetched to $dst (sha256 $($got.Substring(0,12)))"
+    Log "CE DONE"
+}
+
 switch ($Action) {
     "upload" { Upload }
     "accept" { Accept }
@@ -164,4 +221,5 @@ switch ($Action) {
     "fetch" { Fetch | Out-Null }
     "status" { Status }
     "all" { Upload; Accept; Train; Status; WaitAll; Fetch | Out-Null; Status; Log "ALL DONE" }
+    "ce" { CeAll }
 }

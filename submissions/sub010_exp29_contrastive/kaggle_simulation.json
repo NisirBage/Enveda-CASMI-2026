@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "wall_seconds": 621.4,
+  "peak_working_set_mb": 3262.2,
+  "peak_commit_mb": 2878.8,
+  "rdkit_loaded": false,
+  "exit_code": 0,
+  "process_wall_seconds": 622.3,
+  "working_dir_bytes": 420919,
+  "temp_dir_bytes": 0,
+  "input_dir_bytes": 3727230017,
+  "input_unchanged_bytes": true,
+  "stdout_tail": "C:\\Users\\BIT\\AppData\\Local\\Temp\\claude_kaggle_sim10\\input\\enveda-casmi26\\train.parquet\nC:\\Users\\BIT\\AppData\\Local\\Temp\\claude_kaggle_sim10\\input\\enveda-casmi26\\test.parquet\nC:\\Users\\BIT\\AppData\\Local\\Temp\\claude_kaggle_sim10\\input\\casmi26-bundle-v10\nC:\\Users\\BIT\\AppData\\Local\\Temp\\claude_kaggle_sim10\\input\\casmi26-bundle-v10\n{'lambda': 1.5, 'model': 'rerank_model_ce.json', 'fp_model': 'fp_model.npz', 'ce_model': 'ce_model.npz', 'source': {'lambda': 'submission_bundle_v2/sub002_settings.json (exp05)', 'model': 'experiments/exp29/model.json (sha256 1a06adad64e5; exp29, L2 1000.0; rule met)', 'fp_model': 'data/processed/exp25/V3_deep/fp_model.npz (sha256 dc3719b13aec; exp25 V3_deep)', 'ce_model': 'data/processed/exp29/C1/ce_model.npz (sha256 a32cf5a9c8e8; exp29_C1 epoch 1, Rachel L40)', 'pre_registration': 'experiments/exp29/config.json (sha256 a56cd7dde7dc)'}}\n[    2.1s] train metadata: 2,539,608 spectra; candidate pool 274,195 structures\n[   35.8s] reference spectra: 204,202 class-1, 707,001 neighbour-index (835,473 distinct)\n[  346.7s] loaded peaks (204,202 class-1, 707,001 index)\n[  358.3s] neighbour index: 497,367 positive / 209,634 negative spectra\n[  508.1s] scored 400 molecules\nscored training + COCONUT in 511s\nfingerprint predictions for 400 molecules in 554s\nwrote 400 rows in 620s\nsubmission.csv passes format checks; guesses by source: {'train': 8163, 'coconut': 1837, 'external': 0}\nSIMRESULT {\"status\": \"ok\", \"wall_seconds\": 621.4, \"peak_working_set_mb\": 3262.2, \"peak_commit_mb\": 2878.8, \"rdkit_loaded\": false}\n",
+  "stderr_tail": ""
+}

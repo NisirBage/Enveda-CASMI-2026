@@ -1,0 +1,47 @@
+[    2.5s] train metadata: 2,539,608 spectra; candidate pool 274,195 structures
+[   42.7s] reference spectra: 204,202 class-1, 707,001 neighbour-index (835,473 distinct)
+[  274.3s] loaded peaks (204,202 class-1, 707,001 index)
+[  293.9s] neighbour index: 497,367 positive / 209,634 negative spectra
+[  422.4s] scored 400 molecules
+{
+  "name": "sub010_exp29_contrastive",
+  "system": "exp29 (rule met): sub002 candidates re-ranked by a pairwise logistic model on 11 fragment + 3 fingerprint-model (exp25 V3_deep) + 2 contrastive-embedding (exp29_C1) features",
+  "git_commit": "9eb4077f099896acc3d176538ad72ffbe7b0c4a8",
+  "git_code_dirty": true,
+  "settings": {
+    "lambda": 1.5,
+    "model": "rerank_model_ce.json",
+    "fp_model": "fp_model.npz",
+    "ce_model": "ce_model.npz",
+    "source": {
+      "lambda": "submission_bundle_v2/sub002_settings.json (exp05)",
+      "model": "experiments/exp29/model.json (sha256 1a06adad64e5; exp29, L2 1000.0; rule met)",
+      "fp_model": "data/processed/exp25/V3_deep/fp_model.npz (sha256 dc3719b13aec; exp25 V3_deep)",
+      "ce_model": "data/processed/exp29/C1/ce_model.npz (sha256 a32cf5a9c8e8; exp29_C1 epoch 1, Rachel L40)",
+      "pre_registration": "experiments/exp29/config.json (sha256 a56cd7dde7dc)"
+    }
+  },
+  "n_molecules": 400,
+  "n_guesses": 10000,
+  "guesses_by_source": {
+    "train": 8163,
+    "coconut": 1837,
+    "external": 0
+  },
+  "rows_without_candidates_fallback_C": 0,
+  "rows_with_fewer_than_25": 0,
+  "duplicate_scoring_keys_within_rows": 4,
+  "runtime_seconds_local": 530.4,
+  "timings": {
+    "score_candidates": 425.4,
+    "fp_predict": 35.3,
+    "load_fragments": 10.4,
+    "fragment_rerank": 59.2,
+    "merge_and_write": 0.0
+  },
+  "peak_memory_mb": 2307.3,
+  "submission_sha256": "5a45dd1f7cca3349d32b7ff600a1f93f9436d2e88aa69926fae7e5ea987ed3d3",
+  "pre_registration": "experiments/exp29/config.json",
+  "note": "local test.parquet consists of training examples; this file checks format/runtime only",
+  "leaderboard": null
+}
