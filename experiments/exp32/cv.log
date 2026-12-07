@@ -1,0 +1,9 @@
+[    0.0s] exp32 config sha256 25fea768347d54ec22af482983afe9973bbdaf7f355929f9dfe86bfe3b71a96f
+[    7.9s] fold 0 done
+[   11.7s] fold 1 done
+[   15.1s] fold 2 done
+[   18.3s] fold 3 done
+[   21.6s] fold 4 done
+[   21.6s] CV sub009b: {"c1": 0.8579, "c2": 0.3491}
+[   21.6s] CV sub010b: {"c1": 0.8661, "c2": 0.3629}
+[   21.6s] CV fusion_b: {"c1": 0.8642, "c2": 0.3619}

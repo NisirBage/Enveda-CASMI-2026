@@ -1,0 +1,43 @@
+{
+  "experiment": "exp32",
+  "parents": ["exp25", "exp26", "exp29", "exp31"],
+  "written": "2026-12-07, before any exp32 set, feature, model, rank or score was built or computed. Status: designed, not approved to run.",
+  "title": "Fixed equal-weight score fusion of sub009 and sub010, judged once on E11 (first ranking use) against sub010; with a fresh replication read of sub010 vs sub009",
+  "motivation": "sub010 beat sub009 on training CV (class 2 +0.013) and on E10 P050 (+0.031, z 5.9), but scored 0.287 vs 0.305 on the public leaderboard (about 1 public SD). The leaderboard is not used for decisions (exp29). E11 is the only data on which neither ranking has been measured, so it can (a) check whether exp29's gain replicates on fresh molecules and (b) test one fixed hedge between the two rankers.",
+  "validation_disclosure": "E11 (304 molecules, experiments/exp31/sets.json) is used for ranking for the first time. Its answers were seen in exp31 (reachability by edit products and a post-hoc edit-distance check), not ranked, and no exp32 choice is derived from that look. E10 is used for the third time and only as a reported number. The fusion has no free parameter, so nothing is fitted on E10 or E11.",
+  "systems": {
+    "sub009b": "exp26 arm A spec (14 features, L2 1000) refit on exp29's 14 training sets with V3b features (data/processed/exp31/V3b/fp_model.npz, sha256 c507243e7144...).",
+    "sub010b": "exp29 spec (16 features, L2 1000) refit on the same 14 training sets with V3b + C1b features (data/processed/exp31/C1b/ce_model.npz, sha256 bda7a4ac62fb...).",
+    "fusion_b": "per query, z_009 = standardised sub009b scores over the query's candidates (mean 0, population SD 1; all zeros if SD = 0), z_010 likewise; fused score = 0.5 z_009 + 0.5 z_010. Ties broken as in exp29 (Ctx.order_of).",
+    "why_b": "V3 and C1 were trained without blocking E11 (exp28), so sub009/sub010 themselves cannot be scored on E11 without leakage. V3b/C1b were trained in exp31 S1 with E11's answers and their Tanimoto >= 0.5 relatives blocked (leak check 0 rows)."
+  },
+  "sets": {
+    "E11_P050": "E11's 2,496 query rows, reference spectra masked for E11 answers and their Tanimoto >= 0.5 relatives (exp25 scored_sets construction, relatives from data/processed/exp31/proximity_e11.pkl); answers stay available as COCONUT candidates. Primary.",
+    "E11_P070": "Same with relatives >= 0.7.",
+    "E11_np05": "E11_P050 restricted to the 125 answers with NP >= 0.5. Reported only.",
+    "guards": "E9, np_class1, e180_class1 (class 1), scored with the b-systems.",
+    "E10_P050": "Third use, reported only, b-systems."
+  },
+  "stages": {
+    "S1_score": "Score E11_P050 and E11_P070 with exp25's score_candidates and masks; record leakage counts (excluded keys in neighbours and training candidates must be 0, else stop).",
+    "S2_features": "11 fragment features (exp25 base features) for E11; V3b fingerprint features for the 14 training sets, E11, E10 and the guards; C1b contrastive features likewise. Sha-tagged caches under data/processed/exp32. numpy checks as exp29.",
+    "S3_fit": "Fit sub009b and sub010b on the 14 training sets at L2 1000 (no L2 search; exp26/exp29 choices carried over). Training-set CV on exp29's folds reported for both, not decisive.",
+    "S4_eval": "One evaluation of sub009b, sub010b and fusion_b on all sets; results.json, per_molecule.csv. Official-key matching, paired SEs clustered by molecule (exp29 cluster_se).",
+    "S5_deploy_if_met": "sub011 = fusion of the deployed sub009 and sub010 models (V3, C1, not the b models), as one notebook from bundle v10 plus exp26's arm A weights; equivalence against an offline run on E10 and the guards (the fused scores recomputed from sub009/sub010's own scores), offline simulation, upload only with the user's approval."
+  },
+  "decision_rule": "Build sub011 only if, for fusion_b versus sub010b: (1) E11_P050 gain > 2 SE (paired, clustered by molecule, unrounded); (2) loss <= 0.01 on E11_P070; (3) loss <= 0.01 on each of E9, np_class1, e180_class1. The leaderboard is not used.",
+  "if_met": "Final pair: sub011 (primary) + sub009 (second). sub011 replaces sub010 because it contains sub010's ranking; sub009 stays as the system without the contrastive model.",
+  "if_not_met": "Final pair stays sub010 + sub009. Development closes.",
+  "replication_read": "Reported, pre-registered but with no decision attached: sub010b vs sub009b on E11_P050 (gain, SE, z). Prediction from E10: about +0.03. A gain at or below 0 would be recorded as a failure to replicate exp29 on fresh molecules; the final pair would not change because of it, since Kaggle scores both selected submissions.",
+  "reported_not_decisive": "E11_np05; E10_P050 for all three systems; training-set CV of sub009b/sub010b; fusion_b vs sub009b; share of queries where the fused top-1 differs from sub010b's; runtimes.",
+  "power_note": "304 molecules. sub009 vs sub010 on E10 had a clustered SE of 0.0053 at 2,000 molecules, about 0.014 when scaled to 304. Fusion and sub010b are more correlated, so the fusion-vs-sub010b SE is expected around 0.005-0.008: a gain must be about +0.010-0.016 to pass. E10 and CV both favour sub010 over sub009, so the prior expectation is that the fusion loses slightly to sub010b and the rule is not met. The test is run because E11 is the only fresh data and the replication read is informative either way.",
+  "expected_public_effect": "If met, about +0.01 or less; below what the public leaderboard can resolve (paired SD 0.015-0.02).",
+  "deadline_cutoffs": "Deadline 14 Dec 2026 23:59. If S4 has no result by 11 Dec, or S5 is not verified by 13 Dec, the experiment is reported incomplete and the final pair stays sub010 + sub009.",
+  "limitations_stated_in_advance": [
+    "E11 answers were looked at in exp31 (not ranked); see validation_disclosure.",
+    "The b-systems are not byte-identical to the deployed sub009/sub010 (retrained V3/C1); the decision is about the fusion method, the deployed sub011 uses the original models.",
+    "Equal weights are a fixed choice, not tuned; a tuned weight would need data that no longer exists.",
+    "304 molecules give low power; a null is the expected outcome."
+  ],
+  "seed": 20261116
+}

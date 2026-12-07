@@ -1,0 +1,13 @@
+[    0.0s] exp32 config sha256 25fea768347d54ec22af482983afe9973bbdaf7f355929f9dfe86bfe3b71a96f
+    E11_P050 [    2.0s] train metadata: 2,539,608 spectra; candidate pool 272,862 structures
+    E11_P050 [   21.5s] reference spectra: 41,154 class-1, 704,126 neighbour-index (730,879 distinct)
+    E11_P050 [  153.0s] loaded peaks (41,154 class-1, 704,126 index)
+    E11_P050 [  160.0s] neighbour index: 495,214 positive / 208,912 negative spectra
+    E11_P050 [  227.8s] scored 304 molecules
+[  240.5s] scored E11_P050: {"excluded_keys": 1333, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "molecules": 304}
+    E11_P070 [    2.0s] train metadata: 2,539,608 spectra; candidate pool 273,766 structures
+    E11_P070 [   22.2s] reference spectra: 41,524 class-1, 706,001 neighbour-index (733,049 distinct)
+    E11_P070 [  111.9s] loaded peaks (41,524 class-1, 706,001 index)
+    E11_P070 [  118.2s] neighbour index: 496,649 positive / 209,352 negative spectra
+    E11_P070 [  180.7s] scored 304 molecules
+[  429.4s] scored E11_P070: {"excluded_keys": 429, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "molecules": 304}

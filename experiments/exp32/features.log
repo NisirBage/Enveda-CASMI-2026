@@ -1,0 +1,31 @@
+[    0.0s] exp32 config sha256 25fea768347d54ec22af482983afe9973bbdaf7f355929f9dfe86bfe3b71a96f
+[    6.4s] scored E10_P050: 2000 molecules; leakage {"excluded_keys": 12571, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    6.7s] scored E10_P070: 2000 molecules; leakage {"excluded_keys": 3647, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    6.9s] scored E8_P050: 451 molecules; leakage {"excluded_keys": 1095, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    7.1s] scored E8_P070: 451 molecules; leakage {"excluded_keys": 554, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    9.8s] scored E11_P050: {"excluded_keys": 1333, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "molecules": 304}
+[    9.8s] scored E11_P070: {"excluded_keys": 429, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "molecules": 304}
+[   36.5s] base features E11_P050: 304 queries
+[   59.6s] base features E11_P070: 304 queries
+[   87.4s] regression check vs exp29 E9 features: identical items True, max abs feature diff 0
+[  125.3s] features TR1: 600 queries, 0 without spectra
+[  150.3s] features G1: 300 queries, 0 without spectra
+[  186.2s] features E1: 300 queries, 1 without spectra
+[  209.2s] features E4: 300 queries, 0 without spectra
+[  228.1s] features E7: 300 queries, 0 without spectra
+[  269.2s] features TR2a_P050: 600 queries, 0 without spectra
+[  305.1s] features TR2b_P070: 600 queries, 0 without spectra
+[  324.1s] features T_P050: 300 queries, 0 without spectra
+[  342.3s] features E2_P050: 300 queries, 0 without spectra
+[  359.5s] features E2_P070: 300 queries, 0 without spectra
+[  379.1s] features E3_P050: 300 queries, 1 without spectra
+[  398.2s] features E3_P070: 300 queries, 1 without spectra
+[  416.6s] features E6_P050: 300 queries, 1 without spectra
+[  435.9s] features E6_P070: 300 queries, 1 without spectra
+[  453.1s] features E11_P050: 304 queries, 0 without spectra
+[  469.6s] features E11_P070: 304 queries, 0 without spectra
+[  486.2s] features E9: 300 queries, 1 without spectra
+[  500.7s] features np_class1: 250 queries, 0 without spectra
+[  532.6s] features e180_class1: 500 queries, 0 without spectra
+[  657.1s] features E10_P050: 2000 queries, 1 without spectra
+[  657.1s] features done

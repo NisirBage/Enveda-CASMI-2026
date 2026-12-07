@@ -1,0 +1,36 @@
+[    0.0s] exp32 config sha256 25fea768347d54ec22af482983afe9973bbdaf7f355929f9dfe86bfe3b71a96f
+[    6.1s] scored E10_P050: 2000 molecules; leakage {"excluded_keys": 12571, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    6.4s] scored E10_P070: 2000 molecules; leakage {"excluded_keys": 3647, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    6.5s] scored E8_P050: 451 molecules; leakage {"excluded_keys": 1095, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    6.6s] scored E8_P070: 451 molecules; leakage {"excluded_keys": 554, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    8.6s] scored E11_P050: {"excluded_keys": 1333, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "molecules": 304}
+[    8.7s] scored E11_P070: {"excluded_keys": 429, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "molecules": 304}
+[   13.9s] weights {"sub009b": {"base": 0.8379, "is_coconut": -0.1492, "abs_ppm": -1.0644, "f_sqrt": 0.2195, "f_count": -0.2218, "f_int": 0.4425, "f_noshift": 0.2942, "f_top5": 0.2958, "log_nfrag": -0.8478, "pct_base": 0.2211, "pct_fsqrt": 0.4198, "fp_tani": 0.4848, "fp_ll": 0.0359, "pct_fptani": -0.0934}, "sub010b": {"base": 0.6534, "is_coconut": -0.3192, "abs_ppm": -0.805, "f_sqrt": 0.2036, "f_count": -0.2162, "f_int": 0.4224, "f_noshift": 0.2391, "f_top5": 0.2609, "log_nfrag": -0.713, "pct_base": 0.3074, "pct_fsqrt": 0.4364, "fp_tani": -0.0975, "fp_ll": 0.1063, "pct_fptani": -0.1431, "c_cos": 1.6526, "pct_ccos": -0.0108}}
+[   45.5s] official keys computed for 3,189 new same-composition candidates
+[   45.6s] fusion_b_vs_sub010b E11_P050: {"n": 304, "sub010b": 0.56761, "fusion_b": 0.5766, "gain": 0.00899, "se": 0.00852, "z": 1.05483, "better": 40, "worse": 39}
+[   45.6s] fusion_b_vs_sub010b E11_P070: {"n": 304, "sub010b": 0.57335, "fusion_b": 0.58002, "gain": 0.00667, "se": 0.00832, "z": 0.80106, "better": 39, "worse": 39}
+[   45.6s] fusion_b_vs_sub010b E11_np05: {"n": 125, "sub010b": 0.49997, "fusion_b": 0.51303, "gain": 0.01306, "se": 0.0148, "z": 0.88209, "better": 18, "worse": 18}
+[   45.6s] fusion_b_vs_sub010b E9: {"n": 300, "sub010b": 0.8451, "fusion_b": 0.84528, "gain": 0.00018, "se": 0.00443, "z": 0.04125, "better": 7, "worse": 16}
+[   45.6s] fusion_b_vs_sub010b np_class1: {"n": 250, "sub010b": 0.85781, "fusion_b": 0.8665, "gain": 0.0087, "se": 0.00786, "z": 1.10578, "better": 13, "worse": 17}
+[   45.6s] fusion_b_vs_sub010b e180_class1: {"n": 500, "sub010b": 0.92067, "fusion_b": 0.92263, "gain": 0.00196, "se": 0.00334, "z": 0.58826, "better": 11, "worse": 7}
+[   45.6s] fusion_b_vs_sub010b E10_P050: {"n": 2000, "sub010b": 0.54648, "fusion_b": 0.54528, "gain": -0.0012, "se": 0.00371, "z": -0.32343, "better": 289, "worse": 376}
+[   45.6s] fusion_b_vs_sub010b class1_pooled: {"n": 1050, "sub010b": 0.88411, "fusion_b": 0.88717, "gain": 0.00306, "se": 0.00276, "z": 1.10732, "better": 31, "worse": 40}
+[   45.6s] sub010b_vs_sub009b E11_P050: {"n": 304, "sub009b": 0.55434, "sub010b": 0.56761, "gain": 0.01327, "se": 0.01354, "z": 0.97988, "better": 68, "worse": 47}
+[   45.6s] sub010b_vs_sub009b E11_P070: {"n": 304, "sub009b": 0.5599, "sub010b": 0.57335, "gain": 0.01345, "se": 0.0132, "z": 1.01912, "better": 65, "worse": 45}
+[   45.6s] sub010b_vs_sub009b E11_np05: {"n": 125, "sub009b": 0.49918, "sub010b": 0.49997, "gain": 0.00079, "se": 0.02503, "z": 0.03157, "better": 31, "worse": 23}
+[   45.6s] sub010b_vs_sub009b E9: {"n": 300, "sub009b": 0.83649, "sub010b": 0.8451, "gain": 0.00861, "se": 0.00713, "z": 1.20719, "better": 28, "worse": 8}
+[   45.6s] sub010b_vs_sub009b np_class1: {"n": 250, "sub009b": 0.84401, "sub010b": 0.85781, "gain": 0.0138, "se": 0.01091, "z": 1.26482, "better": 29, "worse": 15}
+[   45.6s] sub010b_vs_sub009b e180_class1: {"n": 500, "sub009b": 0.92864, "sub010b": 0.92067, "gain": -0.00797, "se": 0.00507, "z": -1.57333, "better": 12, "worse": 21}
+[   45.6s] sub010b_vs_sub009b E10_P050: {"n": 2000, "sub009b": 0.51739, "sub010b": 0.54648, "gain": 0.02909, "se": 0.00556, "z": 5.23625, "better": 589, "worse": 328}
+[   45.6s] sub010b_vs_sub009b class1_pooled: {"n": 1050, "sub009b": 0.88216, "sub010b": 0.88411, "gain": 0.00195, "se": 0.00409, "z": 0.47607, "better": 69, "worse": 44}
+[   45.6s] fusion_b_vs_sub009b E11_P050: {"n": 304, "sub009b": 0.55434, "fusion_b": 0.5766, "gain": 0.02226, "se": 0.01043, "z": 2.13486, "better": 60, "worse": 24}
+[   45.6s] fusion_b_vs_sub009b E11_P070: {"n": 304, "sub009b": 0.5599, "fusion_b": 0.58002, "gain": 0.02012, "se": 0.01014, "z": 1.98465, "better": 58, "worse": 25}
+[   45.6s] fusion_b_vs_sub009b E11_np05: {"n": 125, "sub009b": 0.49918, "fusion_b": 0.51303, "gain": 0.01385, "se": 0.01949, "z": 0.71054, "better": 26, "worse": 13}
+[   45.6s] fusion_b_vs_sub009b E9: {"n": 300, "sub009b": 0.83649, "fusion_b": 0.84528, "gain": 0.00879, "se": 0.00541, "z": 1.62457, "better": 20, "worse": 4}
+[   45.6s] fusion_b_vs_sub009b np_class1: {"n": 250, "sub009b": 0.84401, "fusion_b": 0.8665, "gain": 0.02249, "se": 0.00702, "z": 3.20629, "better": 24, "worse": 2}
+[   45.6s] fusion_b_vs_sub009b e180_class1: {"n": 500, "sub009b": 0.92864, "fusion_b": 0.92263, "gain": -0.00601, "se": 0.00353, "z": -1.70376, "better": 9, "worse": 11}
+[   45.6s] fusion_b_vs_sub009b E10_P050: {"n": 2000, "sub009b": 0.51739, "fusion_b": 0.54528, "gain": 0.02789, "se": 0.00378, "z": 7.369, "better": 506, "worse": 220}
+[   45.6s] fusion_b_vs_sub009b class1_pooled: {"n": 1050, "sub009b": 0.88216, "fusion_b": 0.88717, "gain": 0.00501, "se": 0.00285, "z": 1.75788, "better": 53, "worse": 17}
+[   45.6s] decision {"c1_E11_P050_gain_gt_2se": false, "c2_E11_P070_loss_le_0.01": true, "c3_class1_each_loss_le_0.01": true, "rule_met": false}
+[   45.6s] replication {"E11_P050_gain": 0.013266226021593056, "se": 0.013538607186954484, "z": 0.9798811530905566, "E10_P050_prediction": 0.031, "replicated_direction": true}
+[   45.6s] done
