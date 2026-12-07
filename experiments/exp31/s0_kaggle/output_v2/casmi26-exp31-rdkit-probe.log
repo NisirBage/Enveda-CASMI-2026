@@ -1,0 +1,29 @@
+[{"stream_name":"stdout","time":1.767622934,"data":"wheels found: ['/kaggle/input/casmi26-rdkit-wheel/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl']\n"}
+,{"stream_name":"stdout","time":6.259535746,"data":"Processing /kaggle/input/casmi26-rdkit-wheel/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":6.259590986,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":6.259597741,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":6.259602678,"data":" \n"}
+,{"stream_name":"stdout","time":6.657666741,"data":"numpy 2.1.3 Pillow 13.0.0\n"}
+,{"stream_name":"stdout","time":7.125735104,"data":"{\n"}
+,{"stream_name":"stdout","time":7.12577383,"data":"  \"wheel\": \"/kaggle/input/casmi26-rdkit-wheel/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\",\n"}
+,{"stream_name":"stdout","time":7.125781853,"data":"  \"numpy\": \"2.1.3\",\n"}
+,{"stream_name":"stdout","time":7.125787635,"data":"  \"pillow\": \"13.0.0\",\n"}
+,{"stream_name":"stdout","time":7.125793156,"data":"  \"python\": \"3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]\",\n"}
+,{"stream_name":"stdout","time":7.125799524,"data":"  \"rdkit_spec\": true,\n"}
+,{"stream_name":"stdout","time":7.125804925,"data":"  \"rdkit_version\": \"2026.03.3\",\n"}
+,{"stream_name":"stdout","time":7.125809679,"data":"  \"reaction_products\": [\n"}
+,{"stream_name":"stdout","time":7.125814077,"data":"    \"COc1ccc(C=CC(=O)O)cc1\"\n"}
+,{"stream_name":"stdout","time":7.125818816,"data":"  ],\n"}
+,{"stream_name":"stdout","time":7.125825142,"data":"  \"morgan_on_bits\": 21,\n"}
+,{"stream_name":"stdout","time":7.125857928,"data":"  \"inchikey\": \"NGSWKAQJJWESNS-UHFFFAOYSA-N\",\n"}
+,{"stream_name":"stdout","time":7.125861538,"data":"  \"exact_mass\": 164.04734,\n"}
+,{"stream_name":"stdout","time":7.125864641,"data":"  \"sec_per_1000_parse_fp\": 0.1165,\n"}
+,{"stream_name":"stdout","time":7.125867796,"data":"  \"ok\": true\n"}
+,{"stream_name":"stdout","time":7.125870889,"data":"}\n"}
+,{"stream_name":"stderr","time":10.482409463,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":10.482445291,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":11.062987948,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":11.063032383,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":13.923115902,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":15.527036015,"data":"[NbConvertApp] Writing 284217 bytes to __results__.html\n"}
+]

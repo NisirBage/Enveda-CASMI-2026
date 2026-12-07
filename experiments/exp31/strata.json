@@ -1,0 +1,17 @@
+{
+  "molecules": 304,
+  "with_query_spectra": 304,
+  "answer_fp_found": 304,
+  "removed_mean": {
+    "Q100": 1.055921052631579,
+    "Q070": 3.5526315789473686,
+    "Q050": 15.792763157894736
+  },
+  "nearest_remaining_relative_Q100_quartiles": [
+    0.534,
+    0.66,
+    0.773
+  ],
+  "share_with_relative_ge_0.7": 0.4144736842105263,
+  "share_with_relative_ge_0.5": 0.8421052631578947
+}

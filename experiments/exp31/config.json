@@ -1,0 +1,33 @@
+{
+  "experiment": "exp31",
+  "parents": ["exp11", "exp12", "exp15", "exp28", "exp29"],
+  "written": "2026-12-07, before any exp31 set, model, candidate, rank or score was built or computed. Status: designed, not approved to run.",
+  "title": "Coverage for out-of-library (class-3) molecules: exp12-style single-edit generation seeded by the exp29 embedding over COCONUT + training structures; judged on a new simulated class-3 set built from the last 304 fresh molecules",
+  "motivation": "On E10 (answers in COCONUT by construction) exp29 reaches MRR 0.547 and misses only 9.9% of answers; the public LB is 0.287. The LB readings (sub001-sub007, exp14, exp15) put 40-60% of public molecules out of reach of database retrieval and the PubChem-only share near 0 (sub007 probe: about 0.01 +- 0.07). Ranking work on in-library molecules cannot move that share. exp12/sub004 generation from spectral training neighbours reached class 3 only when a close training relative existed (exp15: MRR 0.113 -> 0.030 -> 0 as relatives >= 0.7 / >= 0.5 were removed).",
+  "what_is_new": "Seeds come from COCONUT (477,224 structures) as well as training structures, retrieved by the exp29 embedding (query embedding vs molecule embedding, cosine), not by spectral similarity to training spectra. COCONUT has no spectra, so exp12 could not seed from it. Hypothesis: embedding-retrieved COCONUT seeds put a single edit away from class-3 answers that have no close training relative.",
+  "literature": [
+    "Kalia et al., JESTR (arXiv 2411.14464): joint embedding used for candidate retrieval",
+    "Stravs et al., MSNovelist (Nat Methods 2022) and later de novo generators report low exact-match rates on hard benchmarks; this experiment is the cheaper neighbour-edit route, not de novo generation"
+  ],
+  "stages": {
+    "S0_kaggle_rdkit": "Push a private one-cell notebook (internet off) that imports rdkit and prints its version. Needs the user's approval. If RDKit is absent, the user decides on a wheel attached as a Kaggle dataset (a download from PyPI, also needs approval); without RDKit at inference the experiment stops (precomputing edits of all 754,790 seed structures with fragment features is beyond the remaining time).",
+    "S1_retrain_blocked": "The 304 molecules were not blocked from V3_deep or exp29 C1 training (exp28). Retrain both on Rachel with exp25's block extended by the 304 answers and their Tanimoto >= 0.5 relatives: V3b (exp25 V3_deep spec, seed, epoch rule) then C1b (exp29 C1 spec, initialised from V3b). Same numpy-vs-torch check. Retrain the exp29 16-feature reranker with V3b/C1b features on exp29's 14 training sets at exp29's L2 (1000): this is sub010b, the exp31 baseline. No comparison is made at this stage.",
+    "S2_sets": "E11 = the 304 fresh family-disjoint COCONUT molecules of exp28 (NP >= 0, exp25 pool rules). Each answer is removed from the reference (training spectra, training candidates, COCONUT candidates, generation seeds) as in exp15. Strata by nearest remaining COCONUT relative (Morgan-2048 Tanimoto): E11_Q100 (answer removed only), E11_Q070 (also COCONUT and training structures >= 0.7 removed), E11_Q050 (>= 0.5 removed). Primary: E11_Q070.",
+    "S3_reachability_gate": "Generation (no ranking): seeds = top k = 50 structures from COCONUT + training structures (after removals) by C1b cosine to the query embedding, among seeds with |neutral mass difference| <= 250 Da; exp12's rule set (casmi.generate.RULES) applied once at every matching site; products sanitised, stereo dropped, deduplicated by InChIKey first block, kept if within 10 ppm of the query neutral mass and not already a candidate; cap 100 products per query, the highest C1b cosine first. Reachable = answer's official key among the kept products. Gate: reachable share on E11_Q070 >= 8%. Below: stop, report null, no ranking is evaluated. Also reported: Q100, Q050, and exp12-style seeds (top-10 training neighbours by spectral similarity) on the same strata.",
+    "S4_scoring": "Generated products get the 16 features exactly as COCONUT candidates (pipeline2 s2 definition, casmi.fragments explanation features computed with RDKit, V3b fingerprint features, C1b embedding features) and are scored by sub010b's model minus a fixed offset mu. mu in {0, 0.5, 1, 2, 4} chosen without any E11 outcome: the smallest mu whose losses vs sub010b are each <= 0.005 on G1 (class 1) and E10_P050 (class 2; third use of E10, as a cost guard only, no gain is read). No qualifying mu: null."
+  },
+  "decision_rule": "Build sub011 (sub010b + generation at the selected mu) only if, versus sub010b: (1) E11_Q070 MRR gain > 3 SE (paired, clustered by molecule, unrounded; sub010b scores 0 there by construction); (2) loss <= 0.01 on each of E9, np_class1, e180_class1 and E10_P050. Official-key matching. The leaderboard is not used.",
+  "power_note": "304 molecules. With 8% reachable and a mean reciprocal rank of 0.25 among reached answers, the MRR gain is about 0.02 with SE about 0.005 (z about 4). With the same reach and a mean RR of 0.1, z is about 2.3 and the rule fails. The 3 SE bar is kept because this is the last fresh set.",
+  "expected_public_effect": "Unreached share 0.4-0.6 x E11_Q070 gain (at most about 0.02-0.03 if the rule is met) minus guard costs: about +0.00 to +0.015. Not resolvable on the public LB (paired SD 0.015-0.02). Any benefit would only be expected on the private split.",
+  "reported_not_decisive": "E11_Q100, E11_Q050; reachability by stratum and seed source; products per query; per-rule hit counts; runtimes; Kaggle peak memory.",
+  "if_met": "Deployment as exp27/exp30 (bundle v11, RDKit at inference for generation and fragments only, equivalence on E11 and guards, offline simulation); upload only with the user's approval. Proposed final pair: sub011 + sub010.",
+  "if_not_met": "Final pair stays sub010 + sub009. Development closes; no fresh validation data remains.",
+  "deadline_cutoffs": "Deadline 14 Dec 2026 23:59 (Kaggle CLI). If S3 has no result by 10 Dec, or S4 by 12 Dec, the experiment is reported incomplete and the final pair stays sub010 + sub009.",
+  "limitations_stated_in_advance": [
+    "E11 simulates class 3 by removing COCONUT molecules; hidden class-3 molecules may be further from COCONUT than any stratum. exp12/sub004 is the precedent for a simulated class-3 gain that did not show on the LB (exp15 explains it by proximity). Q070 is primary for that reason.",
+    "Third use of E10, as a cost guard only.",
+    "The exp12 rule set was built from GNPS-heavy analogue pairs (exp11); Enveda's class-3 molecules may need other edits.",
+    "S1 changes sub010's models, so sub010b is not byte-identical to sub010; sub010b is the baseline only inside exp31."
+  ],
+  "seed": 20261116
+}

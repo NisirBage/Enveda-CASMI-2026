@@ -1,0 +1,25 @@
+{
+  "name": "exp31_C1b",
+  "experiment": "exp31",
+  "rows_dir": "exp31_rows",
+  "init_spec_npz": "../runs/exp31_V3b/fp_model.npz",
+  "init_spec_sha256": "c507243e714423a06fef8241692708021fcc3fd75ce9ebc4af0b4abb5b7a1f1e",
+  "embed": 512,
+  "mol_hidden": [
+    2048
+  ],
+  "dropout": 0.1,
+  "batch": 1024,
+  "epochs": 12,
+  "lr_schedule": [
+    [
+      8,
+      0.0003
+    ],
+    [
+      12,
+      0.0001
+    ]
+  ],
+  "seed": 20261116
+}

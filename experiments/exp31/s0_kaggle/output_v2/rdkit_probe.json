@@ -1,0 +1,16 @@
+{
+  "wheel": "/kaggle/input/casmi26-rdkit-wheel/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl",
+  "numpy": "2.1.3",
+  "pillow": "13.0.0",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "rdkit_spec": true,
+  "rdkit_version": "2026.03.3",
+  "reaction_products": [
+    "COc1ccc(C=CC(=O)O)cc1"
+  ],
+  "morgan_on_bits": 21,
+  "inchikey": "NGSWKAQJJWESNS-UHFFFAOYSA-N",
+  "exact_mass": 164.04734,
+  "sec_per_1000_parse_fp": 0.1165,
+  "ok": true
+}

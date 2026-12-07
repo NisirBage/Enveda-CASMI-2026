@@ -1,0 +1,16 @@
+{
+  "note": "post hoc, after the gate failed; upper bound for any seed retrieval with this rule set",
+  "n": 304,
+  "E11_Q100_one_edit_from_pool": {
+    "count": 89,
+    "share": 0.29276315789473684
+  },
+  "E11_Q070_one_edit_from_pool": {
+    "count": 55,
+    "share": 0.18092105263157895
+  },
+  "E11_Q050_one_edit_from_pool": {
+    "count": 20,
+    "share": 0.06578947368421052
+  }
+}

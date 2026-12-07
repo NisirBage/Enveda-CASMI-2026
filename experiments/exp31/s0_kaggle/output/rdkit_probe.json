@@ -1,0 +1,6 @@
+{
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "rdkit_spec": false,
+  "ok": false,
+  "error": "ModuleNotFoundError(\"No module named 'rdkit'\")"
+}

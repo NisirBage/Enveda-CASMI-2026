@@ -1,0 +1,13 @@
+[{"stream_name":"stdout","time":1.121743901,"data":"{\n"}
+,{"stream_name":"stdout","time":1.121794214,"data":"  \"python\": \"3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]\",\n"}
+,{"stream_name":"stdout","time":1.121802464,"data":"  \"rdkit_spec\": false,\n"}
+,{"stream_name":"stdout","time":1.121807977,"data":"  \"ok\": false,\n"}
+,{"stream_name":"stdout","time":1.121811211,"data":"  \"error\": \"ModuleNotFoundError(\\\"No module named 'rdkit'\\\")\"\n"}
+,{"stream_name":"stdout","time":1.121814784,"data":"}\n"}
+,{"stream_name":"stderr","time":4.264468613,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4.264507196,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4.648028208,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4.6480598010000005,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6.634687736,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7.968508938,"data":"[NbConvertApp] Writing 280720 bytes to __results__.html\n"}
+]
