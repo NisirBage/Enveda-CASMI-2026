@@ -1,0 +1,38 @@
+{
+  "experiment": "exp33",
+  "parents": ["exp29", "exp30", "exp31", "exp32"],
+  "written": "2026-12-08, before the popularity data were downloaded and before any exp33 feature, rank or score was computed. Status: designed; download awaiting the user's approval.",
+  "title": "PubChem documentation prior on sub010's candidate order: score = z(sub010 score) + 0.15 x pop, judged on E10 (fourth use) with an E11 direction check and class-1 guards",
+  "motivation": "The public 0.465-0.527 notebooks (dmitriigluzdov 'CASMI 26: The Data Behind Spectra to Structures', embedded in dennis6886 'CASMI26 Spectral Neighbour Reranking', read 2026-12-08) re-order pool candidates by z(ranker score) + 0.15 x pop, pop = ln(1 + PubChem substance records) + ln(1 + PubMed articles). Our pipeline (public 0.287-0.305) has no documentation prior. Hypothesis: among same-mass candidates the better documented structure is more often the answer, and sub010's order does not use that information.",
+  "data": {
+    "source": "Kaggle dataset dmitriigluzdov/casmi26-pubchem-popularity-prior (version 13, licence 'Other': PubChem public-domain information under the NCBI data-use policy; LOTUS CC BY 4.0, NPAtlas CC BY-NC 4.0, not used here)",
+    "files": "pool_popularity.csv (180,875,134 bytes; 710,701 pool rows with inchikey14 and pop), README.md, TECHNICAL_NOTES.md (column definitions). Only these files; the 69 GB fingerprints and the 106 M PubChem tier are not used.",
+    "location": "data/external/pubchem_popularity/ (gitignored), with a download manifest (sha256, size, date)",
+    "approval": "needs the user's approval before download (new external data source)"
+  },
+  "prior": {
+    "pop": "per pool row, ln(1 + substance records) + ln(1 + PubMed articles), as the dataset's pop column; if that column differs from pool_lsid + pool_lpmid it is recomputed as lsid + lpmid and the difference recorded. No spectral-library, natural-product, LOTUS or synonym bonus.",
+    "join": "candidate -> scorer key (training candidates: their scoring_ik14; COCONUT candidates: data/interim/coconut_scoring_keys.parquet). Pool rows are keyed by a scorer key column if the CSV has one, otherwise by stored inchikey14 mapped through data/interim/structures.parquet (scoring_ik14 -> inchikey14) for training structures and through the COCONUT candidate's own InChIKey-14 where available. Several pool rows on one key: maximum pop. No match: pop = 0. Match rates per set are reported.",
+    "weight": "w = 0.15, fixed, taken from the public pipeline (chosen there, not by us, partly on the public leaderboard). Not tuned on any exp33 set."
+  },
+  "systems": {
+    "sub010": "deployed sub010 ranker (experiments/exp29/model.json, V3_deep + exp29 C1 features), unchanged",
+    "sub010_pop": "per query: z(sub010 score) (within-query mean 0, population SD 1; zeros if SD = 0) + 0.15 x pop; ties as exp29 Ctx.order_of",
+    "sub010b / sub010b_pop": "the same with exp32's sub010b (V3b/C1b, E11 blocked), for the E11 check only"
+  },
+  "sets": "E10_P050 (primary), E10_P070, E10_np05 (reported); E11_P050, E11_P070, E11_np05 with the b-systems; guards E9, np_class1, e180_class1. Features and scored sets are exp29's and exp32's caches, read-only and sha-checked.",
+  "decision_rule": "Build sub011 = sub010_pop only if: (1) E10_P050 gain of sub010_pop over sub010 > 3 SE (paired, clustered by molecule, unrounded); (2) E11_P050 gain of sub010b_pop over sub010b > 0; (3) loss <= 0.01 on each of E10_P070, E9, np_class1, e180_class1. Official-key matching. The leaderboard is not used.",
+  "validation_disclosure": "E10 is used for the fourth time (exp25, exp26, exp29, exp32 reported); the 3 SE bar partly offsets this. E11 is used for ranking for the second time (exp32). No exp33 choice is made on any of these sets: the weight and the formula are fixed above. Bias stated in advance: every validation answer has training spectra, so validation answers tend to be better documented than hidden extract molecules; the validation gain is expected to overstate the leaderboard gain.",
+  "if_met": "Deploy sub011 as exp30 deployed sub010 (bundle v10 plus the popularity CSV attached as the public dataset, not re-uploaded); equivalence against this run on E10 and the guards; offline simulation; upload only with the user's approval. Final pair: sub011 (primary) + sub010 (second), so that one selected system has no documentation prior. sub009 leaves the pair.",
+  "if_not_met": "Final pair stays sub010 + sub009.",
+  "reported_not_decisive": "w in {0.05, 0.10, 0.25, 0.50}; a learned variant (sub010's 16 features + pop + pct_pop, L2 1000, exp29 training sets); E10_np05 and E11_np05; pop match rates; share of queries whose top-1 changes.",
+  "expected_effect": "Public leaderboard about +0.02 (range 0 to +0.05); only the roughly half of public molecules whose answer is among our candidates can gain. Validation gain expected larger than that (see validation_disclosure).",
+  "deadline_cutoffs": "Deadline 14 Dec 2026 23:59. If the evaluation has no result by 11 Dec, or sub011 is not verified by 13 Dec, the experiment is reported incomplete and the final pair stays sub010 + sub009.",
+  "limitations_stated_in_advance": [
+    "Fourth use of E10; second of E11.",
+    "The dataset's own note: a prior learned from training molecules did worse on its natural-product panel than the fixed one; the fixed weight is therefore primary and the learned one reported only.",
+    "A large prior can push down correct but rarely studied structures; hidden extract molecules may be less documented than validation answers.",
+    "Only pool candidates (training + COCONUT) receive the prior; no PubChem channel is added."
+  ],
+  "seed": 20261116
+}

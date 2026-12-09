@@ -1,0 +1,29 @@
+[    0.0s] exp35 config sha256 c621e48e17033292fcf4cf4546c7b56ae22688e902e121791748515c1c40acc2
+[    9.5s] scored E10_P050: 2000 molecules; leakage {"excluded_keys": 12571, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    9.9s] scored E10_P070: 2000 molecules; leakage {"excluded_keys": 3647, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[   10.2s] scored E8_P050: 451 molecules; leakage {"excluded_keys": 1095, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[   10.3s] scored E8_P070: 451 molecules; leakage {"excluded_keys": 554, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[   16.0s] scored E11_P050: {"excluded_keys": 1333, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "molecules": 304}
+[   16.1s] scored E11_P070: {"excluded_keys": 429, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "molecules": 304}
+[  109.5s] features TR1: 600 queries, mean candidates 341.9, PubChem share 0.638
+[  151.1s] features G1: 300 queries, mean candidates 348.3, PubChem share 0.640
+[  191.1s] features E1: 300 queries, mean candidates 390.2, PubChem share 0.636
+[  231.9s] features E4: 300 queries, mean candidates 472.2, PubChem share 0.647
+[  317.8s] features TR2a_P050: 600 queries, mean candidates 391.7, PubChem share 0.633
+[  387.0s] features TR2b_P070: 600 queries, mean candidates 313.7, PubChem share 0.634
+[  421.4s] features T_P050: 300 queries, mean candidates 335.0, PubChem share 0.645
+[  456.4s] features E2_P050: 300 queries, mean candidates 401.5, PubChem share 0.660
+[  491.2s] features E2_P070: 300 queries, mean candidates 401.5, PubChem share 0.659
+[  531.4s] features E3_P050: 300 queries, mean candidates 432.0, PubChem share 0.635
+[  564.9s] features E3_P070: 300 queries, mean candidates 432.0, PubChem share 0.635
+[  619.9s] features TRPa_P050: 600 queries, mean candidates 160.4, PubChem share 0.819
+[  672.0s] features TRPb_P070: 600 queries, mean candidates 167.8, PubChem share 0.819
+[  706.7s] features E5_P050: 300 queries, mean candidates 387.2, PubChem share 0.736
+[  747.0s] features E5_P070: 300 queries, mean candidates 387.3, PubChem share 0.735
+[  795.0s] features E6_P050: 300 queries, mean candidates 545.0, PubChem share 0.683
+[  834.7s] features E6_P070: 300 queries, mean candidates 545.0, PubChem share 0.683
+[  867.5s] features E11_P050: 304 queries, mean candidates 265.2, PubChem share 0.627
+[  910.2s] features E7: 300 queries, mean candidates 553.1, PubChem share 0.679
+[  937.8s] features np_class1: 250 queries, mean candidates 312.1, PubChem share 0.635
+[  988.0s] features e180_class1: 500 queries, mean candidates 225.7, PubChem share 0.375
+[  988.0s] features done

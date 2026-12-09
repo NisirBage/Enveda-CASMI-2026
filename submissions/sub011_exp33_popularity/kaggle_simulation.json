@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "wall_seconds": 269.0,
+  "peak_working_set_mb": 2128.1,
+  "peak_commit_mb": 2774.5,
+  "rdkit_loaded": false,
+  "exit_code": 0,
+  "process_wall_seconds": 269.5,
+  "working_dir_bytes": 423261,
+  "temp_dir_bytes": 0,
+  "input_dir_bytes": 3908109696,
+  "input_unchanged_bytes": true,
+  "stdout_tail": "C:\\Users\\BIT\\AppData\\Local\\Temp\\claude\\79c7b73dcc9844a4\\06065d63-0da4-472f-b728-e45a8a3e2be2\\scratchpad\\sim11\\input\\competition\\train.parquet\nC:\\Users\\BIT\\AppData\\Local\\Temp\\claude\\79c7b73dcc9844a4\\06065d63-0da4-472f-b728-e45a8a3e2be2\\scratchpad\\sim11\\input\\competition\\test.parquet\nC:\\Users\\BIT\\AppData\\Local\\Temp\\claude\\79c7b73dcc9844a4\\06065d63-0da4-472f-b728-e45a8a3e2be2\\scratchpad\\sim11\\input\\casmi26-bundle-v11\nC:\\Users\\BIT\\AppData\\Local\\Temp\\claude\\79c7b73dcc9844a4\\06065d63-0da4-472f-b728-e45a8a3e2be2\\scratchpad\\sim11\\input\\casmi26-bundle-v11\n{'lambda': 1.5, 'model': 'rerank_model_ce.json', 'fp_model': 'fp_model.npz', 'ce_model': 'ce_model.npz', 'pop_weight': 0.15, 'pop_file': 'pool_popularity.csv', 'pop_sha256': '33955e2fb32d3e8b6d030f5585f7823097194829f434df90f8214be44b7ba764', 'pop_dataset': 'dmitriigluzdov/casmi26-pubchem-popularity-prior (version 13; attached, not re-uploaded)', 'source': {'lambda': 'submission_bundle_v2/sub002_settings.json (exp05)', 'model': 'experiments/exp29/model.json (sha256 1a06adad64e5; exp29, L2 1000.0; rule met)', 'fp_model': 'data/processed/exp25/V3_deep/fp_model.npz (sha256 dc3719b13aec; exp25 V3_deep)', 'ce_model': 'data/processed/exp29/C1/ce_model.npz (sha256 a32cf5a9c8e8; exp29_C1 epoch 1, Rachel L40)', 'pre_registration': 'experiments/exp29/config.json (sha256 a56cd7dde7dc)', 'pop': 'exp33 (rule met): score = z(sub010) + 0.15 x pop; pre-registration experiments/exp33/config.json (sha256 4064c0a41100)'}}\n[    2.0s] train metadata: 2,539,608 spectra; candidate pool 274,195 structures\n[   22.7s] reference spectra: 204,202 class-1, 707,001 neighbour-index (835,473 distinct)\n[  128.4s] loaded peaks (204,202 class-1, 707,001 index)\n[  134.5s] neighbour index: 497,367 positive / 209,634 negative spectra\n[  194.6s] scored 400 molecules\nscored training + COCONUT in 196s\nfingerprint predictions for 400 molecules in 218s\npopularity prior: 710,701 keys (sha256 checked) in 222s\nwrote 400 rows in 268s\nsubmission.csv passes format checks; guesses by source: {'train': 7951, 'coconut': 2049, 'external': 0}\nSIMRESULT {\"status\": \"ok\", \"wall_seconds\": 269.0, \"peak_working_set_mb\": 2128.1, \"peak_commit_mb\": 2774.5, \"rdkit_loaded\": false}\n",
+  "stderr_tail": ""
+}

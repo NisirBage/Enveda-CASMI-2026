@@ -16,7 +16,7 @@ notebook `<user>/casmi26-exp10-pubchem` (from kaggle/casmi_submission_v3.py).
 (casmi/{__init__,adducts,spectra,fragindex,pipeline2}.py, structure_map.parquet and coconut.parquet with fingerprints,
 sub002_settings.json) and notebook `<user>/casmi26-exp05-coconut` (from kaggle/casmi_submission_v2.py).
 
-Usage:  python scripts/build_kaggle_bundle.py --user <kaggle-username> [--system v1|v2|v3|v4|v5|v6|v7|v8|v9|v10]
+Usage:  python scripts/build_kaggle_bundle.py --user <kaggle-username> [--system v1|v2|v3|v4|v5|v6|v7|v8|v9|v10|v11|v12]
 """
 
 from __future__ import annotations
@@ -96,6 +96,23 @@ SYSTEMS = {
                         "fp_model.npz", "ce_model.npz", "rerank_model_ce.json", "sub010_settings.json")],
             "notebook": "kaggle/casmi_submission_v10.py", "root": "data/processed/kaggle_upload_v10",
             "dataset": "casmi26-bundle-v10", "kernel": "casmi26-exp29-contrastive"},
+    "v11": {"modules": ["__init__.py", "adducts.py", "spectra.py", "fragindex.py", "pipeline2.py", "fragments.py", "fragrank.py",
+                        "rerank_features.py", "learnrank.py", "fpmodel.py", "fprank.py", "cembed.py", "cerank.py", "poprank.py"],
+            "assets": ["data/processed/submission_bundle_v11/" + f for f in
+                       ("structure_map.parquet", "coconut.parquet", "frag_index.parquet", "frag_masses.parquet", "frag_manifest.json",
+                        "fp_model.npz", "ce_model.npz", "rerank_model_ce.json", "sub011_settings.json")],
+            "notebook": "kaggle/casmi_submission_v11.py", "root": "data/processed/kaggle_upload_v11",
+            "dataset": "casmi26-bundle-v11", "kernel": "casmi26-exp33-popularity",
+            "public_sources": ["dmitriigluzdov/casmi26-pubchem-popularity-prior"]},
+    "v12": {"modules": ["__init__.py", "adducts.py", "spectra.py", "fragindex.py", "pipeline2.py", "fragments.py", "fragrank.py",
+                        "rerank_features.py", "learnrank.py", "fpmodel.py", "fprank.py", "cembed.py", "cerank.py", "poprank.py",
+                        "pcrank.py", "pcpoprank.py"],
+            "assets": ["data/processed/submission_bundle_v12/" + f for f in
+                       ("structure_map.parquet", "coconut.parquet", "frag_index.parquet", "frag_masses.parquet", "frag_manifest.json",
+                        "fp_model.npz", "ce_model.npz", "rerank_model_pcpop.json", "pc_pop.npy", "sub012_settings.json")],
+            "notebook": "kaggle/casmi_submission_v12.py", "root": "data/processed/kaggle_upload_v12",
+            "dataset": "casmi26-bundle-v12", "kernel": "casmi26-exp35-pubchem-prior",
+            "public_sources": ["nisirsanangbage/casmi26-bundle-v7", "dmitriigluzdov/casmi26-pubchem-popularity-prior"]},
 }
 
 
@@ -138,7 +155,7 @@ def main() -> None:
             "id": f"{args.user}/{args.kernel_slug}", "title": args.kernel_slug,
             "code_file": "casmi-submission.ipynb", "language": "python", "kernel_type": "notebook",
             "is_private": True, "enable_gpu": False, "enable_tpu": False, "enable_internet": False,
-            "dataset_sources": [f"{args.user}/{args.dataset_slug}"],
+            "dataset_sources": [f"{args.user}/{args.dataset_slug}"] + sysd.get("public_sources", []),
             "competition_sources": [COMPETITION], "kernel_sources": [], "model_sources": [],
         }, fh, indent=2)
 

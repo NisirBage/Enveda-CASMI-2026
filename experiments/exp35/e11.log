@@ -1,0 +1,6 @@
+[    0.0s] exp35 config sha256 c621e48e17033292fcf4cf4546c7b56ae22688e902e121791748515c1c40acc2
+[    1.2s] scored E11_P050: {"excluded_keys": 1333, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "molecules": 304}
+[    1.2s] scored E11_P070: {"excluded_keys": 429, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "molecules": 304}
+[    1.4s] E11_P050 PubChem candidates per query 207.8
+[    4.0s] fragments: 29,581 new PubChem structures to fragment
+[   82.6s] E11_P050 exp20-style features: 304 queries

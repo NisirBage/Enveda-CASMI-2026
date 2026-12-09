@@ -1,0 +1,14 @@
+{
+  "rows": 710701,
+  "rows_with_key_and_pop": 710701,
+  "csv_sha256": "33955e2fb32d3e8b6d030f5585f7823097194829f434df90f8214be44b7ba764",
+  "pop_vs_sum_max_abs_diff": 0.0010000000000012221,
+  "distinct_inchikey14": 710701,
+  "pop_quantiles": {
+    "0.1": 0.693,
+    "0.5": 2.08,
+    "0.9": 4.406,
+    "0.99": 10.117
+  },
+  "pop_zero_share": 0.04394252998096246
+}

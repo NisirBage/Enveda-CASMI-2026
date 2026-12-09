@@ -1,0 +1,25 @@
+{
+  "name": "exp35_C1c",
+  "experiment": "exp35",
+  "rows_dir": "exp35_rows",
+  "init_spec_npz": "../runs/exp35_V3c/fp_model.npz",
+  "init_spec_sha256": "02a786b08adbe8360e484cb8ad972ba72eaaa3f36354f3a40e7c5ae9af1c0f62",
+  "embed": 512,
+  "mol_hidden": [
+    2048
+  ],
+  "dropout": 0.1,
+  "batch": 1024,
+  "epochs": 12,
+  "lr_schedule": [
+    [
+      8,
+      0.0003
+    ],
+    [
+      12,
+      0.0001
+    ]
+  ],
+  "seed": 20261116
+}

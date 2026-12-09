@@ -1,0 +1,16 @@
+[    0.0s] exp35 config sha256 c621e48e17033292fcf4cf4546c7b56ae22688e902e121791748515c1c40acc2
+[    9.0s] scored E10_P050: 2000 molecules; leakage {"excluded_keys": 12571, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    9.4s] scored E10_P070: 2000 molecules; leakage {"excluded_keys": 3647, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    9.6s] scored E8_P050: 451 molecules; leakage {"excluded_keys": 1095, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[    9.6s] scored E8_P070: 451 molecules; leakage {"excluded_keys": 554, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[   14.3s] scored E11_P050: {"excluded_keys": 1333, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "molecules": 304}
+[   14.4s] scored E11_P070: {"excluded_keys": 429, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "molecules": 304}
+[   39.7s] weights {"sub011c": {"base": 0.6721, "is_coconut": -0.3395, "abs_ppm": -0.8077, "f_sqrt": 0.2359, "f_count": -0.214, "f_int": 0.4203, "f_noshift": 0.2705, "f_top5": 0.286, "log_nfrag": -0.739, "pct_base": 0.3449, "pct_fsqrt": 0.4251, "fp_tani": -0.06, "fp_ll": 0.1309, "pct_fptani": -0.1901, "c_cos": 1.3401, "pct_ccos": 0.0018}, "exp35": {"base": 0.7107, "is_coconut": -0.3631, "abs_ppm": -1.1167, "f_sqrt": 0.2974, "f_count": -0.1376, "f_int": 0.5581, "f_noshift": 0.2373, "f_top5": 0.3704, "log_nfrag": -0.7137, "pct_base": 0.331, "pct_fsqrt": 0.3149, "fp_tani": -0.0244, "fp_ll": 0.4699, "pct_fptani": -0.2146, "c_cos": 1.2417, "pct_ccos": -0.1076, "is_pubchem": -1.83}}
+[   42.4s] E5_P050: PubChem pop match 1.000; top-1 PubChem share 0.227
+[   43.9s] E5_P070: PubChem pop match 1.000; top-1 PubChem share 0.233
+[   46.2s] E6_P050: PubChem pop match 1.000; top-1 PubChem share 0.010
+[   50.8s] E6_P070: PubChem pop match 1.000; top-1 PubChem share 0.010
+[   52.1s] E11_P050: PubChem pop match 1.000; top-1 PubChem share 0.007
+[   54.3s] E7: PubChem pop match 1.000; top-1 PubChem share 0.003
+[   55.4s] np_class1: PubChem pop match 1.000; top-1 PubChem share 0.004
+[   57.2s] e180_class1: PubChem pop match 1.000; top-1 PubChem share 0.000

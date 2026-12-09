@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "wall_seconds": 492.7,
+  "peak_working_set_mb": 2360.6,
+  "peak_commit_mb": 5924.5,
+  "rdkit_loaded": false,
+  "exit_code": 0,
+  "process_wall_seconds": 494.4,
+  "working_dir_bytes": 426125,
+  "temp_dir_bytes": 0,
+  "input_dir_bytes": 5011280772,
+  "input_unchanged_bytes": true
+}
+parquet, pcfrag_*': 'private nisirsanangbage/casmi26-bundle-v7', 'pool_popularity.csv': 'public dmitriigluzdov/casmi26-pubchem-popularity-prior (version 13)'}, 'source': {'lambda': 'submission_bundle_v2/sub002_settings.json (exp05)', 'fp_model': 'data/processed/exp35/V3c/fp_model.npz (sha256 02a786b08adb; exp35 V3c, Rachel)', 'ce_model': 'data/processed/exp35/C1c/ce_model.npz (sha256 13ab6e40646e; exp35 C1c, Rachel)', 'model': 'experiments/exp35/model_exp35.json (sha256 08e2aec5aea6; exp35, L2 1000.0; rule met)', 'pc_pop': 'data/processed/exp35/pc_pop.npy (sha256 1013d57b9874; exp35 pcpop)', 'pre_registration': 'experiments/exp35/config.json (sha256 c621e48e1703)'}}
+PubChem table and fragments: sha256 checked
+[    2.2s] train metadata: 2,539,608 spectra; candidate pool 274,195 structures
+[   32.6s] reference spectra: 204,202 class-1, 707,001 neighbour-index (835,473 distinct)
+[  178.2s] loaded peaks (204,202 class-1, 707,001 index)
+[  185.9s] neighbour index: 497,367 positive / 209,634 negative spectra
+[  267.0s] scored 400 molecules
+scored training + COCONUT in 268s
+PubChem candidates (37,084 structures) in 274s
+fingerprint predictions for 400 molecules in 303s
+popularity prior: 710,701 pool keys (sha256 checked) in 382s
+wrote 400 rows in 489s
+submission.csv passes format checks; guesses by source: {'train': 7620, 'coconut': 2022, 'pubchem': 358}
+SIMRESULT {"status": "ok", "wall_seconds": 492.7, "peak_working_set_mb": 2360.6, "peak_commit_mb": 5924.5, "rdkit_loaded": false}
+

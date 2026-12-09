@@ -14,7 +14,7 @@ Steps can also be run one by one: upload | accept | train | wait
 Settings: hpc\rachel.local.json (git-ignored); job ids: hpc\rachel_state.json; log: hpc\rachel.log
 #>
 param(
-    [Parameter(Position = 0)][ValidateSet("setup", "upload", "accept", "train", "wait", "fetch", "status", "all", "ce", "exp31")][string]$Action = "status",
+    [Parameter(Position = 0)][ValidateSet("setup", "upload", "accept", "train", "wait", "fetch", "status", "all", "ce", "exp31", "exp35")][string]$Action = "status",
     [string]$Site
 )
 $ErrorActionPreference = "Stop"
@@ -273,6 +273,33 @@ function Exp31S1 {
     Log "EXP31 S1 DONE"
 }
 
+function Exp35S1 {
+    # exp35 S1: V3c (exp25 V3_deep spec) then C1c (exp29 C1 spec from V3c), both on exp35_rows (E5/TRPa/TRPb + E11 families blocked)
+    $pay = "./casmi26/hpc_payload_fp"
+    $files = @(@("data\processed\exp35\hpc_rows\train_rows.npy", "exp35_rows/train_rows.npy"), @("data\processed\exp35\hpc_rows\monitor_rows.npy", "exp35_rows/monitor_rows.npy"),
+               @("data\processed\exp35\hpc_rows\rows_info.json", "exp35_rows/rows_info.json"), @("hpc\configs\exp35_V3c.json", "code/hpc/configs/exp35_V3c.json"))
+    Invoke-Rachel "mkdir -p ~/casmi26/hpc_payload_fp/exp35_rows" | Out-Null
+    $cmds = @(); foreach ($f in $files) { $cmds += "put -transfer=binary `"$((Resolve-Path $f[0]).Path)`" $pay/$($f[1])" }
+    W $cmds $SiteName | Out-Null
+    foreach ($f in $files) {
+        $l = (Get-FileHash $f[0] -Algorithm SHA256).Hash.ToLower()
+        $r = (Invoke-Rachel "sha256sum ~/casmi26/hpc_payload_fp/$($f[1]) | cut -c1-64") -join ""
+        if ($r -ne $l) { throw "upload mismatch for $($f[1])" }
+    }
+    Log "exp35 rows and V3c config pushed (sha256 verified)"
+    Exp31Run "exp35_V3c" "rachel_train_fp.sh" "c26_fp" "fp_model.npz"
+    Exp31Fetch "exp35_V3c" "data\processed\exp35\V3c" "fp_model.npz" "fp_model_sha256"
+    & ".venv\Scripts\python.exe" "experiments\exp35\make_c1c_config.py"
+    if ($LASTEXITCODE -ne 0) { throw "C1c config not written" }
+    W @("put -transfer=binary `"$((Resolve-Path 'hpc\configs\exp35_C1c.json').Path)`" $pay/code/hpc/configs/exp35_C1c.json") $SiteName | Out-Null
+    $l = (Get-FileHash "hpc\configs\exp35_C1c.json" -Algorithm SHA256).Hash.ToLower()
+    $r = (Invoke-Rachel "sha256sum ~/casmi26/hpc_payload_fp/code/hpc/configs/exp35_C1c.json | cut -c1-64") -join ""
+    if ($r -ne $l) { throw "upload mismatch for exp35_C1c.json" }
+    Exp31Run "exp35_C1c" "rachel_train_ce.sh" "c26_ce" "ce_model.npz"
+    Exp31Fetch "exp35_C1c" "data\processed\exp35\C1c" "ce_model.npz" "ce_model_sha256"
+    Log "EXP35 S1 DONE"
+}
+
 switch ($Action) {
     "upload" { Upload }
     "accept" { Accept }
@@ -283,4 +310,5 @@ switch ($Action) {
     "all" { Upload; Accept; Train; Status; WaitAll; Fetch | Out-Null; Status; Log "ALL DONE" }
     "ce" { CeAll }
     "exp31" { Exp31S1 }
+    "exp35" { Exp35S1 }
 }

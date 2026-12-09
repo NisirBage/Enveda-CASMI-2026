@@ -1,0 +1,39 @@
+{
+  "experiment": "exp35",
+  "parents": ["exp20", "exp25", "exp29", "exp31", "exp33"],
+  "written": "2026-12-08, before any exp35 model, feature, rank or score was computed; the PubChem popularity arrays were downloading (approved by the user) and had not been read.",
+  "title": "PubChem channel with the documentation prior: exp20's PubChem NP >= 1 candidates added to the pool, ranked by a 17-feature reranker (sub010's 16 + is_pubchem) and z(score) + 0.15 x pop; V3/C1 retrained with the PubChem-only sets blocked",
+  "motivation": "sub007 (exp20 candidates, no prior) scored 0.284 vs sub006 0.285: the PubChem channel added nothing on the public set. The public 0.465+ notebooks rank PubChem candidates with a documentation prior; exp33 showed the prior is the largest validated effect in this project. Hypothesis: with the prior, PubChem-only answers rank well enough to gain without costing pool-reachable molecules.",
+  "leakage_finding": "exp22's fingerprint-model block (inherited by exp25 V3_deep and exp29 C1) covers E6 but not exp20's PubChem-only sets E5, TRPa, TRPb. V3/C1 features on those molecules are therefore in-sample. Both models are retrained (V3c, C1c) before any exp35 feature is computed.",
+  "models": {
+    "V3c": "exp25 V3_deep spec, seed and epoch rule (as exp31 V3b) on Rachel; block = exp31's block (exp25 block + E11 families) plus the answers of E5, TRPa and TRPb and their Tanimoto >= 0.5 relatives (exp20/exp22 proximity). Leak check: 0 rows of blocked keys in training or monitor rows.",
+    "C1c": "exp29 C1 spec initialised from V3c (as exp31 C1b); same block; numpy-vs-torch check < 1e-4.",
+    "deployment": "the deployed system uses V3c and C1c themselves, so the evaluated and deployed models are identical"
+  },
+  "popularity": {
+    "data": "public dataset dmitriigluzdov/casmi26-pubchem-popularity-prior: pool_popularity.csv (exp33) for training/COCONUT candidates; pc_ik14, pc_lsid, pc_lpmid and the delta_/growth_ versions for PubChem candidates. Downloads approved by the user on 2026-12-08.",
+    "pop": "lsid + lpmid (= ln(1 + substances) + ln(1 + PubMed)); PubChem candidates joined by fast_ik14 = InChIKey-14 (maximum over tier, delta and growth rows of the key); training and COCONUT candidates exactly as exp33; no match: 0",
+    "weight": "0.15, fixed (exp33)"
+  },
+  "candidates": "exp20's: pool (sub006/pipeline2, lambda 1.5) plus PubChem NP >= 1 (2,319,979 structures) within 10 ppm via pipeline2.score_external, unchanged; exp20's scored and PubChem caches reused (sha/tag-checked); E11 scored the same way (new caches).",
+  "features": "sub010's 16 (FEATURES_CE: 11 fragment + 3 V3c fingerprint + 2 C1c contrastive; percentiles over all candidates of the query including PubChem) + is_pubchem = 17. PubChem candidates' fragment features as exp20 (pubchem_rows); their fingerprints from the PubChem asset's fp column.",
+  "systems": {
+    "sub011c (baseline)": "exp29 spec (16 features, L2 1000) fitted on the training sets below with V3c/C1c features, pool candidates only, then z(score) + 0.15 x pop: sub011 with the c-models",
+    "exp35": "17-feature PairwiseLogistic, L2 1000 (no search), fitted on the same training sets plus TRPa_P050 and TRPb_P070, pool + PubChem candidates, then z(score) + 0.15 x pop"
+  },
+  "training_sets": "TR1, G1, E1, E4, TR2a_P050, TR2b_P070, T_P050, E2_P050, E2_P070, E3_P050, E3_P070 (both systems) + TRPa_P050, TRPb_P070 (exp35 only, PubChem-only class 2). E6 and E7 are left out so that they can serve as guards.",
+  "evaluation_sets": "E5_P050 (primary; PubChem-only, second use after exp20), E5_P070; E6_P050, E6_P070 (COCONUT-reachable class 2, second use); E11_P050 (fresh-ish COCONUT class 2, third use; blocked from V3c/C1c); class 1: E7, np_class1, e180_class1",
+  "decision_rule": "Build sub012 = exp35 only if, versus sub011c: (1) E5_P050 gain > 3 SE (paired, clustered by molecule, unrounded); (2) loss <= 0.01 on each of E6_P050, E6_P070 and E11_P050; (3) loss <= 0.01 on each of E7, np_class1, e180_class1. Official-key matching (training, COCONUT and PubChem). The leaderboard is not used for the decision.",
+  "reported_not_decisive": "E5_P070; pop match rate of PubChem candidates; share of top-1 PubChem guesses per set; reranker weights; exp35 without the prior; training-set CV.",
+  "if_met": "Deploy sub012 (bundle v12 = v11 with V3c/C1c and the exp35 model, plus the PubChem NP >= 1 asset and fragments from the existing private casmi26-bundle-v7 and a pop array aligned to its rows); equivalence on E5/E6/E7 and the guards; offline simulation; upload only with the user's approval. Final pair: decided by the user (current choice sub011 + sub009).",
+  "if_not_met": "No sub012. Final pair stays sub011 + sub009.",
+  "expected_effect": "Public leaderboard +0.00 to +0.05. sub007's public result bounds the PubChem-only share of the public set loosely (estimate about 0.01 +- 0.07 under exp20's ranking); validation answers all have training spectra and are better documented than hidden molecules, which has not transferred three times (sub009, sub010, sub011).",
+  "deadline_cutoffs": "Deadline 14 Dec 2026 23:59. If the evaluation has no result by 11 Dec 12:00, or sub012 is not verified on Kaggle by 13 Dec, the experiment is reported incomplete and the final pair stays sub011 + sub009.",
+  "limitations_stated_in_advance": [
+    "Second use of E5 and E6, third of E11; the 3 SE bar on E5 partly offsets this.",
+    "exp20's rule failed on the COCONUT cost guard by 0.00025; the same guard can fail again.",
+    "Only PubChem NP >= 1 structures (2.32 M) are searched, not the 106 M tier.",
+    "Validation molecules all have training spectra; see expected_effect."
+  ],
+  "seed": 20261116
+}

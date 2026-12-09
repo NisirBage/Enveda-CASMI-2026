@@ -1,0 +1,52 @@
+[    1.8s] train metadata: 2,539,608 spectra; candidate pool 274,195 structures
+[   25.1s] reference spectra: 204,202 class-1, 707,001 neighbour-index (835,473 distinct)
+[  132.7s] loaded peaks (204,202 class-1, 707,001 index)
+[  139.7s] neighbour index: 497,367 positive / 209,634 negative spectra
+[  200.9s] scored 400 molecules
+{
+  "name": "sub011_exp33_popularity",
+  "system": "exp33 (rule met): sub010 (exp29 16-feature pairwise logistic ranking) followed by z(score) + 0.15 x PubChem documentation prior",
+  "git_commit": "85af751523a41e461207cdc4223112ccc8ac1a1e",
+  "git_code_dirty": true,
+  "settings": {
+    "lambda": 1.5,
+    "model": "rerank_model_ce.json",
+    "fp_model": "fp_model.npz",
+    "ce_model": "ce_model.npz",
+    "pop_weight": 0.15,
+    "pop_file": "pool_popularity.csv",
+    "pop_sha256": "33955e2fb32d3e8b6d030f5585f7823097194829f434df90f8214be44b7ba764",
+    "pop_dataset": "dmitriigluzdov/casmi26-pubchem-popularity-prior (version 13; attached, not re-uploaded)",
+    "source": {
+      "lambda": "submission_bundle_v2/sub002_settings.json (exp05)",
+      "model": "experiments/exp29/model.json (sha256 1a06adad64e5; exp29, L2 1000.0; rule met)",
+      "fp_model": "data/processed/exp25/V3_deep/fp_model.npz (sha256 dc3719b13aec; exp25 V3_deep)",
+      "ce_model": "data/processed/exp29/C1/ce_model.npz (sha256 a32cf5a9c8e8; exp29_C1 epoch 1, Rachel L40)",
+      "pre_registration": "experiments/exp29/config.json (sha256 a56cd7dde7dc)",
+      "pop": "exp33 (rule met): score = z(sub010) + 0.15 x pop; pre-registration experiments/exp33/config.json (sha256 4064c0a41100)"
+    }
+  },
+  "n_molecules": 400,
+  "n_guesses": 10000,
+  "guesses_by_source": {
+    "train": 7951,
+    "coconut": 2049,
+    "external": 0
+  },
+  "rows_without_candidates_fallback_C": 0,
+  "rows_with_fewer_than_25": 0,
+  "duplicate_scoring_keys_within_rows": 4,
+  "runtime_seconds_local": 284.0,
+  "timings": {
+    "score_candidates": 202.1,
+    "fp_predict": 31.0,
+    "load_fragments": 2.7,
+    "fragment_rerank": 48.3,
+    "merge_and_write": 0.0
+  },
+  "peak_memory_mb": 2111.5,
+  "submission_sha256": "5690757dd4c78bebde881a82f11f92651cdf0ff907422aa62bd084c3b0c09913",
+  "pre_registration": "experiments/exp33/config.json",
+  "note": "local test.parquet consists of training examples; this file checks format/runtime only",
+  "leaderboard": null
+}

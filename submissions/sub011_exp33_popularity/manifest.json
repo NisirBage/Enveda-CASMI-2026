@@ -1,0 +1,166 @@
+{
+  "name": "sub011_exp33_popularity",
+  "system": "exp33 (rule met): sub010 (exp29 16-feature pairwise logistic ranking) followed by z(score) + 0.15 x PubChem documentation prior",
+  "git_commit": "85af751523a41e461207cdc4223112ccc8ac1a1e",
+  "git_code_dirty": true,
+  "settings": {
+    "lambda": 1.5,
+    "model": "rerank_model_ce.json",
+    "fp_model": "fp_model.npz",
+    "ce_model": "ce_model.npz",
+    "pop_weight": 0.15,
+    "pop_file": "pool_popularity.csv",
+    "pop_sha256": "33955e2fb32d3e8b6d030f5585f7823097194829f434df90f8214be44b7ba764",
+    "pop_dataset": "dmitriigluzdov/casmi26-pubchem-popularity-prior (version 13; attached, not re-uploaded)",
+    "source": {
+      "lambda": "submission_bundle_v2/sub002_settings.json (exp05)",
+      "model": "experiments/exp29/model.json (sha256 1a06adad64e5; exp29, L2 1000.0; rule met)",
+      "fp_model": "data/processed/exp25/V3_deep/fp_model.npz (sha256 dc3719b13aec; exp25 V3_deep)",
+      "ce_model": "data/processed/exp29/C1/ce_model.npz (sha256 a32cf5a9c8e8; exp29_C1 epoch 1, Rachel L40)",
+      "pre_registration": "experiments/exp29/config.json (sha256 a56cd7dde7dc)",
+      "pop": "exp33 (rule met): score = z(sub010) + 0.15 x pop; pre-registration experiments/exp33/config.json (sha256 4064c0a41100)"
+    }
+  },
+  "config": {
+    "ppm_window": 10.0,
+    "ref_max_abs_ppm": 20.0,
+    "max_ref_per_candidate_mode": 16,
+    "nb_ref_per_molecule_mode": 2,
+    "nb_query_peaks": 50,
+    "nb_ref_peaks": 20,
+    "k_neighbours": 10,
+    "min_rel_intensity": 0.01,
+    "max_peaks": 50,
+    "precursor_margin": 1.6,
+    "fragment_tol": 0.01,
+    "lam": 1.0,
+    "seed": 20261116
+  },
+  "n_molecules": 400,
+  "n_guesses": 10000,
+  "guesses_by_source": {
+    "train": 7951,
+    "coconut": 2049,
+    "external": 0
+  },
+  "rows_without_candidates_fallback_C": 0,
+  "rows_with_fewer_than_25": 0,
+  "duplicate_scoring_keys_within_rows": 4,
+  "runtime_seconds_local": 284.0,
+  "timings": {
+    "score_candidates": 202.1,
+    "fp_predict": 31.0,
+    "load_fragments": 2.7,
+    "fragment_rerank": 48.3,
+    "merge_and_write": 0.0
+  },
+  "peak_memory_mb": 2111.5,
+  "inputs": {
+    "test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+    "assets": {
+      "ce_model.npz": {
+        "sha256": "a32cf5a9c8e84314ce190a38631b9225dcbf87ac13a7934389a9a5948010e15b",
+        "bytes": 211434584
+      },
+      "coconut.parquet": {
+        "sha256": "878b27df922a44108f95681d59537a77535f8fd66cfc1c1de9acc452489d9f76",
+        "bytes": 40502679
+      },
+      "fp_model.npz": {
+        "sha256": "dc3719b13aec1febbe23de5c54ef938332fc4fbfc4be4c7da8860bc7389e5ec8",
+        "bytes": 215623542
+      },
+      "frag_index.parquet": {
+        "sha256": "a5b02aa554cb0c882c015327313cc4d549072eb54b40fb5baea4b795cb302c47",
+        "bytes": 15597449
+      },
+      "frag_manifest.json": {
+        "sha256": "bd9de1a5647d57b68b32a0b534d266a68a472245aa845c2e9d4bc5f6303bef3c",
+        "bytes": 1146
+      },
+      "frag_masses.parquet": {
+        "sha256": "126028cf0f519865c1f42bb782c96abf2da115d016f3f3ce746f896d35bfde65",
+        "bytes": 180234743
+      },
+      "rerank_model_ce.json": {
+        "sha256": "1a06adad64e5409a632689477c3142f5d9f930f16e9e650ae131790073ad3085",
+        "bytes": 1575
+      },
+      "structure_map.parquet": {
+        "sha256": "2823409d7244bb67e6efc34b8d5048963f01ccb361bc92629d4b4adb9f361d3c",
+        "bytes": 25639119
+      },
+      "sub011_settings.json": {
+        "sha256": "90a38d6d1b15d9f8e7277a73f618b82a386126c077de58c9d06494c70a879aa8",
+        "bytes": 980
+      }
+    }
+  },
+  "submission_sha256": "5690757dd4c78bebde881a82f11f92651cdf0ff907422aa62bd084c3b0c09913",
+  "validation": {
+    "exp33_decision": {
+      "c1_E10_P050_gain_gt_3se": true,
+      "c2_E11_P050_gain_gt_0": true,
+      "c3_losses_le_0.01": true,
+      "rule_met": true
+    },
+    "E10_P050": {
+      "n": 2000,
+      "base": 0.5469390836075539,
+      "pop": 0.617841881740457,
+      "gain": 0.07090279813290314,
+      "se": 0.00564365719504445,
+      "z": 12.563271595440108,
+      "better": 606,
+      "worse": 248
+    },
+    "E11_P050": {
+      "n": 304,
+      "base": 0.5676068412072873,
+      "pop": 0.6449468002220516,
+      "gain": 0.0773399590147645,
+      "se": 0.013533143117231729,
+      "z": 5.714855621107535,
+      "better": 80,
+      "worse": 30
+    },
+    "guards": {
+      "E9": {
+        "n": 300,
+        "base": 0.851653583745689,
+        "pop": 0.8466935786435787,
+        "gain": -0.004960005102110365,
+        "se": 0.011285364637350102,
+        "z": -0.43950773958111256,
+        "better": 31,
+        "worse": 21
+      },
+      "np_class1": {
+        "n": 250,
+        "base": 0.8580594239094239,
+        "pop": 0.9278477483301012,
+        "gain": 0.06978832442067735,
+        "se": 0.014903004949953474,
+        "z": 4.682835753932647,
+        "better": 44,
+        "worse": 8
+      },
+      "e180_class1": {
+        "n": 500,
+        "base": 0.9172990476190476,
+        "pop": 0.9095412698412699,
+        "gain": -0.0077577777777777775,
+        "se": 0.0033927363626172443,
+        "z": -2.286584322689084,
+        "better": 4,
+        "worse": 17
+      }
+    },
+    "equivalence_exp34": {
+      "ranks_identical": true
+    }
+  },
+  "pre_registration": "experiments/exp33/config.json",
+  "note": "local test.parquet consists of training examples; this file checks format/runtime only",
+  "leaderboard": null
+}

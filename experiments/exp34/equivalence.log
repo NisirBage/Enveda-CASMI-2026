@@ -1,0 +1,7 @@
+[  32.8s] assets loaded  (peak 1609 MB)
+[ 704.4s] E10_P050: {"queries": 2000, "rr_equal_exp33": 2000, "fp_predict_seconds": 132.8, "mrr_deploy": 0.617841881740457, "mrr_exp33": 0.617841881740457}  (peak 1767 MB)
+[1084.2s] E10_P070: {"queries": 2000, "rr_equal_exp33": 2000, "fp_predict_seconds": 115.0, "mrr_deploy": 0.6171019372474977, "mrr_exp33": 0.6171019372474977}  (peak 2168 MB)
+[1159.1s] E9: {"queries": 300, "rr_equal_exp33": 300, "fp_predict_seconds": 17.1, "mrr_deploy": 0.8466935786435787, "mrr_exp33": 0.8466935786435787}  (peak 2168 MB)
+[1204.7s] np_class1: {"queries": 250, "rr_equal_exp33": 250, "fp_predict_seconds": 13.8, "mrr_deploy": 0.9278477483301012, "mrr_exp33": 0.9278477483301012}  (peak 2168 MB)
+[1332.5s] e180_class1: {"queries": 500, "rr_equal_exp33": 500, "fp_predict_seconds": 27.8, "mrr_deploy": 0.9095412698412699, "mrr_exp33": 0.9095412698412699}  (peak 2193 MB)
+[1332.5s] ranks identical: True; stored-key map equal: True  (peak 2193 MB)

@@ -1,0 +1,64 @@
+[    2.3s] train metadata: 2,539,608 spectra; candidate pool 274,195 structures
+[   35.9s] reference spectra: 204,202 class-1, 707,001 neighbour-index (835,473 distinct)
+[  183.3s] loaded peaks (204,202 class-1, 707,001 index)
+[  191.5s] neighbour index: 497,367 positive / 209,634 negative spectra
+[  275.9s] scored 400 molecules
+{
+  "name": "sub012_exp35_pubchem_prior",
+  "system": "exp35 (rule met): training + COCONUT + PubChem NP>=1 candidates, 17-feature pairwise logistic ranking (V3c/C1c), then z(score) + 0.15 x PubChem documentation prior",
+  "git_commit": "85af751523a41e461207cdc4223112ccc8ac1a1e",
+  "git_code_dirty": true,
+  "settings": {
+    "lambda": 1.5,
+    "model": "rerank_model_pcpop.json",
+    "fp_model": "fp_model.npz",
+    "ce_model": "ce_model.npz",
+    "pop_weight": 0.15,
+    "pop_file": "pool_popularity.csv",
+    "pop_sha256": "33955e2fb32d3e8b6d030f5585f7823097194829f434df90f8214be44b7ba764",
+    "pc_pop": "pc_pop.npy",
+    "pubchem": "pubchem_np1.parquet",
+    "pubchem_sha256": "1cfa61d18fbed7fd446df714b8d060bed5d806bfa4b1f7ec41b4aa41b55e4908",
+    "pubchem_fragments_prefix": "pcfrag",
+    "pcfrag_sha256": {
+      "pcfrag_index.parquet": "5bf9b27e0641807d53057325f88c3e411f075690647bcdb2fdcf0486386144e2",
+      "pcfrag_masses.parquet": "ea63f636a8db4f8caa94fcab6e53abeeeb6370288181ce3a9684cb7a45ae7ae4"
+    },
+    "inputs_from_other_datasets": {
+      "pubchem_np1.parquet, pcfrag_*": "private nisirsanangbage/casmi26-bundle-v7",
+      "pool_popularity.csv": "public dmitriigluzdov/casmi26-pubchem-popularity-prior (version 13)"
+    },
+    "source": {
+      "lambda": "submission_bundle_v2/sub002_settings.json (exp05)",
+      "fp_model": "data/processed/exp35/V3c/fp_model.npz (sha256 02a786b08adb; exp35 V3c, Rachel)",
+      "ce_model": "data/processed/exp35/C1c/ce_model.npz (sha256 13ab6e40646e; exp35 C1c, Rachel)",
+      "model": "experiments/exp35/model_exp35.json (sha256 08e2aec5aea6; exp35, L2 1000.0; rule met)",
+      "pc_pop": "data/processed/exp35/pc_pop.npy (sha256 1013d57b9874; exp35 pcpop)",
+      "pre_registration": "experiments/exp35/config.json (sha256 c621e48e1703)"
+    }
+  },
+  "n_molecules": 400,
+  "n_guesses": 10000,
+  "guesses_by_source": {
+    "train": 7620,
+    "coconut": 2022,
+    "pubchem": 358
+  },
+  "rows_without_candidates_fallback_C": 0,
+  "rows_with_fewer_than_25": 0,
+  "duplicate_scoring_keys_within_rows": 4,
+  "runtime_seconds_local": 406.2,
+  "timings": {
+    "score_candidates": 278.9,
+    "pubchem_candidates": 6.8,
+    "fp_predict": 26.5,
+    "load_fragments": 13.9,
+    "fragment_rerank": 80.1,
+    "merge_and_write": 0.0
+  },
+  "peak_memory_mb": 1995.0,
+  "submission_sha256": "403acc2d83e5e57ec6f287ebd44f8f0235b8ea8dca64d48996eb5c9fa77d6589",
+  "pre_registration": "experiments/exp35/config.json",
+  "note": "local test.parquet consists of training examples; this file checks format/runtime only",
+  "leaderboard": null
+}

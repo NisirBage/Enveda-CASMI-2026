@@ -1,0 +1,35 @@
+[    0.0s] exp33 config sha256 4064c0a411002fa0bc4357ce4a0b26ccef8c027d38c4ec27c597308c1b8ef4d6
+[   10.2s] scored E10_P050: 2000 molecules; leakage {"excluded_keys": 12571, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[   10.6s] scored E10_P070: 2000 molecules; leakage {"excluded_keys": 3647, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[   10.9s] scored E8_P050: 451 molecules; leakage {"excluded_keys": 1095, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[   11.0s] scored E8_P070: 451 molecules; leakage {"excluded_keys": 554, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0}
+[   14.1s] scored E11_P050: {"excluded_keys": 1333, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "molecules": 304}
+[   14.2s] scored E11_P070: {"excluded_keys": 429, "excluded_in_neighbours": 0, "excluded_in_training_candidates": 0, "molecules": 304}
+[   19.6s] learned (reported only) {"base": 0.7201, "is_coconut": 0.1058, "abs_ppm": -0.689, "f_sqrt": 0.293, "f_count": -0.2831, "f_int": 0.4885, "f_noshift": 0.2298, "f_top5": 0.2488, "log_nfrag": -0.654, "pct_base": 0.1887, "pct_fsqrt": 0.3666, "fp_tani": -0.0179, "fp_ll": -0.1729, "pct_fptani": -0.0986, "c_cos": 1.2363, "pct_ccos": 0.1697, "pop": 0.8561, "pct_pop": 0.0474}
+[   23.7s] E10_P050: pop match 0.927; top-1 changed 0.329
+[   26.4s] E10_P070: pop match 0.928; top-1 changed 0.296
+[   27.3s] E10_np05: pop match 0.922; top-1 changed 0.357
+[   27.8s] E9: pop match 0.920; top-1 changed 0.163
+[   28.2s] np_class1: pop match 0.914; top-1 changed 0.196
+[   29.5s] e180_class1: pop match 0.973; top-1 changed 0.034
+[   29.8s] E11_P050: pop match 0.933; top-1 changed 0.306
+[   30.2s] E11_P070: pop match 0.933; top-1 changed 0.286
+[   30.4s] E11_np05: pop match 0.936; top-1 changed 0.400
+[   49.2s] official keys computed for 2,122 new same-composition candidates
+[   49.6s] baseline reproduced: {"E10_P050": true, "E10_P070": true, "E10_np05": true, "E9": true, "np_class1": true, "e180_class1": true, "E11_P050": true, "E11_P070": true, "E11_np05": true}
+[   49.7s] pop E10_P050: {"n": 2000, "base": 0.54694, "pop": 0.61784, "gain": 0.0709, "se": 0.00564, "z": 12.56327, "better": 606, "worse": 248}
+[   49.7s] pop E10_P070: {"n": 2000, "base": 0.55026, "pop": 0.6171, "gain": 0.06685, "se": 0.00542, "z": 12.32489, "better": 603, "worse": 249}
+[   49.7s] pop E10_np05: {"n": 690, "base": 0.51167, "pop": 0.58725, "gain": 0.07557, "se": 0.00978, "z": 7.73073, "better": 215, "worse": 103}
+[   49.7s] pop E9: {"n": 300, "base": 0.85165, "pop": 0.84669, "gain": -0.00496, "se": 0.01129, "z": -0.43951, "better": 31, "worse": 21}
+[   49.7s] pop np_class1: {"n": 250, "base": 0.85806, "pop": 0.92785, "gain": 0.06979, "se": 0.0149, "z": 4.68284, "better": 44, "worse": 8}
+[   49.7s] pop e180_class1: {"n": 500, "base": 0.9173, "pop": 0.90954, "gain": -0.00776, "se": 0.00339, "z": -2.28658, "better": 4, "worse": 17}
+[   49.7s] pop E11_P050: {"n": 304, "base": 0.56761, "pop": 0.64495, "gain": 0.07734, "se": 0.01353, "z": 5.71486, "better": 80, "worse": 30}
+[   49.7s] pop E11_P070: {"n": 304, "base": 0.57335, "pop": 0.64681, "gain": 0.07346, "se": 0.01351, "z": 5.43816, "better": 77, "worse": 33}
+[   49.7s] pop E11_np05: {"n": 125, "base": 0.49997, "pop": 0.57159, "gain": 0.07162, "se": 0.02202, "z": 3.25257, "better": 34, "worse": 15}
+[   49.7s] w0.05 (reported): {"E10_P050": 0.0459, "E10_P070": 0.0417, "E10_np05": 0.0523, "E9": 0.0137, "np_class1": 0.0584, "e180_class1": -0.0014, "E11_P050": 0.04, "E11_P070": 0.0376, "E11_np05": 0.0435}
+[   49.7s] w0.1 (reported): {"E10_P050": 0.0653, "E10_P070": 0.0613, "E10_np05": 0.0776, "E9": -0.002, "np_class1": 0.0565, "e180_class1": -0.0038, "E11_P050": 0.0675, "E11_P070": 0.0609, "E11_np05": 0.0643}
+[   49.7s] w0.25 (reported): {"E10_P050": 0.0652, "E10_P070": 0.0633, "E10_np05": 0.0638, "E9": -0.0232, "np_class1": 0.0658, "e180_class1": -0.0213, "E11_P050": 0.0754, "E11_P070": 0.0707, "E11_np05": 0.0671}
+[   49.7s] w0.5 (reported): {"E10_P050": 0.0191, "E10_P070": 0.0172, "E10_np05": 0.0163, "E9": -0.0931, "np_class1": 0.0468, "e180_class1": -0.1735, "E11_P050": 0.0366, "E11_P070": 0.027, "E11_np05": 0.0301}
+[   49.7s] learned (reported): {"E10_P050": 0.0882, "E10_P070": 0.0887, "E10_np05": 0.0902, "E9": -0.0301, "np_class1": 0.0546, "e180_class1": -0.0132, "E11_P050": 0.0978, "E11_P070": 0.0904, "E11_np05": 0.0733}
+[   49.7s] decision {"c1_E10_P050_gain_gt_3se": true, "c2_E11_P050_gain_gt_0": true, "c3_losses_le_0.01": true, "rule_met": true}
+[   49.7s] done

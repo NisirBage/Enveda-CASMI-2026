@@ -1,0 +1,30 @@
+{
+  "pubchem_np1_rows": 2319979,
+  "pubchem_np1_sha256": "1cfa61d18fbed7fd446df714b8d060bed5d806bfa4b1f7ec41b4aa41b55e4908",
+  "pc_rows": 105875489,
+  "pc_matched_rows": 3700341,
+  "delta_pc_rows": 36303,
+  "delta_pc_matched_rows": 702,
+  "growth_pc_rows": 11177,
+  "growth_pc_matched_rows": 323,
+  "matched_any": 2319748,
+  "match_share": 0.9999004301332038,
+  "pop_quantiles": {
+    "0.1": 0.693359375,
+    "0.5": 1.0986328125,
+    "0.9": 2.302734375,
+    "0.99": 4.681640625
+  },
+  "pc_pop_sha256": "1013d57b98745c3eaf0def10a7269fbae87c5375713f9761709c10c5423a48ac",
+  "source_files_sha256": {
+    "delta_pc_ik14.npy": "4f74a9d10d3690c0f5dd18d5f8937fb74de2b6f1fede780ca17f2db6bb9ba87a",
+    "delta_pc_lpmid.npy": "7089da71194227bd405004728db2462b26961be156e4838c580508cef2370c6b",
+    "delta_pc_lsid.npy": "673a198394971fc1b78fecf77b6f9a89000719ac0b76c1aa7ffdeb81486f2a29",
+    "growth_pc_ik14.npy": "4b5cc955bd472bf4b6f79111382f08da2b2e13d0955fd9f7ae7861df636f6867",
+    "growth_pc_lpmid.npy": "6087f448d23c830d71b507f0d37d2fa03e8a7edb439fc4f11cac2c6dc296272f",
+    "growth_pc_lsid.npy": "b61869798298ec8bc909263a58f5025830f599ec8488d16ef4f94b5625a40e6b",
+    "pc_ik14.npy": "b76a593259aec37be3900a77538251ec3de76e721ea253c30be47b9a63379562",
+    "pc_lpmid.npy": "ab8c8f7cb19cf23ebaa5ef8500c72ee8960987776db73d6d951489d394c7c4f2",
+    "pc_lsid.npy": "99f0de558e7a17e2a18a0f118228bcbfd50cdfefe31635488992585ff067de0c"
+  }
+}
